@@ -16,6 +16,7 @@ if ($trang !== $trangTheoVaiTro[$vaiTro]) {
     header('Location: dashboard.php?trang=' . $trangTheoVaiTro[$vaiTro]);
     exit;
 }
+$trangChu = false;
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -26,7 +27,9 @@ if ($trang !== $trangTheoVaiTro[$vaiTro]) {
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="workspace">
-<?php $trangChu = false; require __DIR__ . '/menu.php'; ?>
+<!-- Thanh điều hướng dùng chung -->
+<?php require __DIR__ . '/menu.php'; ?>
+
 <main class="content">
     <h1><?= $tenTrang[$vaiTro] ?></h1>
     <?php if ($vaiTro === 'admin'): ?>
@@ -53,5 +56,6 @@ if ($trang !== $trangTheoVaiTro[$vaiTro]) {
         </article>
     <?php endif; ?>
 </main>
+<script src="scripts/menu.js" defer></script>
 </body>
 </html>

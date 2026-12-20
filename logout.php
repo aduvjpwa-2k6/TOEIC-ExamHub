@@ -3,11 +3,11 @@ if (!session_start()) {
     exit('Không thể kiểm tra phiên. Vui lòng thử lại.');
 }
 if (isset($_SESSION['vai_tro'])) {
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    if (empty($_POST)) {
         header('Location: dashboard.php');
         exit;
     }
-    if (!hash_equals($_SESSION['token'], (string) filter_input(INPUT_POST, 'token'))) {
+    if (!is_string($_POST['token'] ?? null) || !hash_equals($_SESSION['token'], $_POST['token'])) {
         http_response_code(403);
         exit('Yêu cầu đăng xuất không hợp lệ. Hãy quay lại trang của bạn và thử lại.');
     }
