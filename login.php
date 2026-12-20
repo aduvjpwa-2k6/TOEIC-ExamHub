@@ -10,9 +10,9 @@ if (isset($_SESSION['vai_tro'])) {
 
 $ten = '';
 $loi = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $ten = trim((string) filter_input(INPUT_POST, 'ten'));
-    $matKhau = (string) filter_input(INPUT_POST, 'mat_khau');
+if (!empty($_POST)) {
+    $ten = is_string($_POST['ten'] ?? null) ? trim($_POST['ten']) : '';
+    $matKhau = is_string($_POST['mat_khau'] ?? null) ? $_POST['mat_khau'] : '';
 
     if ($ten === '') {
         $loi = 'Vui lòng nhập tên đăng nhập.';
@@ -78,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <h1>Chào mừng bạn trở lại! <span aria-hidden="true">👋</span></h1>
     <p class="login-subtitle">Đăng nhập vào tài khoản ExamHub của bạn.</p>
     <?php if ($loi !== ''): ?><p class="error" role="alert"><?= $loi ?></p><?php endif; ?>
-    <form method="post">
+    <form method="post" action="login.php">
         <label for="ten">Tên đăng nhập</label>
         <input id="ten" name="ten" placeholder="Nhập tên đăng nhập" autocomplete="username" value="<?= htmlspecialchars($ten) ?>" required>
         <label for="mat_khau">Mật khẩu</label>
@@ -92,36 +92,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <p><a href="index.php">← Về trang giới thiệu</a></p>
 </section>
 </main>
-<script>
-    const password = document.getElementById('mat_khau');
-    const toggle = document.getElementById('show-password');
-    toggle.hidden = false;
-    toggle.addEventListener('click', function () {
-        const visible = password.type === 'password';
-        password.type = visible ? 'text' : 'password';
-        toggle.textContent = visible ? 'Ẩn' : 'Hiện';
-        toggle.setAttribute('aria-label', visible ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
-    });
-
-    // Chỉ lưu tên tài khoản trên trình duyệt khi người dùng chọn ghi nhớ.
-    const username = document.getElementById('ten');
-    const remember = document.getElementById('remember-name');
-    try {
-        const savedName = localStorage.getItem('examhub.username');
-        remember.checked = Boolean(savedName);
-        if (savedName && !username.value && !document.querySelector('[role="alert"]')) {
-            username.value = savedName;
-        }
-        remember.parentElement.hidden = false;
-        remember.addEventListener('change', function () {
-            if (!remember.checked) localStorage.removeItem('examhub.username');
-        });
-        username.form.addEventListener('submit', function () {
-            if (remember.checked) localStorage.setItem('examhub.username', username.value.trim());
-        });
-    } catch {
-        // Biểu mẫu vẫn hoạt động khi trình duyệt chặn bộ nhớ cục bộ.
-    }
-</script>
+<script src="scripts/login.js" defer></script>
 </body>
 </html>

@@ -1,4 +1,7 @@
-<?php session_start(); ?>
+<?php
+session_start();
+$trangChu = true;
+?>
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -8,11 +11,11 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="workspace">
-<?php
-$trangChu = true;
-require __DIR__ . '/menu.php';
-?>
+<!-- Thanh điều hướng dùng chung -->
+<?php require __DIR__ . '/menu.php'; ?>
+
 <main class="content home">
+    <!-- Giới thiệu hệ thống -->
     <section class="intro">
         <div>
             <h1>Thi TOEIC 4 kỹ năng <span aria-hidden="true">✨</span></h1>
@@ -34,6 +37,7 @@ require __DIR__ . '/menu.php';
         </dl>
     </section>
 
+    <!-- Cấu trúc bài thi theo bốn kỹ năng -->
     <section id="cau-truc">
         <h2>Cấu trúc bài thi <span aria-hidden="true">🏅</span></h2>
         <div class="skills">
@@ -107,7 +111,8 @@ require __DIR__ . '/menu.php';
         </div>
     </section>
 
-    <section>
+    <!-- Quyền truy cập theo vai trò -->
+    <section id="vai-tro">
         <h2>Quyền truy cập theo vai trò</h2>
         <div class="sheet">
             <table>
@@ -122,5 +127,6 @@ require __DIR__ . '/menu.php';
         </div>
     </section>
 </main>
+<script src="scripts/menu.js" defer></script>
 </body>
 </html>
