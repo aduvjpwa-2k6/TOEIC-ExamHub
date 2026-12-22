@@ -4,10 +4,12 @@ require_once __DIR__ . '/cau-hoi.php';
 // Đọc cấu trúc theo bốn cấp, dùng chung khi soạn đề, công bố ca và cấp bài.
 function cacCauTrongDe($maDe)
 {
-    return danhSach('SELECT test_questions.id, question_id, criteria_set_id, max_raw,
+    $cotAudio = cauTrucNhom9() ? 'audio' : 'audio_url';
+    $cotAnh = cauTrucNhom9() ? 'image' : 'image_url';
+    return danhSach("SELECT test_questions.id, question_id, test_questions.criteria_set_id, max_raw,
             test_skills.skill_id, skill_code, skill_name, limit_time, test_skills.id AS ma_phan_thi,
             test_skills.position AS thu_tu, test_sections.part_id, part_number, test_groups.question_group_id,
-            questions.question_text, audio_url, image_url
+            questions.question_text, question_groups.$cotAudio AS audio_url, question_groups.$cotAnh AS image_url
         FROM test_skills JOIN skills ON skills.id = test_skills.skill_id
         JOIN test_sections ON test_skill_id = test_skills.id
         JOIN parts ON parts.id = test_sections.part_id AND parts.skill_id = test_skills.skill_id
@@ -15,9 +17,9 @@ function cacCauTrongDe($maDe)
         JOIN question_groups ON question_groups.id = test_groups.question_group_id AND question_groups.part_id = parts.id
         JOIN test_questions ON group_id = test_groups.id
         JOIN questions ON questions.id = question_id AND questions.question_group_id = question_groups.id
-        LEFT JOIN criteria_sets ON criteria_sets.id = criteria_set_id
+        LEFT JOIN criteria_sets ON criteria_sets.id = test_questions.criteria_set_id
         WHERE test_id = ?
-        ORDER BY test_skills.position, test_sections.position, test_groups.position, test_questions.position', [$maDe]);
+        ORDER BY test_skills.position, test_sections.position, test_groups.position, test_questions.position", [$maDe]);
 }
 
 function kiemTraDe($maDe)

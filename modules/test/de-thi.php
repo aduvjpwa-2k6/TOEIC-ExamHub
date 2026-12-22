@@ -57,11 +57,12 @@ if ($guiBieuMau) {
     $maNhomVuaLuu = [];
     $thoiGian = docMang($_POST, 'giay');
     $boCham = docMang($_POST, 'bo');
+    $cotBoMacDinh = cauTrucNhom9() ? 'criteria_set_id' : 'default_criteria_set_id';
     foreach ($sapXep as $viTri => $maCau) {
-        $cau = motDong('SELECT question_group_id, part_id, skill_id, skill_code FROM questions
+        $cau = motDong("SELECT question_group_id, part_id, skill_id, skill_code, questions.$cotBoMacDinh AS bo_mac_dinh FROM questions
             JOIN question_groups ON question_group_id = question_groups.id
             JOIN parts ON parts.id = part_id JOIN skills ON skills.id = skill_id
-            WHERE questions.id = ? FOR UPDATE', [$maCau]);
+            WHERE questions.id = ? FOR UPDATE", [$maCau]);
         kiemTra($cau, 'Không tìm thấy câu hỏi đã chọn.');
         $kyNang = $cau['skill_id'];
         $phan = $cau['part_id'];
@@ -81,7 +82,7 @@ if ($guiBieuMau) {
         }
         $maBo = null;
         if (!tracNghiem($cau['skill_code'])) {
-            $maBo = (int) docChu($boCham, $maCau);
+            $maBo = (int) (docChu($boCham, $maCau) ?: $cau['bo_mac_dinh']);
             kiemTra(motDong('SELECT id FROM criteria_sets WHERE id = ? FOR UPDATE', [$maBo]), 'Chọn bộ chấm cho câu ' . $maCau);
         }
         thucHien('INSERT INTO test_questions (group_id, question_id, position, criteria_set_id)
@@ -93,28 +94,31 @@ if ($guiBieuMau) {
 
 $tieuDeTrang = $ma ? ($daDung ? 'Chi tiết đề thi' : 'Sửa đề thi') : 'Thêm đề thi';
 $cacBo = danhSach('SELECT id, name, max_raw FROM criteria_sets ORDER BY name');
+$cacPhan = danhSach('SELECT skill_id, part_number FROM parts ORDER BY part_number');
 require $thuMucGiaoDien . '/header.php';
 ?>
 <form method="post" id="test-editor">
     <?php maBaoVe(); ?>
     <article>
         <label>Tên đề<input name="ten" value="<?php echo hienThi($de['title']); ?>" maxlength="200" required></label>
-        <p>Chỉ những kỹ năng có câu được chọn mới xuất hiện trong đề.</p>
+        <h2>Thêm câu hỏi theo kỹ năng</h2>
         <div class="columns">
         <?php
         $macDinh = ['listening' => 2700, 'reading' => 4500, 'writing' => 3600, 'speaking' => 1200];
         foreach ($cacKyNang as $kyNang) {
             $soGiay = $thoiLuong[$kyNang['id']] ?? $macDinh[$kyNang['skill_code']] ?? '';
             ?>
-            <label><?php echo $kyNang['skill_name']; ?> (giây)
-                <input type="number" min="1" name="giay[<?php echo $kyNang['id']; ?>]" value="<?php echo $soGiay; ?>">
-            </label>
+            <div>
+                <label for="time-<?= $kyNang['id'] ?>"><?= hienThi($kyNang['skill_name']) ?> (giây)</label>
+                <input id="time-<?= $kyNang['id'] ?>" type="number" min="1" name="giay[<?= $kyNang['id'] ?>]" value="<?= $soGiay ?>">
+                <button type="button" class="cancel" data-pick-skill="<?= $kyNang['id'] ?>">+ Câu <?= hienThi($kyNang['skill_name']) ?></button>
+            </div>
         <?php } ?>
         </div>
     </article>
     <div class="gv-heading">
         <h2 id="chosen-count" aria-live="polite">Câu hỏi đã chọn</h2>
-        <button type="button" id="open-picker">+ Chọn câu hỏi</button>
+        <button type="button" id="open-rubrics" hidden>Gán bộ tiêu chí</button>
     </div>
     <p>Các câu cùng kỹ năng, phần và nhóm được xếp liền nhau theo lần xuất hiện đầu tiên.</p>
     <div id="chosen"></div>
@@ -130,25 +134,36 @@ require $thuMucGiaoDien . '/header.php';
 </form>
 <dialog id="picker" aria-labelledby="picker-heading">
     <div class="gv-heading">
-        <h2 id="picker-heading">Chọn câu hỏi</h2>
-        <button type="button" class="cancel" id="close-picker">Xong</button>
+        <div>
+            <h2 id="picker-heading">Chọn câu hỏi</h2>
+            <small id="picker-count" aria-live="polite"></small>
+        </div>
+        <button type="button" class="cancel dialog-close" id="close-picker" aria-label="Đóng hộp chọn câu hỏi">×</button>
     </div>
     <form id="search" class="filters">
         <label>Từ khóa<input type="search" name="q" placeholder="Mã câu, nội dung, ngữ liệu"></label>
-        <label>Kỹ năng<select name="skill"><option value="">Tất cả</option>
-        <?php foreach ($cacKyNang as $kn) { ?>
-            <option value="<?= $kn['id'] ?>"><?= hienThi($kn['skill_name']) ?></option>
-        <?php } ?>
-        </select></label>
+        <input type="hidden" name="skill">
         <label>Phần<select name="part"><option value="">Tất cả</option>
-        <?php foreach (danhSach('SELECT DISTINCT part_number FROM parts ORDER BY part_number') as $p) { ?>
-            <option><?= $p['part_number'] ?></option>
-        <?php } ?>
         </select></label>
         <button>Tìm kiếm</button>
     </form>
     <div id="results" aria-live="polite"></div>
     <div id="result-pages" class="actions"></div>
 </dialog>
-<script type="application/json" id="test-data"><?= json_encode([$cauDaChon, $cacBo], JSON_HEX_TAG) ?></script>
+<dialog id="rubrics" aria-labelledby="rubrics-heading">
+    <div class="gv-heading">
+        <h2 id="rubrics-heading">Gán bộ tiêu chí cho câu hỏi</h2>
+        <button type="button" class="cancel dialog-close" id="close-rubrics" aria-label="Đóng hộp gán bộ tiêu chí">×</button>
+    </div>
+    <p id="rubrics-summary" aria-live="polite"></p>
+    <div id="rubrics-list"></div>
+    <p>Nếu chưa có bộ phù hợp, hãy tạo bộ mới rồi quay lại tải danh sách.</p>
+    <div class="actions">
+        <button type="button" id="apply-rubrics" disabled>Áp dụng</button>
+        <a class="nut cancel" target="_blank" rel="noopener" href="?trang=tieu-chi&amp;che_do=them">Tạo bộ tiêu chí (tab mới)</a>
+        <button type="button" class="cancel" id="reload-rubrics">Tải lại bộ tiêu chí</button>
+    </div>
+    <p role="status" id="rubrics-status" hidden></p>
+</dialog>
+<script type="application/json" id="test-data"><?= json_encode([$cauDaChon, $cacBo, array_column($cacKyNang, 'skill_name', 'id'), $cacPhan], JSON_HEX_TAG) ?></script>
 <script src="templates/assets/js/soan-de.js" defer></script>

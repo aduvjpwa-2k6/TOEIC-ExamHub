@@ -1,11 +1,13 @@
 <?php
 $ky = ['title' => '', 'description' => ''];
+$suaKy = docChu($_GET, 'che_do') === 'sua';
 if ($ma > 0) {
     $ky = motDong('SELECT * FROM exams WHERE id = ? AND created_by = ? FOR UPDATE', [$ma, $maNguoiDung]);
     kiemTra($ky, 'Bạn không quản lý kỳ thi này.');
 }
 if ($guiBieuMau) {
     if ($thaoTac === 'xoa') {
+        kiemTra($ma > 0, 'Không tìm thấy kỳ thi cần xóa.');
         kiemTra(!motDong('SELECT id FROM exam_sessions WHERE exam_id = ?', [$ma]), 'Kỳ thi vẫn còn ca thi.');
         thucHien('DELETE FROM exams WHERE id = ?', [$ma]);
     } else {
@@ -14,11 +16,14 @@ if ($guiBieuMau) {
         if ($ma > 0) {
             thucHien('UPDATE exams SET title = ?, description = ? WHERE id = ?', [$ten, $moTa, $ma]);
         } else {
-            thucHien('INSERT INTO exams (title, description, created_by, created_at) VALUES (?, ?, ?, UTC_TIMESTAMP(3))',
-                     [$ten, $moTa, $maNguoiDung]);
+            $ma = themMoi('INSERT INTO exams (title, description, created_by, created_at) VALUES (?, ?, ?, UTC_TIMESTAMP(3))',
+                          [$ten, $moTa, $maNguoiDung]);
         }
     }
-    daLuu($trang, 'Đã cập nhật kỳ thi.');
+    daLuu($ma && $thaoTac !== 'xoa' ? 'ca-thi&ky=' . $ma : $trang, 'Đã cập nhật kỳ thi.');
+}
+if ($ma && !$suaKy) {
+    chuyenTrang('dashboard.php?trang=ca-thi&ky=' . $ma);
 }
 if (!$ma && !$themMoi) {
     $nutThem = 'Thêm kỳ thi';
@@ -35,12 +40,12 @@ if (!$ma && !$themMoi) {
         <tr><th>Tên kỳ thi</th><th>Thời lượng theo đề (phút)</th><th>Số ca</th><th>Trạng thái</th><th></th></tr>
         <?php foreach ($cacKy as $dong) { ?>
         <tr>
-            <td><b><?= hienThi($dong['title']) ?></b><small><?= hienThi($dong['description']) ?></small></td>
+            <td><a href="?trang=ca-thi&amp;ky=<?= $dong['id'] ?>"><?= hienThi($dong['title']) ?></a><small><?= hienThi($dong['description']) ?></small></td>
             <td><?= hienThi($dong['thoi_luong'] ?? 'Chưa gắn đề') ?></td>
             <td><?= $dong['so_ca'] ?></td>
             <td><?= $dong['cong_bo'] ? 'Đã có ca công bố' : ($dong['so_ca'] ? 'Nháp' : 'Chưa có ca') ?></td>
-            <td><div class="actions"><a href="?trang=quan-ly-ky-thi&id=<?= $dong['id'] ?>">Sửa</a>
-            <a href="?trang=ca-thi&ky=<?= $dong['id'] ?>">Thêm ca</a></div></td>
+            <td><div class="actions"><a href="?trang=ca-thi&amp;ky=<?= $dong['id'] ?>">Xem ca thi</a>
+            <a href="?trang=quan-ly-ky-thi&amp;id=<?= $dong['id'] ?>&amp;che_do=sua">Sửa</a></div></td>
         </tr>
         <?php } ?>
     </table></div>

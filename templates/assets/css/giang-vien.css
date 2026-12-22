@@ -69,9 +69,12 @@
 .filters button { margin: 0; }
 .filters a { padding-block: 10px; }
 .sheet summary { padding: 0; font-weight: 500; color: #253e6b; }
-#picker { width: min(950px, 95vw); max-height: 88dvh; border: 0; padding: 22px; color: inherit; border-radius: 16px; }
-#picker::backdrop { background: #0c1c3c80; }
-#picker .gv-heading { position: sticky; top: -22px; background: white; padding: 10px 0; }
+#picker, #rubrics { width: min(950px, 95vw); max-height: 88dvh; border: 0; padding: 22px; color: inherit; border-radius: 16px; }
+#picker::backdrop, #rubrics::backdrop { background: #0c1c3c80; }
+#picker .gv-heading, #rubrics .gv-heading { position: sticky; top: -22px; background: white; padding: 10px 0; }
+.quan-ly button.dialog-close { min-width: 44px; min-height: 44px; padding: 0; font-size: 26px; line-height: 1; }
+#rubrics-list label { flex: 1 1 225px; margin: 0; }
+#question-editor [hidden], #open-rubrics[hidden] { display: none; }
 .quan-ly .question-row { background: white; margin: 0; border-bottom: 1px solid #dee5f3; padding: 12px; }
 .question-row div { flex: 1 1 190px; min-width: 0; }
 .question-row input[type=number] { width: 82px; }

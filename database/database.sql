@@ -38,6 +38,13 @@ CREATE TABLE question_groups (
     FOREIGN KEY (part_id) REFERENCES parts(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE criteria_sets (
+    id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+    set_code VARCHAR(64) NOT NULL UNIQUE,
+    name VARCHAR(150) NOT NULL,
+    max_raw DECIMAL(7,2) NOT NULL CHECK (max_raw > 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 CREATE TABLE questions (
     id INT PRIMARY KEY AUTO_INCREMENT,
     question_group_id BIGINT UNSIGNED NOT NULL,
@@ -46,8 +53,10 @@ CREATE TABLE questions (
     question_text TEXT NULL,
     explanation TEXT NULL,
     edited_at DATETIME(3) NULL,
+    default_criteria_set_id BIGINT UNSIGNED NULL,
     FOREIGN KEY (question_group_id) REFERENCES question_groups(id),
     FOREIGN KEY (created_by) REFERENCES users(id),
+    CONSTRAINT fk_questions_default_criteria FOREIGN KEY (default_criteria_set_id) REFERENCES criteria_sets(id),
     CHECK (edited_at >= created_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -56,13 +65,6 @@ CREATE TABLE question_options (
     option_text TEXT NULL,
     is_correct TINYINT(1) NOT NULL DEFAULT 0 CHECK (is_correct IN (0,1)),
     FOREIGN KEY (question_id) REFERENCES questions(id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-CREATE TABLE criteria_sets (
-    id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
-    set_code VARCHAR(64) NOT NULL UNIQUE,
-    name VARCHAR(150) NOT NULL,
-    max_raw DECIMAL(7,2) NOT NULL CHECK (max_raw > 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE criteria (

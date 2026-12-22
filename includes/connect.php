@@ -10,5 +10,5 @@ try {
     mysqli_query($ketNoi, "SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED");
 } catch (mysqli_sql_exception $loiKetNoi) {
     http_response_code(503);
-    exit('Chưa kết nối được MySQL. Kiểm tra config.local.php và nhập database.sql theo README.md.');
+    exit('Chưa kết nối được MySQL. Kiểm tra config.local.php và hướng dẫn nhập CSDL trong README.md.');
 }
