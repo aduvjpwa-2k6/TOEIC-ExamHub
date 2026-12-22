@@ -39,6 +39,7 @@
     font-weight: 600;
     color: white;
 }
+.session-list-actions > .nut { margin-inline-start: auto; }
 .quan-ly .cancel { color: var(--blue); background: #e8eefd; }
 .quan-ly .cancel:hover { background: #dce5ff; }
 .quan-ly button.xoa { background: #fff0ee; color: #ae2130; }

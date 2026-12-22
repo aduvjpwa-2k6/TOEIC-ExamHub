@@ -11,7 +11,7 @@ $cacCa = danhSach("SELECT c.*, e.title,
     WHERE c.exam_id=? ORDER BY c.start_join_time DESC, c.id DESC", [$maKy]);
 require $thuMucGiaoDien . '/header.php';
 ?>
-<div class="actions">
+<div class="actions session-list-actions">
     <a href="?trang=quan-ly-ky-thi">← Danh sách kỳ thi</a>
     <a class="nut" href="?trang=ca-thi&amp;ky=<?= $maKy ?>&amp;che_do=them">+ Thêm ca thi</a>
 </div>
