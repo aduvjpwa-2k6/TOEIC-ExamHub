@@ -51,7 +51,7 @@ foreach (cacPhanCuaLuot($ma) as $phan) {
                 hienNguLieu($cau);
                 $nhomTruoc = $cau['group_id'];
             } ?>
-            <h3>Câu <?php echo $cau['display_position']; ?><?php if ($moDapAn) { echo '. ' . hienThi($cau['question_text']); } ?></h3>
+            <h3>Câu <?php echo $cau['so_cau']; ?><?php if ($moDapAn) { echo '. ' . hienThi($cau['question_text']); } ?></h3>
             <?php if ($tuDong) { ?>
                 <p>Lựa chọn của bạn
                     <?php if ($cau['chosen_option']) { echo hienThi($cau['chosen_option']); } else { echo 'Bỏ trống'; } ?>
@@ -82,3 +82,4 @@ foreach (cacPhanCuaLuot($ma) as $phan) {
         </details>
     </article>
 <?php } ?>
+

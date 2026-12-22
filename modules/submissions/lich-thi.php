@@ -16,44 +16,63 @@ if (!$lich) {
 }
 foreach ($lich as $ca) {
     $de = motDong('SELECT test_id FROM session_tests WHERE session_id = ? LIMIT 1', [$ca['session_id']]);
-    $cacPhan = danhSach('SELECT skill_name, limit_time, test_skills.id FROM test_skills
+    $cacPhan = danhSach('SELECT skill_name, limit_time FROM test_skills
         JOIN skills ON skills.id = skill_id WHERE test_id = ? ORDER BY position', [$de['test_id']]);
+    $thoiLuong = [];
+    foreach ($cacPhan as $phan) {
+        $giay = (int) $phan['limit_time'];
+        $thoiLuong[] = $phan['skill_name'] . ' ' . ($giay % 60 === 0 ? intdiv($giay, 60) . ' phút' : $giay . ' giây');
+    }
+
     $bayGio = gioMayChu();
+    if ($ca['ma_luot']) {
+        mysqli_begin_transaction($ketNoi);
+        $dangLam = capNhatDongHo($ca['ma_luot']);
+        mysqli_commit($ketNoi);
+        $trangThai = $dangLam ? 'doing' : 'finished';
+    } elseif ($bayGio < $ca['start_join_time']) {
+        $trangThai = 'upcoming';
+    } elseif ($bayGio >= $ca['end_join_time']) {
+        $trangThai = 'closed';
+    } else {
+        $trangThai = 'open';
+    }
+    $nhan = match ($trangThai) {
+        'doing' => 'Đang làm bài',
+        'finished' => 'Đã kết thúc bài thi',
+        'upcoming' => 'Chưa đến giờ mở ca',
+        'closed' => 'Ca đã ngừng nhận lượt mới',
+        'open' => 'Đang mở phòng',
+    };
     ?>
-    <article>
-        <h2><?php echo hienThi($ca['title']); ?> · <?php echo hienThi($ca['name']); ?></h2>
-        <p><?php echo hienThi($ca['description']); ?></p>
-        <strong>Mã dự thi <?php echo hienThi($ca['exam_code']); ?></strong>
-        <p>Phòng thi <?php echo hienThi($ca['room']); ?> · Giờ Việt Nam</p>
-        <p>Mở lúc <?php echo gioVietNam($ca['start_join_time']); ?> · Ngừng nhận lượt mới lúc <?php echo gioVietNam($ca['end_join_time']); ?></p>
-        <ul>
-        <?php foreach ($cacPhan as $phan) {
-            $cacMuc = danhSach('SELECT part_number, COUNT(*) AS so_cau FROM test_sections
-                JOIN parts ON parts.id = part_id JOIN test_groups ON test_section_id = test_sections.id
-                JOIN test_questions ON group_id = test_groups.id WHERE test_skill_id = ?
-                GROUP BY test_sections.id, part_number ORDER BY test_sections.position', [$phan['id']]); ?>
-            <li><b><?php echo $phan['skill_name']; ?> · <?php echo $phan['limit_time']; ?> giây</b>
-                <?php foreach ($cacMuc as $muc) { ?>
-                    · Phần <?php echo $muc['part_number']; ?> (<?php echo $muc['so_cau']; ?> câu)
-                <?php } ?>
-            </li>
+    <article class="exam-card">
+        <div class="exam-heading">
+            <h2><?php echo hienThi($ca['title']); ?></h2>
+            <span class="exam-status <?php echo $trangThai; ?>"><?php echo $nhan; ?></span>
+        </div>
+        <?php if (trim($ca['description'] ?? '') !== '') { ?>
+            <p class="exam-description"><?php echo hienThi($ca['description']); ?></p>
         <?php } ?>
-        </ul>
-        <?php if ($ca['ma_luot']) {
-            mysqli_begin_transaction($ketNoi);
-            $dangLam = capNhatDongHo($ca['ma_luot']);
-            mysqli_commit($ketNoi);
-            if ($dangLam) { ?>
-                <a class="nut" href="?trang=lam-bai&id=<?php echo $ca['ma_luot']; ?>">Tiếp tục làm bài</a>
-            <?php } else { ?>
-                <a class="nut" href="?trang=ket-qua&id=<?php echo $ca['ma_luot']; ?>">Xem kết quả</a>
-            <?php }
-        } elseif ($bayGio < $ca['start_join_time']) { ?>
-            <p>Chưa đến giờ mở ca.</p>
-        <?php } elseif ($bayGio >= $ca['end_join_time']) { ?>
-            <p>Ca đã ngừng nhận lượt mới.</p>
-        <?php } else { ?>
-            <form method="post" action="?trang=ky-thi-cua-toi&id=<?php echo $ca['id']; ?>">
+        <dl class="exam-info">
+            <dt>Mã dự thi</dt>
+            <dd><code><?php echo hienThi($ca['exam_code']); ?></code></dd>
+            <dt>Ca thi</dt>
+            <dd><?php echo hienThi($ca['name']); ?></dd>
+            <dt>Mở lúc</dt>
+            <dd><?php echo gioVietNam($ca['start_join_time']); ?></dd>
+            <dt>Ngừng nhận lượt mới</dt>
+            <dd><?php echo gioVietNam($ca['end_join_time']); ?></dd>
+            <dt>Phòng thi</dt>
+            <dd><?php echo hienThi($ca['room']); ?></dd>
+            <dt>Thời lượng</dt>
+            <dd><?php echo hienThi(implode(' · ', $thoiLuong)); ?></dd>
+        </dl>
+        <?php if ($trangThai === 'doing') { ?>
+            <a class="nut" href="?trang=lam-bai&amp;id=<?php echo $ca['ma_luot']; ?>">Tiếp tục làm bài</a>
+        <?php } elseif ($trangThai === 'finished') { ?>
+            <a class="nut" href="?trang=ket-qua&amp;id=<?php echo $ca['ma_luot']; ?>">Xem kết quả</a>
+        <?php } elseif ($trangThai === 'open') { ?>
+            <form method="post" action="?trang=ky-thi-cua-toi&amp;id=<?php echo $ca['id']; ?>">
                 <?php maBaoVe(); ?>
                 <input type="hidden" name="ma_thi" value="<?php echo hienThi($ca['exam_code']); ?>">
                 <p>Đồng hồ bắt đầu chạy ngay khi bạn vào phòng thi.</p>

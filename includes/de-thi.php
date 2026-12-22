@@ -7,7 +7,7 @@ function cacCauTrongDe($maDe)
     return danhSach('SELECT test_questions.id, question_id, criteria_set_id, max_raw,
             test_skills.skill_id, skill_code, skill_name, limit_time, test_skills.id AS ma_phan_thi,
             test_skills.position AS thu_tu, test_sections.part_id, part_number, test_groups.question_group_id,
-            audio_url, image_url
+            questions.question_text, audio_url, image_url
         FROM test_skills JOIN skills ON skills.id = test_skills.skill_id
         JOIN test_sections ON test_skill_id = test_skills.id
         JOIN parts ON parts.id = test_sections.part_id AND parts.skill_id = test_skills.skill_id

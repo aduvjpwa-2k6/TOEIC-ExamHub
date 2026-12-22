@@ -32,6 +32,14 @@ function kiemTraKho($cacDe)
 }
 
 $maKy = (int) docChu($_GET, 'ky');
+if (!$ma && !$maKy && !$themMoi && !$guiBieuMau) {
+    require __DIR__ . '/danh-sach-ca.php';
+    return;
+}
+$cacKy = danhSach('SELECT id, title FROM exams WHERE created_by = ? ORDER BY id DESC', [$maNguoiDung]);
+if (!$ma && $guiBieuMau) {
+    $maKy = (int) docChu($_POST, 'ky');
+}
 $ca = ['name' => '', 'room' => '', 'published_at' => null];
 $batDau = '';
 $ketThuc = '';
@@ -49,7 +57,7 @@ if ($ma > 0) {
     $thiSinh = array_column(danhSach('SELECT candidate_id FROM session_candidates WHERE session_id = ?', [$ma]), 'candidate_id');
 }
 $ky = motDong('SELECT * FROM exams WHERE id = ? AND created_by = ? FOR UPDATE', [$maKy, $maNguoiDung]);
-kiemTra($ky, 'Bạn không quản lý kỳ thi này.');
+kiemTra((!$maKy && !$ma && !$guiBieuMau) || $ky, 'Bạn không quản lý kỳ thi này.');
 
 if ($guiBieuMau) {
     $daThi = motDong('SELECT submissions.id FROM submissions JOIN session_candidates
@@ -76,7 +84,7 @@ if ($guiBieuMau) {
         $lenh = thucHien('UPDATE exam_sessions SET published_at = UTC_TIMESTAMP(3)
             WHERE id = ? AND start_join_time > UTC_TIMESTAMP(3) AND end_join_time > start_join_time', [$ma]);
         kiemTra(mysqli_stmt_affected_rows($lenh) === 1, 'Chỉ công bố trước giờ mở. Hãy chỉnh lịch trong bản nháp.');
-        daLuu('quan-ly-ky-thi', 'Đã công bố ca thi.');
+        daLuu('ca-thi', 'Đã công bố ca thi.');
     }
 
     thucHien('DELETE FROM exam_session_grader WHERE exam_session_id = ?', [$ma]);
@@ -84,7 +92,7 @@ if ($guiBieuMau) {
     if ($thaoTac === 'xoa') {
         kiemTra(!$thiSinh, 'Hãy gỡ hết thí sinh và lưu bản nháp trước khi xóa.');
         thucHien('DELETE FROM exam_sessions WHERE id = ?', [$ma]);
-        daLuu('quan-ly-ky-thi', 'Đã xóa ca.');
+        daLuu('ca-thi', 'Đã xóa ca.');
     }
 
     $ten = batBuoc('ten', 'Tên ca', 150);
@@ -128,12 +136,14 @@ if ($guiBieuMau) {
     }
     daLuu('ca-thi&id=' . $ma, 'Đã lưu bản nháp. Hãy kiểm tra và công bố trước giờ mở.');
 }
+$tieuDeTrang = $ma ? ($ca['published_at'] ? 'Chi tiết ca thi' : 'Sửa ca thi') : 'Thêm ca thi';
 require $thuMucGiaoDien . '/header.php';
 ?>
-<a href="?trang=quan-ly-ky-thi">← Danh sách kỳ thi</a>
+<a href="?trang=ca-thi">← Danh sách ca thi</a>
+<?php if (!$cacKy) { ?><p>Hãy <a href="?trang=quan-ly-ky-thi&che_do=them">thêm kỳ thi</a> trước khi tạo ca.</p><?php return; } ?>
 <article>
-    <h2><?php echo hienThi($ky['title']); ?></h2>
     <?php if ($ma) { ?>
+    <h2><?= hienThi($ky['title']) ?></h2>
     <form method="post">
         <?php maBaoVe(); ?>
         <?php if ($ca['published_at']) { ?>
@@ -150,6 +160,14 @@ require $thuMucGiaoDien . '/header.php';
     <?php } ?>
     <form method="post">
         <?php maBaoVe(); ?>
+        <?php if (!$ma) { ?>
+            <label>Kỳ thi<select name="ky" required>
+                <option value="">Chọn kỳ thi</option>
+                <?php foreach ($cacKy as $dongKy) { ?>
+                    <option value="<?= $dongKy['id'] ?>" <?= $dongKy['id'] == $maKy ? 'selected' : '' ?>><?= hienThi($dongKy['title']) ?></option>
+                <?php } ?>
+            </select></label>
+        <?php } ?>
         <fieldset <?php if ($ca['published_at']) { echo 'disabled'; } ?>>
             <legend>Lịch thi theo giờ Việt Nam</legend>
             <div class="columns">

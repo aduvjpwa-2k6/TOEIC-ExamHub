@@ -59,9 +59,39 @@ if ($guiBieuMau) {
     daLuu($trang, 'Đã lưu bộ tiêu chí.');
 }
 
+if (!$ma && !$themMoi) {
+    $nutThem = 'Thêm bộ tiêu chí';
+    $cacBo = danhSach("SELECT b.*,
+        (SELECT COUNT(*) FROM criteria WHERE set_id=b.id) so_muc,
+        (SELECT GROUP_CONCAT(DISTINCT k.skill_name ORDER BY k.skill_name SEPARATOR ', ')
+         FROM test_questions tq JOIN questions q ON q.id=tq.question_id
+         JOIN question_groups n ON n.id=q.question_group_id JOIN parts p ON p.id=n.part_id
+         JOIN skills k ON k.id=p.skill_id WHERE tq.criteria_set_id=b.id) ky_nang,
+        EXISTS(SELECT 1 FROM attempt_item_grades WHERE criteria_set_id=b.id) da_cham
+        FROM criteria_sets b ORDER BY b.id DESC");
+    require $thuMucGiaoDien . '/header.php';
+    ?>
+    <div class="sheet"><table>
+    <tr><th>Tên</th><th>Kỹ năng</th><th>Số tiêu chí</th><th>Tổng điểm</th><th></th></tr>
+    <?php foreach ($cacBo as $dong) { ?>
+        <tr>
+            <td><?= hienThi($dong['name']) ?><small><?= hienThi($dong['set_code']) ?></small></td>
+            <td><?= hienThi($dong['ky_nang'] ?? 'Chưa gắn câu hỏi') ?></td>
+            <td><?= $dong['so_muc'] ?: 'Chấm tổng thể' ?></td><td><?= (float)$dong['max_raw'] ?></td>
+            <td><form class="actions" method="post" action="?trang=tieu-chi&id=<?= $dong['id'] ?>">
+                <a href="?trang=tieu-chi&id=<?= $dong['id'] ?>"><?= $dong['ky_nang'] || $dong['da_cham'] ? 'Xem / Sao chép' : 'Sửa' ?></a>
+                <?php if (!$dong['ky_nang'] && !$dong['da_cham']) { maBaoVe(); nutXoa(); } ?>
+            </form></td>
+        </tr>
+    <?php } ?>
+    </table></div>
+    <?php if (!$cacBo) { ?><p>Chưa có bộ tiêu chí.</p><?php }
+    return;
+}
+$tieuDeTrang = !$ma ? 'Thêm bộ tiêu chí' : ($daDung ? 'Chi tiết bộ tiêu chí' : 'Sửa bộ tiêu chí');
 require $thuMucGiaoDien . '/header.php';
 ?>
-<article>
+<article class="editor wide">
     <h2>Tiêu chí cho câu Viết hoặc Nói</h2>
     <form method="post">
         <?php maBaoVe(); ?>
@@ -71,9 +101,9 @@ require $thuMucGiaoDien . '/header.php';
             <label>Điểm tối đa<input type="number" name="toi_da" value="<?php echo $bo['max_raw']; ?>" step="0.01" min="0.01" required></label>
         </div>
         <p>Để trống các dòng bên dưới để chấm một điểm chung. Khi chấm chi tiết, tổng điểm các tiêu chí phải bằng điểm tối đa.</p>
-        <div class="sheet"><table>
+        <div class="sheet"><table id="criteria-rows">
             <tr><th>Thứ tự</th><th>Tiêu chí</th><th>Mô tả</th><th>Điểm</th><th>Bỏ</th></tr>
-            <?php for ($so = 1; $so <= 4; $so++) {
+            <?php if (!$thanhPhan) {
                 $thanhPhan[] = ['position' => count($thanhPhan) + 1, 'name' => '', 'description' => '', 'max_score' => ''];
             }
             foreach ($thanhPhan as $so => $muc) { ?>
@@ -86,22 +116,41 @@ require $thuMucGiaoDien . '/header.php';
                 </tr>
             <?php } ?>
         </table></div>
+        <button type="button" class="cancel" id="add-criterion">+ Thêm tiêu chí</button>
+        <p id="total-score" aria-live="polite"></p>
         <?php if (!$daDung) { ?>
             <button name="thao_tac" value="luu">Lưu bộ tiêu chí</button>
             <?php if ($ma) { nutXoa(); } ?>
         <?php } else { ?><p>Bộ này đã được sử dụng. Đặt mã khác để tạo bộ mới.</p><?php } ?>
         <?php if ($ma) { ?>
             <button name="thao_tac" value="sao-chep">Lưu thành bộ mới</button>
-            <a href="?trang=tieu-chi">Hủy</a>
         <?php } ?>
+        <a class="nut cancel" href="?trang=tieu-chi">Hủy</a>
     </form>
 </article>
-<div class="sheet"><table>
-    <tr><th>Mã bộ</th><th>Tên bộ</th><th>Điểm tối đa</th></tr>
-    <?php foreach (danhSach('SELECT * FROM criteria_sets ORDER BY id DESC') as $bo) { ?>
-    <tr>
-        <td><a href="?trang=tieu-chi&id=<?php echo $bo['id']; ?>"><?php echo hienThi($bo['set_code']); ?></a></td>
-        <td><?php echo hienThi($bo['name']); ?></td><td><?php echo $bo['max_raw']; ?></td>
-    </tr>
-    <?php } ?>
-</table></div>
+<script>
+    const rows = document.getElementById('criteria-rows');
+    function displayTotal() {
+        let total = 0;
+        for (const row of Array.from(rows.rows).slice(1)) {
+            if (!row.querySelector('[type=checkbox]').checked) {
+                total += Math.round(Number(row.querySelector('[name$="[diem]"]').value) * 100);
+            }
+        }
+        document.getElementById('total-score').textContent = 'Tổng điểm các tiêu chí: ' + total / 100;
+    }
+    document.getElementById('add-criterion').onclick = () => {
+        const index = rows.rows.length - 1;
+        const next = rows.rows[index].cloneNode(true);
+        const positions = Array.from(rows.querySelectorAll('[name$="[thu_tu]"]'), field => Number(field.value));
+        for (const field of next.querySelectorAll('input')) {
+            field.name = field.name.replace(/^muc\[\d+\]/, 'muc[' + index + ']');
+            if (field.type === 'checkbox') field.checked = false;
+            else field.value = field.name.endsWith('[thu_tu]') ? Math.max(...positions) + 1 : '';
+        }
+        rows.tBodies[0].append(next);
+        next.querySelector('[name$="[ten]"]').focus();
+    };
+    rows.addEventListener('input', displayTotal);
+    displayTotal();
+</script>

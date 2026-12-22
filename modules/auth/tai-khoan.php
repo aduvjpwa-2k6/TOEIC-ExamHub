@@ -1,8 +1,10 @@
 <?php
 if ($guiBieuMau) {
-    if ($thaoTac === 'them') {
+    if ($thaoTac === 'them' || $thaoTac === 'sua') {
         $ten = batBuoc('ten', 'Tên đăng nhập', 50);
         $hoTen = batBuoc('ho_ten', 'Họ tên', 100);
+    }
+    if ($thaoTac === 'them') {
         $quyen = docChu($_POST, 'vai_tro');
         kiemTra(isset($tenVaiTro[$quyen]), 'Vai trò không hợp lệ.');
         kiemTra(!motDong('SELECT id FROM users WHERE username = ?', [$ten]), 'Tên đăng nhập đã được sử dụng.');
@@ -13,71 +15,126 @@ if ($guiBieuMau) {
     } else {
         $taiKhoan = motDong('SELECT id FROM users WHERE id = ? FOR UPDATE', [$ma]);
         kiemTra($taiKhoan, 'Tài khoản không tồn tại.');
-        kiemTra($ma != $maNguoiDung, 'Hãy dùng hồ sơ cá nhân để thay đổi thông tin của bạn.');
+
         if ($thaoTac === 'xoa') {
+            kiemTra($ma != $maNguoiDung, 'Bạn không thể xóa tài khoản đang đăng nhập.');
             // Khóa ngoại sẽ chặn xóa nếu người này đã có dữ liệu.
             try {
                 thucHien('DELETE FROM users WHERE id = ?', [$ma]);
             } catch (mysqli_sql_exception $loi) {
                 throw new Exception('Tài khoản đã được sử dụng. Hãy khóa tài khoản này.');
             }
-        } elseif ($thaoTac === 'dat-lai') {
-            kiemTra(docChu($_POST, 'mat_khau') !== '', 'Hãy nhập mật khẩu mới.');
-            $matKhau = password_hash($_POST['mat_khau'], PASSWORD_DEFAULT);
-            thucHien('UPDATE users SET password_hash = ? WHERE id = ?', [$matKhau, $ma]);
-        } elseif ($thaoTac === 'khoa' || $thaoTac === 'mo') {
-            $hoatDong = 0;
-            if ($thaoTac === 'mo') {
-                $hoatDong = 1;
+        } elseif ($thaoTac === 'sua') {
+            $trangThai = docChu($_POST, 'trang_thai');
+            kiemTra(in_array($trangThai, ['0', '1'], true), 'Trạng thái không hợp lệ.');
+            kiemTra($ma != $maNguoiDung || $trangThai === '1', 'Bạn không thể khóa tài khoản đang đăng nhập.');
+            kiemTra(!motDong('SELECT id FROM users WHERE username = ? AND id <> ?', [$ten, $ma]),
+                'Tên đăng nhập đã được sử dụng.');
+
+            $matKhauMoi = null;
+            if (docChu($_POST, 'mat_khau') !== '') {
+                if ($ma == $maNguoiDung) {
+                    kiemTra(password_verify($_POST['hien_tai'] ?? '', $nguoiDung['password_hash']),
+                        'Sai mật khẩu hiện tại.');
+                }
+                $matKhauMoi = password_hash($_POST['mat_khau'], PASSWORD_DEFAULT);
             }
-            thucHien('UPDATE users SET is_active = ? WHERE id = ?', [$hoatDong, $ma]);
+            thucHien('UPDATE users SET username = ?, full_name = ?, is_active = ?,
+                      password_hash = COALESCE(?, password_hash) WHERE id = ?',
+                      [$ten, $hoTen, $trangThai, $matKhauMoi, $ma]);
+        } else {
+            throw new Exception('Thao tác không hợp lệ.');
         }
     }
     daLuu($trang, 'Đã cập nhật danh sách tài khoản.');
 }
-$danhSachNguoiDung = danhSach('SELECT id, username, full_name, role, is_active FROM users ORDER BY id DESC');
-require $thuMucGiaoDien . '/header.php';
+
+$cheDo = docChu($_GET, 'che_do');
+if ($cheDo === 'them' || $cheDo === 'sua') {
+    $dangSua = $cheDo === 'sua';
+    if ($dangSua) {
+        $taiKhoan = motDong('SELECT username, full_name, role, is_active FROM users WHERE id = ?', [$ma]);
+        kiemTra($taiKhoan, 'Tài khoản không tồn tại.');
+    }
+    $tieuDeTrang = $dangSua ? 'Sửa tài khoản' : 'Thêm tài khoản';
+    require $thuMucGiaoDien . '/header.php';
 ?>
 <article>
-    <h2>Thêm tài khoản</h2>
     <form method="post">
         <?php maBaoVe(); ?>
-        <div class="columns">
-            <label>Tên đăng nhập<input name="ten" maxlength="50" required></label>
-            <label>Họ và tên<input name="ho_ten" maxlength="100" required></label>
+        <label>Họ tên
+            <input name="ho_ten" maxlength="100" placeholder="Ví dụ: Nguyễn Văn An" value="<?php echo hienThi($taiKhoan['full_name'] ?? ''); ?>" required>
+        </label>
+        <label>Tên đăng nhập
+            <input name="ten" maxlength="50" placeholder="Ví dụ: ts1" value="<?php echo hienThi($taiKhoan['username'] ?? ''); ?>" required>
+        </label>
+        <?php if ($dangSua) { ?>
+            <p>Vai trò: <?php echo $tenVaiTro[$taiKhoan['role']]; ?></p>
+            <label>Trạng thái
+                <select name="trang_thai">
+                    <option value="1" <?php if ($taiKhoan['is_active']) { echo 'selected'; } ?>>Hoạt động</option>
+                    <option value="0" <?php if (!$taiKhoan['is_active']) { echo 'selected'; } ?>
+                        <?php if ($ma == $maNguoiDung) { echo 'disabled'; } ?>>Đã khóa</option>
+                </select>
+            </label>
+            <?php if ($ma == $maNguoiDung) { ?>
+                <label>Mật khẩu hiện tại (khi đổi mật khẩu)
+                    <input name="hien_tai" type="password" autocomplete="current-password">
+                </label>
+            <?php } ?>
+            <label>Mật khẩu (bỏ trống nếu không đổi)
+                <input name="mat_khau" type="password" autocomplete="new-password">
+            </label>
+        <?php } else { ?>
             <label>Mật khẩu ban đầu<input name="mat_khau" type="password" autocomplete="new-password" required></label>
             <label>Vai trò<select name="vai_tro">
                 <option value="candidate">Thí sinh</option>
                 <option value="lecturer">Giảng viên</option>
                 <option value="admin">Quản trị viên</option>
             </select></label>
-        </div>
-        <button name="thao_tac" value="them">Tạo tài khoản</button>
+        <?php } ?>
+        <button name="thao_tac" value="<?php echo $cheDo; ?>"><?php echo $dangSua ? 'Lưu' : 'Tạo tài khoản'; ?></button>
+        <a class="nut cancel" href="?trang=quan-ly-tai-khoan">Hủy</a>
     </form>
 </article>
-<h2><?php echo count($danhSachNguoiDung); ?> tài khoản</h2>
+<?php
+    return;
+}
+$tuKhoa = docChu($_GET, 'q');
+$danhSachNguoiDung = danhSach(
+    'SELECT id, username, full_name, role, is_active FROM users
+     WHERE LOCATE(?, username) > 0 OR LOCATE(?, full_name) > 0 ORDER BY id DESC',
+    [$tuKhoa, $tuKhoa]
+);
+$hienNutThem = true;
+require $thuMucGiaoDien . '/header.php';
+?>
+<form class="account-search" method="get" role="search">
+    <input type="hidden" name="trang" value="quan-ly-tai-khoan">
+    <input type="search" name="q" placeholder="Tìm tên / tài khoản" aria-label="Tìm theo họ tên hoặc tên đăng nhập" value="<?php echo hienThi($tuKhoa); ?>">
+    <button>Tìm</button>
+    <?php if ($tuKhoa !== '') { ?><a href="?trang=quan-ly-tai-khoan">Xem tất cả</a><?php } ?>
+    <span><?php echo count($danhSachNguoiDung); ?> tài khoản</span>
+</form>
 <div class="sheet"><table>
     <tr><th>Họ tên</th><th>Tên đăng nhập</th><th>Vai trò</th><th>Trạng thái</th><th>Quản lý</th></tr>
     <?php foreach ($danhSachNguoiDung as $dong) { ?>
     <tr>
         <td><?php echo hienThi($dong['full_name']); ?></td><td><?php echo hienThi($dong['username']); ?></td>
-        <td><?php echo $tenVaiTro[$dong['role']]; ?></td>
+        <td><span class="role"><?php echo $tenVaiTro[$dong['role']]; ?></span></td>
         <td><?php if ($dong['is_active']) { echo 'Hoạt động'; } else { echo 'Đã khóa'; } ?></td>
-        <td><?php if ($dong['id'] != $maNguoiDung) { ?>
-            <form method="post" action="?trang=quan-ly-tai-khoan&id=<?php echo $dong['id']; ?>">
-                <?php maBaoVe(); ?>
-                <?php if ($dong['is_active']) { ?>
-                    <button name="thao_tac" value="khoa">Khóa</button>
-                <?php } else { ?>
-                    <button name="thao_tac" value="mo">Mở khóa</button>
-                <?php } ?>
-                <?php nutXoa(); ?>
-                <details><summary>Đặt lại mật khẩu</summary>
-                    <input name="mat_khau" type="password" placeholder="Mật khẩu mới" autocomplete="new-password">
-                    <button name="thao_tac" value="dat-lai">Lưu mật khẩu</button>
-                </details>
+        <td>
+            <form class="row-actions" method="post" action="?trang=quan-ly-tai-khoan&amp;id=<?php echo $dong['id']; ?>">
+                <a href="?trang=quan-ly-tai-khoan&amp;che_do=sua&amp;id=<?php echo $dong['id']; ?>">Sửa</a>
+                <?php if ($dong['id'] != $maNguoiDung) {
+                    maBaoVe();
+                    nutXoa();
+                } ?>
             </form>
-        <?php } else { ?><a href="?trang=ho-so">Hồ sơ của bạn</a><?php } ?></td>
+        </td>
     </tr>
+    <?php } ?>
+    <?php if (!$danhSachNguoiDung) { ?>
+        <tr><td colspan="5">Không tìm thấy tài khoản.</td></tr>
     <?php } ?>
 </table></div>

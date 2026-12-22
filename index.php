@@ -9,6 +9,9 @@ $trangChu = true;
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>TOEIC 4 kỹ năng | TOEIC ExamHub</title>
     <link rel="stylesheet" href="templates/assets/css/style.css">
+    <?php if ($vaiTro === 'lecturer') { ?>
+        <link rel="stylesheet" href="templates/assets/css/giang-vien.css">
+    <?php } ?>
 </head>
 <body class="workspace">
 <!-- Thanh điều hướng dùng chung -->

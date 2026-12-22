@@ -56,15 +56,27 @@ function batDauThi($maPhanCong, $maNguoiDung, $maThi)
 // Mã phần thi ở đây là test_skills.id, khác với mã trong danh mục skills.
 function cauCuaPhan($maLuot, $maPhanThi)
 {
-    return danhSach('SELECT submission_items.id, display_position, question_id, criteria_set_id, group_id,
+    $danhSach = danhSach('SELECT submission_items.id, display_position, question_id, skills.skill_code, criteria_set_id, group_id,
             question_text, explanation, question_groups.instruction, passage_text, audio_url, image_url,
             part_number, parts.instruction AS ten_phan, chosen_option, text_answer, audio_asset_id
         FROM submission_items JOIN test_questions ON test_question_id = test_questions.id
         JOIN test_groups ON group_id = test_groups.id JOIN test_sections ON test_section_id = test_sections.id
         JOIN questions ON question_id = questions.id JOIN question_groups ON question_groups.id = questions.question_group_id
         JOIN parts ON parts.id = question_groups.part_id
+        JOIN skills ON skills.id = parts.skill_id
         LEFT JOIN answers ON submission_item_id = submission_items.id
         WHERE submission_id = ? AND test_skill_id = ? ORDER BY display_position', [$maLuot, $maPhanThi]);
+
+    // Chỉ đổi số hiển thị. answers vẫn gắn với submission_items.id như cũ.
+    $so = 1;
+    if ($danhSach && $danhSach[0]['skill_code'] === 'reading') {
+        $so = 101;
+    }
+    foreach ($danhSach as $i => $cau) {
+        $danhSach[$i]['so_cau'] = $so;
+        $so++;
+    }
+    return $danhSach;
 }
 
 function cacPhanCuaLuot($maLuot)

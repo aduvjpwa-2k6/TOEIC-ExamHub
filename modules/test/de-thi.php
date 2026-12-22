@@ -2,18 +2,24 @@
 require_once __DIR__ . '/../../includes/de-thi.php';
 $de = ['title' => ''];
 $daDung = false;
+if (!$guiBieuMau && !$ma && !$themMoi) {
+    require __DIR__ . '/ngan-hang.php';
+    return;
+}
 $cauDaChon = [];
 $thoiLuong = [];
-$thuTu = [];
+
 $cacKyNang = danhSach('SELECT * FROM skills ORDER BY id');
 if ($ma > 0) {
     $de = motDong('SELECT * FROM tests WHERE id = ? AND created_by = ? FOR UPDATE', [$ma, $maNguoiDung]);
     kiemTra($de, 'Chỉ người soạn được sửa đề thi.');
     $daDung = motDong('SELECT id FROM session_tests WHERE test_id = ?', [$ma]);
     foreach (cacCauTrongDe($ma) as $cau) {
-        $cauDaChon[$cau['question_id']] = $cau['criteria_set_id'];
+        $cauDaChon[] = array_intersect_key($cau, array_flip([
+            'question_id', 'question_group_id', 'question_text', 'skill_name', 'skill_code',
+            'part_number', 'criteria_set_id', 'image_url', 'audio_url'
+        ]));
         $thoiLuong[$cau['skill_id']] = $cau['limit_time'];
-        $thuTu[$cau['question_id']] = count($thuTu) + 1;
     }
 }
 if ($guiBieuMau) {
@@ -85,67 +91,64 @@ if ($guiBieuMau) {
     daLuu($trang, 'Đã lưu đề thi.');
 }
 
-$danhSachDe = danhSach('SELECT * FROM tests WHERE created_by = ? ORDER BY id DESC', [$maNguoiDung]);
-$cacBo = danhSach('SELECT * FROM criteria_sets');
-$nganHang = danhSach('SELECT questions.id, question_text, question_group_id, part_number, skill_name, skill_code, passage_text
-                      FROM questions JOIN question_groups ON question_group_id = question_groups.id
-                      JOIN parts ON parts.id = part_id JOIN skills ON skills.id = skill_id
-                      ORDER BY skill_id, part_number, question_group_id, questions.id');
+$tieuDeTrang = $ma ? ($daDung ? 'Chi tiết đề thi' : 'Sửa đề thi') : 'Thêm đề thi';
+$cacBo = danhSach('SELECT id, name, max_raw FROM criteria_sets ORDER BY name');
 require $thuMucGiaoDien . '/header.php';
 ?>
-<article>
-    <h2>Đề của tôi</h2>
-    <a href="?trang=de-thi">Soạn đề mới</a>
-    <?php foreach ($danhSachDe as $dong) { ?>
-        <p><a href="?trang=de-thi&id=<?php echo $dong['id']; ?>"><?php echo hienThi($dong['title']); ?></a></p>
-    <?php } ?>
-</article>
-<form method="post">
+<form method="post" id="test-editor">
     <?php maBaoVe(); ?>
     <article>
         <label>Tên đề<input name="ten" value="<?php echo hienThi($de['title']); ?>" maxlength="200" required></label>
         <p>Chỉ những kỹ năng có câu được chọn mới xuất hiện trong đề.</p>
         <div class="columns">
-        <?php foreach ($cacKyNang as $kyNang) {
-            $soGiay = '';
-            if (isset($thoiLuong[$kyNang['id']])) {
-                $soGiay = $thoiLuong[$kyNang['id']];
-            } ?>
+        <?php
+        $macDinh = ['listening' => 2700, 'reading' => 4500, 'writing' => 3600, 'speaking' => 1200];
+        foreach ($cacKyNang as $kyNang) {
+            $soGiay = $thoiLuong[$kyNang['id']] ?? $macDinh[$kyNang['skill_code']] ?? '';
+            ?>
             <label><?php echo $kyNang['skill_name']; ?> (giây)
                 <input type="number" min="1" name="giay[<?php echo $kyNang['id']; ?>]" value="<?php echo $soGiay; ?>">
             </label>
         <?php } ?>
         </div>
     </article>
-    <p>Nhập số thứ tự để chọn câu, để trống để bỏ qua. Các câu cùng kỹ năng, phần và nhóm luôn đi liền nhau theo lần xuất hiện đầu tiên.</p>
-    <div class="sheet"><table>
-        <tr><th>Thứ tự</th><th>Nhóm</th><th>Câu hỏi</th><th>Bộ chấm</th></tr>
-        <?php foreach ($nganHang as $cau) {
-            $maCau = $cau['id'];
-            $viTri = '';
-            if (isset($thuTu[$maCau])) {
-                $viTri = $thuTu[$maCau];
-            } ?>
-            <tr>
-                <td><input type="number" min="1" max="65535" name="cau[<?php echo $maCau; ?>]" value="<?php echo $viTri; ?>"></td>
-                <td><?php echo $cau['skill_name']; ?> phần <?php echo $cau['part_number']; ?> · Nhóm <?php echo $cau['question_group_id']; ?></td>
-                <td><?php echo $maCau; ?>. <?php echo hienThi($cau['question_text']); ?><p><?php echo hienThi(mb_substr((string) $cau['passage_text'], 0, 120)); ?></p></td>
-                <td><?php if (tracNghiem($cau['skill_code'])) { echo 'Tự động'; } else { ?>
-                    <select name="bo[<?php echo $maCau; ?>]"><option value="">Chọn bộ</option>
-                    <?php foreach ($cacBo as $bo) { ?>
-                        <option value="<?php echo $bo['id']; ?>" <?php if (isset($cauDaChon[$maCau]) && $cauDaChon[$maCau] == $bo['id']) { echo 'selected'; } ?>>
-                            <?php echo hienThi($bo['name']); ?> (<?php echo $bo['max_raw']; ?>)
-                        </option>
-                    <?php } ?>
-                    </select>
-                <?php } ?></td>
-            </tr>
-        <?php } ?>
-    </table></div>
-    <input type="hidden" name="du_bieu_mau" value="1">
+    <div class="gv-heading">
+        <h2 id="chosen-count" aria-live="polite">Câu hỏi đã chọn</h2>
+        <button type="button" id="open-picker">+ Chọn câu hỏi</button>
+    </div>
+    <p>Các câu cùng kỹ năng, phần và nhóm được xếp liền nhau theo lần xuất hiện đầu tiên.</p>
+    <div id="chosen"></div>
+    <div id="chosen-pages" class="actions"></div>
+    <div id="fields"></div>
+    <noscript>Hãy bật JavaScript để chọn và lưu câu hỏi.</noscript>
     <?php if (!$daDung) { ?>
         <button name="thao_tac" value="luu">Lưu đề thi</button>
         <?php if ($ma) { nutXoa(); } ?>
     <?php } else { ?><p>Đề đã gắn với ca thi. Mọi thay đổi cần lưu thành đề mới.</p><?php } ?>
     <?php if ($ma) { ?><button name="thao_tac" value="sao-chep">Lưu thành đề mới</button><?php } ?>
+    <a class="nut cancel" href="?trang=de-thi">Hủy</a>
 </form>
+<dialog id="picker" aria-labelledby="picker-heading">
+    <div class="gv-heading">
+        <h2 id="picker-heading">Chọn câu hỏi</h2>
+        <button type="button" class="cancel" id="close-picker">Xong</button>
+    </div>
+    <form id="search" class="filters">
+        <label>Từ khóa<input type="search" name="q" placeholder="Mã câu, nội dung, ngữ liệu"></label>
+        <label>Kỹ năng<select name="skill"><option value="">Tất cả</option>
+        <?php foreach ($cacKyNang as $kn) { ?>
+            <option value="<?= $kn['id'] ?>"><?= hienThi($kn['skill_name']) ?></option>
+        <?php } ?>
+        </select></label>
+        <label>Phần<select name="part"><option value="">Tất cả</option>
+        <?php foreach (danhSach('SELECT DISTINCT part_number FROM parts ORDER BY part_number') as $p) { ?>
+            <option><?= $p['part_number'] ?></option>
+        <?php } ?>
+        </select></label>
+        <button>Tìm kiếm</button>
+    </form>
+    <div id="results" aria-live="polite"></div>
+    <div id="result-pages" class="actions"></div>
+</dialog>
+<script type="application/json" id="test-data"><?= json_encode([$cauDaChon, $cacBo], JSON_HEX_TAG) ?></script>
+<script src="templates/assets/js/soan-de.js" defer></script>

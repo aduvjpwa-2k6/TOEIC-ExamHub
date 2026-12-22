@@ -69,7 +69,7 @@ require $thuMucGiaoDien . '/header.php';
             $nhanXetCu = $phieu['comment'];
         } ?>
         <article>
-            <h3>Câu <?php echo $cau['display_position']; ?>. <?php echo hienThi($cau['question_text']); ?></h3>
+            <h3>Câu <?php echo $cau['so_cau']; ?>. <?php echo hienThi($cau['question_text']); ?></h3>
             <?php hienNguLieu($cau); ?>
             <b>Bài của thí sinh</b>
             <?php hienBaiLam($cau); ?>
