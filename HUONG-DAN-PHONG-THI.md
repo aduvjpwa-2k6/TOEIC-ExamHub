@@ -6,7 +6,7 @@
 2. Nhập [database/nhom9.sql](database/nhom9.sql) một lần trong phpMyAdmin hoặc HeidiSQL. Tệp tạo CSDL `nhom9` và nạp dữ liệu thử.
 3. Đặt `$tenCoSoDuLieu` trong `config.local.php` thành `nhom9` theo mẫu trong README.md. Bản giao không chứa mật khẩu MySQL cá nhân.
 4. Truy cập [đăng nhập](http://localhost/TOEIC-ExamHub/login.php). Dùng **thisinh** với mật khẩu **123456**, chọn **TOEIC Test 01 · Tư liệu mới → Ca bốn kỹ năng · 219 câu → Vào phòng thi**. Đồng hồ bắt đầu chạy khi vào phòng. Ca mẫu nhận lượt mới trong 30 ngày kể từ khi nhập SQL.
-5. Thử micro trên Chrome hoặc Edge ở localhost hoặc HTTPS. CSDL `nhom9` lưu WebM trong `answers.audio`. Để thử phát lại ngay, mở ca kiểm tra bản ghi đã nộp trong **Kết quả bài thi của tôi**.
+5. Thử micro trên Chrome hoặc Edge ở localhost hoặc HTTPS. CSDL `nhom9` lưu WebM trong `answers.audio`. Đăng nhập **giangvien** và mở **Chấm bài → Ca mẫu Nói–Viết đã nộp** để nghe bản ghi tổng hợp, đọc câu trả lời mẫu và thực hành chấm từng kỹ năng.
 
 ### Nếu đang làm trên nhánh Git hiện tại
 
