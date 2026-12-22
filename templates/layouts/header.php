@@ -17,6 +17,9 @@ $tieuDeTrang = $tieuDeTrang ?? $tenTrang[$trang];
     <?php } ?>
     <?php if ($laGiangVien) { ?>
         <link rel="stylesheet" href="templates/assets/css/giang-vien.css">
+        <?php if ($trang === 'cham-bai') { ?>
+            <link rel="stylesheet" href="templates/assets/css/cham-bai.css">
+        <?php } ?>
     <?php } elseif ($laAdmin) { ?>
         <link rel="stylesheet" href="templates/assets/css/admin.css">
     <?php } ?>

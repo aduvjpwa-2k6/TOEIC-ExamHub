@@ -2,8 +2,8 @@
     <div class="hang dau-the">
         <strong><?php echo $phamVi; ?></strong>
         <div>
-            <button type="button" class="giam" aria-label="Smaller text">A−</button>
-            <button type="button" class="tang" aria-label="Larger text">A+</button>
+            <button type="button" class="giam" aria-label="Smaller text">−</button>
+            <button type="button" class="tang" aria-label="Larger text">+</button>
         </div>
     </div>
     <div class="cuon tai-lieu">
@@ -12,7 +12,12 @@
         <?php } ?>
         <div class="chi-dan"><?php echo hienThi($dau['instruction']); ?></div>
         <?php if ($dau['image_url']) { ?>
-            <img loading="lazy" src="<?php echo hienThi($dau['image_url']); ?>" alt="Question photograph">
+            <?php if ($kyNang === 'reading' && (int) $part === 7) { ?>
+                <a class="mo-tai-lieu" href="<?= hienThi($dau['image_url']) ?>" target="_blank" rel="noopener">Open reading material in a new tab</a>
+                <img class="anh-tai-lieu-doc" loading="lazy" src="<?= hienThi($dau['image_url']) ?>" alt="Reading material for this question set">
+            <?php } else { ?>
+                <img loading="lazy" src="<?= hienThi($dau['image_url']) ?>" alt="<?= $part >= 3 && $kyNang === 'listening' ? 'Graphic for this listening set' : 'Question photograph' ?>">
+            <?php } ?>
         <?php } ?>
         <?php if ($dau['audio_url']) { ?>
             <div class="am-thanh">

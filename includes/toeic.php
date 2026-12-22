@@ -60,14 +60,15 @@ function mocViet($so)
 // Mỗi dòng trả về [số giây đọc bảng, chuẩn bị, trả lời].
 function mocNoi($part, $thuTuTrongPart)
 {
+    $chuanBi = 3;
     if ($part == 1) {
-        return [0, 45, 45];
+        return [0, $chuanBi, 45];
     }
     if ($part == 2) {
-        return [0, 45, 30];
+        return [0, $chuanBi, 30];
     }
     if ($part == 5) {
-        return [0, 45, 60];
+        return [0, $chuanBi, 60];
     }
     $docBang = 0;
     if ($part == 4 && $thuTuTrongPart == 1) {
@@ -77,5 +78,5 @@ function mocNoi($part, $thuTuTrongPart)
     if ($thuTuTrongPart == 3) {
         $traLoi = 30;
     }
-    return [$docBang, 3, $traLoi];
+    return [$docBang, $chuanBi, $traLoi];
 }

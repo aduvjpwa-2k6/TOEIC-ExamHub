@@ -367,10 +367,10 @@ INSERT INTO users (id, username, password_hash, full_name, role, created_at) VAL
 (2,'giangvien','$2y$10$iNncrMC.1O.IRjyWqz0oludtojUfBrn645gOO0LFe9K7PhI.Wvx0O','Nguyễn Minh Anh','lecturer',UTC_TIMESTAMP(3)),
 (3,'thisinh','$2y$10$afOJapmR5yYN42PTVyDb2.UEo9wmYN1WQ3aUn5ne9zutJtN.RUYfe','Trần Hoàng Nam','candidate',UTC_TIMESTAMP(3));
 
--- Đề và ca thực hành 219 câu.
+-- Câu hỏi Nói và Viết dùng lại trong đề bốn kỹ năng.
 SET @gv = (SELECT id FROM users WHERE username='giangvien' AND role='lecturer');
 SET @ts = (SELECT id FROM users WHERE username='thisinh' AND role='candidate');
-INSERT INTO tests(title,created_by,created_at) VALUES ('ExamHub · Practice 01 · 219 câu',@gv,UTC_TIMESTAMP(3));
+INSERT INTO tests(title,created_by,created_at) VALUES ('Bộ mẫu Nói và Viết · 19 câu',@gv,UTC_TIMESTAMP(3));
 SET @de = LAST_INSERT_ID();
 INSERT INTO criteria_sets(set_code,name,max_raw) VALUES ('EH219-3','Chấm tổng thể · tối đa 3 điểm',3);
 SET @bo3 = LAST_INSERT_ID();
@@ -378,1360 +378,6 @@ INSERT INTO criteria_sets(set_code,name,max_raw) VALUES ('EH219-4','Chấm tổn
 SET @bo4 = LAST_INSERT_ID();
 INSERT INTO criteria_sets(set_code,name,max_raw) VALUES ('EH219-5','Chấm tổng thể · tối đa 5 điểm',5);
 SET @bo5 = LAST_INSERT_ID();
-INSERT INTO test_skills(test_id,skill_id,position,limit_time) VALUES (@de,1,1,2700);
-SET @kn = LAST_INSERT_ID();
-
--- Part ID 1
-INSERT INTO test_sections(test_skill_id,part_id,position) VALUES (@kn,1,1);
-SET @part = LAST_INSERT_ID();
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (1,'Look at the photograph. Listen to four statements and select the best description.','','templates/uploads/mau/photo-02.jpg','templates/uploads/mau/track-001.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,1);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Which statement best describes the photograph?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Several chairs are arranged around a table.',1),(@cau,'B','Boxes are stacked on a chair.',0),(@cau,'C','People are entering an elevator.',0),(@cau,'D','The windows are being washed.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (1,'Look at the photograph. Listen to four statements and select the best description.','','templates/uploads/mau/photo-03.jpg','templates/uploads/mau/track-002.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,2);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Which statement best describes the photograph?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A woman is washing dishes.',0),(@cau,'B','A cup has fallen on the floor.',0),(@cau,'C','People are holding cups of coffee.',1),(@cau,'D','A waiter is setting the table.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (1,'Look at the photograph. Listen to four statements and select the best description.','','templates/uploads/mau/photo-04.jpg','templates/uploads/mau/track-003.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,3);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Which statement best describes the photograph?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A bookcase is being moved.',0),(@cau,'B','A librarian is closing a door.',0),(@cau,'C','Books are lined up on shelves.',1),(@cau,'D','A man is reading a newspaper.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (1,'Look at the photograph. Listen to four statements and select the best description.','','templates/uploads/mau/photo-08.jpg','templates/uploads/mau/track-004.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,4);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Which statement best describes the photograph?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A screen is being cleaned.',0),(@cau,'B','A man is carrying a printer.',0),(@cau,'C','Someone is pointing at a laptop screen.',1),(@cau,'D','A computer is in a box.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (1,'Look at the photograph. Listen to four statements and select the best description.','','templates/uploads/mau/photo-15.jpg','templates/uploads/mau/track-005.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,5);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Which statement best describes the photograph?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A bus is passing a truck.',0),(@cau,'B','A man is repairing a bicycle.',0),(@cau,'C','A group is riding bicycles.',1),(@cau,'D','Cyclists are crossing a bridge on foot.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (1,'Look at the photograph. Listen to four statements and select the best description.','','templates/uploads/mau/photo-16.jpg','templates/uploads/mau/track-006.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,6);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Which statement best describes the photograph?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Passengers are boarding a train.',0),(@cau,'B','Workers are loading luggage.',0),(@cau,'C','A plane is parked by a gate.',0),(@cau,'D','An airplane wing can be seen above the clouds.',1);
-
--- Part ID 2
-INSERT INTO test_sections(test_skill_id,part_id,position) VALUES (@kn,2,2);
-SET @part = LAST_INSERT_ID();
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-007.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,7);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','I met him yesterday.',0),(@cau,'B','On Friday.',0),(@cau,'C','In room twelve.',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-008.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,8);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','In the mail room.',0),(@cau,'B','Tomorrow morning.',1),(@cau,'C','About ten pages.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-009.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,9);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','About five thousand dollars.',0),(@cau,'B','An annual report.',0),(@cau,'C','The finance director.',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-010.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,10);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','At the airport.',0),(@cau,'B','By train.',0),(@cau,'C','Twice a month.',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-011.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,11);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','At three thirty.',0),(@cau,'B','I like the team.',0),(@cau,'C','Yes, please.',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-012.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,12);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','In the lobby.',0),(@cau,'B','At noon tomorrow.',0),(@cau,'C','To confirm my reservation.',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-013.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,13);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Sure, give me a minute.',1),(@cau,'B','Across the street.',0),(@cau,'C','They cost ten dollars.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-014.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,14);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Number fifteen.',1),(@cau,'B','At the bus station.',0),(@cau,'C','Every hour.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-015.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,15);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Three boxes of paper.',0),(@cau,'B','A delivery truck.',0),(@cau,'C','Yes, I signed for it.',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-016.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,16);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','At six.',0),(@cau,'B','The door is open.',0),(@cau,'C','On your desk.',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-017.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,17);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Twelve dollars.',1),(@cau,'B','Until midnight.',0),(@cau,'C','Only on weekdays.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-018.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,18);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Tomorrow works better.',1),(@cau,'B','Two sandwiches.',0),(@cau,'C','A meeting room.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-019.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,19);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Next Tuesday.',0),(@cau,'B','Our new designer.',1),(@cau,'C','At the design studio.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-020.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,20);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','At nine tonight.',1),(@cau,'B','The manager does.',0),(@cau,'C','Behind the bank.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-021.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,21);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A large hotel.',0),(@cau,'B','By the window.',0),(@cau,'C','The guests have gone upstairs.',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-022.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,22);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A pencil case.',0),(@cau,'B','The ink is blue.',0),(@cau,'C','Here you are.',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-023.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,23);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A window seat.',0),(@cau,'B','To Chicago.',0),(@cau,'C','Six fifteen.',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-024.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,24);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Just a short walk away.',1),(@cau,'B','The next train.',0),(@cau,'C','At eight exactly.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-025.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,25);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A full day.',0),(@cau,'B','Through a friend.',1),(@cau,'C','In the cafeteria.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-026.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,26);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Behind the building.',1),(@cau,'B','The blue car.',0),(@cau,'C','On Monday.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-027.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,27);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','In the conference room.',0),(@cau,'B','I emailed it this morning.',1),(@cau,'C','The voice was quiet.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-028.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,28);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A new sales proposal.',1),(@cau,'B','By bus.',0),(@cau,'C','Very often.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-029.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,29);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A table near the door.',0),(@cau,'B','Let''s wait for Sam.',1),(@cau,'C','My order number.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-030.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,30);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Call the maintenance team.',1),(@cau,'B','It weighs a lot.',0),(@cau,'C','At the factory.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (2,'Listen to the question or statement and the three responses. Choose A, B or C.','',NULL,'templates/uploads/mau/track-031.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,31);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Select the best response.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','At the reception desk.',0),(@cau,'B','A week from now.',0),(@cau,'C','Because of heavy rain.',1);
-
--- Part ID 3
-INSERT INTO test_sections(test_skill_id,part_id,position) VALUES (@kn,3,3);
-SET @part = LAST_INSERT_ID();
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (3,'Listen to the conversation and answer the three questions.','',NULL,'templates/uploads/mau/track-032.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,32);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What are the speakers preparing for?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Training session',1),(@cau,'B','A building renovation',0),(@cau,'C','A holiday cruise',0),(@cau,'D','A safety inspection',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What has the woman already checked?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','The elevator',0),(@cau,'B','The emergency exit',0),(@cau,'C','The projector',1),(@cau,'D','The air conditioner',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is still needed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A delivery truck',0),(@cau,'B','More invitations',0),(@cau,'C','A larger room',1),(@cau,'D','A floor plan',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (3,'Listen to the conversation and answer the three questions.','',NULL,'templates/uploads/mau/track-033.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,33);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What are the speakers preparing for?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A safety inspection',0),(@cau,'B','A holiday cruise',0),(@cau,'C','A building renovation',0),(@cau,'D','Product launch',1);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What has the woman already checked?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','The microphone',1),(@cau,'B','The elevator',0),(@cau,'C','The air conditioner',0),(@cau,'D','The emergency exit',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is still needed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Extra chairs',1),(@cau,'B','A floor plan',0),(@cau,'C','A delivery truck',0),(@cau,'D','More invitations',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (3,'Listen to the conversation and answer the three questions.','',NULL,'templates/uploads/mau/track-034.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,34);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What are the speakers preparing for?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A building renovation',0),(@cau,'B','Client meeting',1),(@cau,'C','A safety inspection',0),(@cau,'D','A holiday cruise',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What has the woman already checked?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','The air conditioner',0),(@cau,'B','The emergency exit',0),(@cau,'C','The laptop',1),(@cau,'D','The elevator',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is still needed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A delivery truck',0),(@cau,'B','More invitations',0),(@cau,'C','A floor plan',0),(@cau,'D','A taxi',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (3,'Listen to the conversation and answer the three questions.','',NULL,'templates/uploads/mau/track-035.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,35);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What are the speakers preparing for?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A holiday cruise',0),(@cau,'B','A safety inspection',0),(@cau,'C','Art exhibition',1),(@cau,'D','A building renovation',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What has the woman already checked?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','The elevator',0),(@cau,'B','The emergency exit',0),(@cau,'C','The camera',1),(@cau,'D','The air conditioner',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is still needed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','More invitations',0),(@cau,'B','A delivery truck',0),(@cau,'C','A floor plan',0),(@cau,'D','A lighting kit',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (3,'Listen to the conversation and answer the three questions.','',NULL,'templates/uploads/mau/track-036.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,36);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What are the speakers preparing for?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A holiday cruise',0),(@cau,'B','Cooking class',1),(@cau,'C','A safety inspection',0),(@cau,'D','A building renovation',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What has the woman already checked?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','The elevator',0),(@cau,'B','The air conditioner',0),(@cau,'C','The emergency exit',0),(@cau,'D','The oven',1);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is still needed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A box of aprons',1),(@cau,'B','More invitations',0),(@cau,'C','A floor plan',0),(@cau,'D','A delivery truck',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (3,'Listen to the conversation and answer the three questions.','',NULL,'templates/uploads/mau/track-037.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,37);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What are the speakers preparing for?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Sales conference',1),(@cau,'B','A safety inspection',0),(@cau,'C','A holiday cruise',0),(@cau,'D','A building renovation',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What has the woman already checked?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','The elevator',0),(@cau,'B','The printer',1),(@cau,'C','The emergency exit',0),(@cau,'D','The air conditioner',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is still needed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A delivery truck',0),(@cau,'B','A floor plan',0),(@cau,'C','More invitations',0),(@cau,'D','Printed programs',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (3,'Listen to the conversation and answer the three questions.','',NULL,'templates/uploads/mau/track-038.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,38);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What are the speakers preparing for?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Charity concert',1),(@cau,'B','A safety inspection',0),(@cau,'C','A building renovation',0),(@cau,'D','A holiday cruise',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What has the woman already checked?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','The air conditioner',0),(@cau,'B','The guitar',1),(@cau,'C','The emergency exit',0),(@cau,'D','The elevator',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is still needed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','More invitations',0),(@cau,'B','A sound technician',1),(@cau,'C','A floor plan',0),(@cau,'D','A delivery truck',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (3,'Listen to the conversation and answer the three questions.','',NULL,'templates/uploads/mau/track-039.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,39);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What are the speakers preparing for?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A holiday cruise',0),(@cau,'B','Job fair',1),(@cau,'C','A safety inspection',0),(@cau,'D','A building renovation',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What has the woman already checked?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','The air conditioner',0),(@cau,'B','The display screen',1),(@cau,'C','The emergency exit',0),(@cau,'D','The elevator',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is still needed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A delivery truck',0),(@cau,'B','Name tags',1),(@cau,'C','A floor plan',0),(@cau,'D','More invitations',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (3,'Listen to the conversation and answer the three questions.','',NULL,'templates/uploads/mau/track-040.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,40);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What are the speakers preparing for?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A building renovation',0),(@cau,'B','A safety inspection',0),(@cau,'C','Team picnic',1),(@cau,'D','A holiday cruise',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What has the woman already checked?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','The elevator',0),(@cau,'B','The air conditioner',0),(@cau,'C','The emergency exit',0),(@cau,'D','The cooler',1);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is still needed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A picnic table',1),(@cau,'B','A delivery truck',0),(@cau,'C','More invitations',0),(@cau,'D','A floor plan',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (3,'Listen to the conversation and answer the three questions.','',NULL,'templates/uploads/mau/track-041.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,41);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What are the speakers preparing for?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A holiday cruise',0),(@cau,'B','Board meeting',1),(@cau,'C','A safety inspection',0),(@cau,'D','A building renovation',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What has the woman already checked?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','The speakerphone',1),(@cau,'B','The air conditioner',0),(@cau,'C','The emergency exit',0),(@cau,'D','The elevator',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is still needed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','More invitations',0),(@cau,'B','A quiet office',1),(@cau,'C','A floor plan',0),(@cau,'D','A delivery truck',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (3,'Listen to the conversation and answer the three questions.','',NULL,'templates/uploads/mau/track-042.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,42);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What are the speakers preparing for?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A safety inspection',0),(@cau,'B','A holiday cruise',0),(@cau,'C','Fitness workshop',1),(@cau,'D','A building renovation',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What has the woman already checked?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','The emergency exit',0),(@cau,'B','The air conditioner',0),(@cau,'C','The elevator',0),(@cau,'D','The timer',1);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is still needed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','More invitations',0),(@cau,'B','A delivery truck',0),(@cau,'C','Ten yoga mats',1),(@cau,'D','A floor plan',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (3,'Listen to the conversation and answer the three questions.','',NULL,'templates/uploads/mau/track-043.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,43);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What are the speakers preparing for?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A safety inspection',0),(@cau,'B','Award ceremony',1),(@cau,'C','A holiday cruise',0),(@cau,'D','A building renovation',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What has the woman already checked?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','The elevator',0),(@cau,'B','The emergency exit',0),(@cau,'C','The air conditioner',0),(@cau,'D','The video camera',1);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is still needed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A delivery truck',0),(@cau,'B','A photographer',1),(@cau,'C','A floor plan',0),(@cau,'D','More invitations',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (3,'Listen to the conversation and answer the three questions.','',NULL,'templates/uploads/mau/track-044.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,44);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What are the speakers preparing for?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A holiday cruise',0),(@cau,'B','Staff lunch',1),(@cau,'C','A safety inspection',0),(@cau,'D','A building renovation',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What has the woman already checked?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','The elevator',0),(@cau,'B','The coffee machine',1),(@cau,'C','The emergency exit',0),(@cau,'D','The air conditioner',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is still needed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','More invitations',0),(@cau,'B','A delivery truck',0),(@cau,'C','A floor plan',0),(@cau,'D','A vegetarian menu',1);
-
--- Part ID 4
-INSERT INTO test_sections(test_skill_id,part_id,position) VALUES (@kn,4,4);
-SET @part = LAST_INSERT_ID();
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (4,'Listen to the announcement and answer the three questions.','',NULL,'templates/uploads/mau/track-045.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,45);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Where is the announcement being made?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','At a museum',1),(@cau,'B','At a bank',0),(@cau,'C','At a factory',0),(@cau,'D','At a farm',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why is the west entrance closed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','An exhibition',0),(@cau,'B','Repairs',1),(@cau,'C','A fire drill',0),(@cau,'D','A trade fair',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'When will it reopen?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Four p.m.',1),(@cau,'B','Nine p.m.',0),(@cau,'C','Ten a.m.',0),(@cau,'D','Noon',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (4,'Listen to the announcement and answer the three questions.','',NULL,'templates/uploads/mau/track-046.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,46);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Where is the announcement being made?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','At a farm',0),(@cau,'B','At a factory',0),(@cau,'C','At a station',1),(@cau,'D','At a bank',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why is the ticket office closed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A fire drill',0),(@cau,'B','A trade fair',0),(@cau,'C','Staff training',1),(@cau,'D','An exhibition',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'When will it reopen?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Noon',0),(@cau,'B','Nine p.m.',0),(@cau,'C','Ten a.m.',0),(@cau,'D','Six p.m.',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (4,'Listen to the announcement and answer the three questions.','',NULL,'templates/uploads/mau/track-047.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,47);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Where is the announcement being made?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','At a sports center',1),(@cau,'B','At a farm',0),(@cau,'C','At a factory',0),(@cau,'D','At a bank',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why is the swimming pool closed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Maintenance',1),(@cau,'B','A fire drill',0),(@cau,'C','An exhibition',0),(@cau,'D','A trade fair',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'When will it reopen?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Nine p.m.',0),(@cau,'B','Two p.m.',1),(@cau,'C','Ten a.m.',0),(@cau,'D','Noon',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (4,'Listen to the announcement and answer the three questions.','',NULL,'templates/uploads/mau/track-048.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,48);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Where is the announcement being made?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','At a factory',0),(@cau,'B','At a library',1),(@cau,'C','At a farm',0),(@cau,'D','At a bank',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why is the reading room closed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A private event',1),(@cau,'B','An exhibition',0),(@cau,'C','A trade fair',0),(@cau,'D','A fire drill',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'When will it reopen?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Nine p.m.',0),(@cau,'B','Three p.m.',1),(@cau,'C','Noon',0),(@cau,'D','Ten a.m.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (4,'Listen to the announcement and answer the three questions.','',NULL,'templates/uploads/mau/track-049.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,49);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Where is the announcement being made?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','At a hotel',1),(@cau,'B','At a bank',0),(@cau,'C','At a factory',0),(@cau,'D','At a farm',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why is the rooftop terrace closed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','An exhibition',0),(@cau,'B','A trade fair',0),(@cau,'C','Strong winds',1),(@cau,'D','A fire drill',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'When will it reopen?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Noon',0),(@cau,'B','Five p.m.',1),(@cau,'C','Ten a.m.',0),(@cau,'D','Nine p.m.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (4,'Listen to the announcement and answer the three questions.','',NULL,'templates/uploads/mau/track-050.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,50);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Where is the announcement being made?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','At a bank',0),(@cau,'B','At a farm',0),(@cau,'C','At an airport',1),(@cau,'D','At a factory',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why is the business lounge closed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A fire drill',0),(@cau,'B','An exhibition',0),(@cau,'C','A trade fair',0),(@cau,'D','Cleaning',1);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'When will it reopen?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Seven p.m.',1),(@cau,'B','Nine p.m.',0),(@cau,'C','Noon',0),(@cau,'D','Ten a.m.',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (4,'Listen to the announcement and answer the three questions.','',NULL,'templates/uploads/mau/track-051.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,51);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Where is the announcement being made?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','At a factory',0),(@cau,'B','At a shopping mall',1),(@cau,'C','At a bank',0),(@cau,'D','At a farm',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why is the food court closed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','An exhibition',0),(@cau,'B','A power outage',1),(@cau,'C','A fire drill',0),(@cau,'D','A trade fair',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'When will it reopen?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Ten a.m.',0),(@cau,'B','Nine p.m.',0),(@cau,'C','One p.m.',1),(@cau,'D','Noon',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (4,'Listen to the announcement and answer the three questions.','',NULL,'templates/uploads/mau/track-052.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,52);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Where is the announcement being made?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','At a theater',1),(@cau,'B','At a bank',0),(@cau,'C','At a factory',0),(@cau,'D','At a farm',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why is the main hall closed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A trade fair',0),(@cau,'B','A rehearsal',1),(@cau,'C','An exhibition',0),(@cau,'D','A fire drill',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'When will it reopen?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Nine p.m.',0),(@cau,'B','Ten a.m.',0),(@cau,'C','Eight p.m.',1),(@cau,'D','Noon',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (4,'Listen to the announcement and answer the three questions.','',NULL,'templates/uploads/mau/track-053.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,53);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Where is the announcement being made?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','At a farm',0),(@cau,'B','At a college',1),(@cau,'C','At a bank',0),(@cau,'D','At a factory',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why is the computer lab closed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','An equipment upgrade',1),(@cau,'B','A fire drill',0),(@cau,'C','A trade fair',0),(@cau,'D','An exhibition',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'When will it reopen?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Nine p.m.',0),(@cau,'B','Noon',0),(@cau,'C','Ten a.m.',0),(@cau,'D','Four p.m.',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (4,'Listen to the announcement and answer the three questions.','',NULL,'templates/uploads/mau/track-054.mp3');
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,54);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Where is the announcement being made?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','At a hospital',1),(@cau,'B','At a factory',0),(@cau,'C','At a bank',0),(@cau,'D','At a farm',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why is the visitor parking area closed?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','An exhibition',0),(@cau,'B','A trade fair',0),(@cau,'C','Construction work',1),(@cau,'D','A fire drill',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'When will it reopen?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Noon',0),(@cau,'B','Nine p.m.',0),(@cau,'C','Six p.m.',1),(@cau,'D','Ten a.m.',0);
-INSERT INTO test_skills(test_id,skill_id,position,limit_time) VALUES (@de,2,2,4500);
-SET @kn = LAST_INSERT_ID();
-
--- Part ID 5
-INSERT INTO test_sections(test_skill_id,part_id,position) VALUES (@kn,5,5);
-SET @part = LAST_INSERT_ID();
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,55);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Please submit your expense report ____ Friday at the latest.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','by',1),(@cau,'B','between',0),(@cau,'C','while',0),(@cau,'D','onto',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,56);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'The new software processes requests more ____ than before.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','efficiency',0),(@cau,'B','efficiencies',0),(@cau,'C','efficiently',1),(@cau,'D','efficient',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,57);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'All employees must ____ their identification cards at the gate.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','showing',0),(@cau,'B','show',1),(@cau,'C','shown',0),(@cau,'D','shows',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,58);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'The office has been in this building ____ 2015.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','since',1),(@cau,'B','for',0),(@cau,'C','on',0),(@cau,'D','during',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,59);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Sales increased ____ the company launched its new website.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','after',1),(@cau,'B','despite',0),(@cau,'C','during',0),(@cau,'D','unless',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,60);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'The director thanked everyone for ____ support.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','they',0),(@cau,'B','their',1),(@cau,'C','theirs',0),(@cau,'D','them',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,61);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'We need a larger room to ____ all the guests.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','accommodating',0),(@cau,'B','accommodation',0),(@cau,'C','accommodate',1),(@cau,'D','accommodated',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,62);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'The main entrance will be closed ____ the renovations.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','while',0),(@cau,'B','until after they',0),(@cau,'C','once',0),(@cau,'D','during',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,63);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Please call the front desk if you need further ____.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','assist',0),(@cau,'B','assisted',0),(@cau,'C','assisting',0),(@cau,'D','assistance',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,64);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'This is the ____ popular item in our catalog.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','most',1),(@cau,'B','many',0),(@cau,'C','much',0),(@cau,'D','more',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,65);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Our manager is responsible ____ hiring new staff.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','to',0),(@cau,'B','by',0),(@cau,'C','from',0),(@cau,'D','for',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,66);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'A confirmation email will ____ to every applicant.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','sending',0),(@cau,'B','be sending it',0),(@cau,'C','send',0),(@cau,'D','be sent',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,67);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Visitors can park in ____ of the two lots.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','either',1),(@cau,'B','every',0),(@cau,'C','another',0),(@cau,'D','both of',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,68);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'The safety committee ____ once a month.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','meets',1),(@cau,'B','to meet',0),(@cau,'C','meeting',0),(@cau,'D','meetings',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,69);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'The delivery was delayed ____ heavy traffic.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','in case',0),(@cau,'B','because of',1),(@cau,'C','although',0),(@cau,'D','since it',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,70);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Our accounting team works ____ with the purchasing department.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','closing',0),(@cau,'B','closeness',0),(@cau,'C','closely',1),(@cau,'D','closed',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,71);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'The instructions are available in both English ____ Spanish.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','but',0),(@cau,'B','and',1),(@cau,'C','or',0),(@cau,'D','nor',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,72);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Ms. Jones looks forward to ____ the new team.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','meeting',1),(@cau,'B','met',0),(@cau,'C','meets',0),(@cau,'D','meet',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,73);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'The shipment arrived two days ____ than expected.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','earlier',1),(@cau,'B','early',0),(@cau,'C','more early',0),(@cau,'D','earliest',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,74);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'The company offers a discount to customers ____ order online.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','who',1),(@cau,'B','whose',0),(@cau,'C','which they',0),(@cau,'D','where',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,75);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Please remember ____ the conference room after use.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','locks',0),(@cau,'B','to lock',1),(@cau,'C','lock',0),(@cau,'D','locked',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,76);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'The library will extend ____ opening hours in June.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','it''s',0),(@cau,'B','its',1),(@cau,'C','itself',0),(@cau,'D','it',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,77);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Several changes were ____ at the meeting yesterday.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','proposal',0),(@cau,'B','propose',0),(@cau,'C','proposing',0),(@cau,'D','proposed',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,78);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'The technician tested the machine to ensure it was working ____.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','properly',1),(@cau,'B','properties',0),(@cau,'C','proper',0),(@cau,'D','property',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,79);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'The store is located ____ the bank and the post office.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','among',0),(@cau,'B','across',0),(@cau,'C','between',1),(@cau,'D','inside',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,80);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Mr. Lee has ____ finished the annual report.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','already',1),(@cau,'B','soon will',0),(@cau,'C','every',0),(@cau,'D','yet to',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,81);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'We cannot process the order ____ we receive payment.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','during',0),(@cau,'B','until',1),(@cau,'C','despite',0),(@cau,'D','without',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,82);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'A new branch is scheduled ____ next spring.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','opens',0),(@cau,'B','to open',1),(@cau,'C','opened',0),(@cau,'D','opening',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,83);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'This product is designed for ____ use.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','day',0),(@cau,'B','daily',1),(@cau,'C','days',0),(@cau,'D','a day of',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (5,'Choose the word or phrase that best completes the sentence.','',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,84);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Please read the contract ____ before signing it.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','carefully',1),(@cau,'B','cares',0),(@cau,'C','care',0),(@cau,'D','careful',0);
-
--- Part ID 6
-INSERT INTO test_sections(test_skill_id,part_id,position) VALUES (@kn,6,6);
-SET @part = LAST_INSERT_ID();
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (6,'Read the text. Choose the best answer for each blank.','Staff notice · Longer hours
-
-Our café will (131) ____ its opening hours in July. Employees can now enjoy (132) ____ evening meals on site. The kitchen has added new dishes. (133) ____ Please send us your comments (134) ____ the end of July.',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,85);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Choose the best completion for blank 131.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','extend',1),(@cau,'B','extension',0),(@cau,'C','extends',0),(@cau,'D','extended',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Choose the best completion for blank 132.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','theirs',0),(@cau,'B','them',0),(@cau,'C','their',1),(@cau,'D','they',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Choose the best sentence for blank 133.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','The café has no kitchen.',0),(@cau,'B','All meals have been cancelled.',0),(@cau,'C','The menu has never changed.',0),(@cau,'D','These include salads and sandwiches.',1);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Choose the best completion for blank 134.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,4,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','until of',0),(@cau,'B','from at',0),(@cau,'C','at to',0),(@cau,'D','by',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (6,'Read the text. Choose the best answer for each blank.','Customer service · Order confirmation
-
-Thank you for (135) ____ our store. Your order has been (136) ____. (137) ____ A tracking number is included so that you can follow your package (138) ____.',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,86);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Choose the best completion for blank 135.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','choosing',1),(@cau,'B','choose',0),(@cau,'C','choice',0),(@cau,'D','chose',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Choose the best completion for blank 136.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','ships',0),(@cau,'B','ship',0),(@cau,'C','shipping it',0),(@cau,'D','shipped',1);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Choose the best sentence for blank 137.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','It should arrive within three days.',1),(@cau,'B','The café will close soon.',0),(@cau,'C','Please place your first order.',0),(@cau,'D','We have closed your account.',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Choose the best completion for blank 138.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,4,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','online',1),(@cau,'B','a website',0),(@cau,'C','online of',0),(@cau,'D','to online',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (6,'Read the text. Choose the best answer for each blank.','Invitation · Open day
-
-The college is pleased (139) ____ you to its open day. Visitors will (140) ____ a tour of the campus. Space is limited. (141) ____ We look forward to (142) ____ you on Saturday.',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,87);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Choose the best completion for blank 139.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','invites',0),(@cau,'B','invitation',0),(@cau,'C','to invite',1),(@cau,'D','inviting to',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Choose the best completion for blank 140.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','receiving',0),(@cau,'B','receive',1),(@cau,'C','received',0),(@cau,'D','receives',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Choose the best sentence for blank 141.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Please register in advance.',1),(@cau,'B','The campus has closed permanently.',0),(@cau,'C','All tours have been cancelled.',0),(@cau,'D','No registration will ever be accepted.',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Choose the best completion for blank 142.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,4,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','seeing',1),(@cau,'B','saw',0),(@cau,'C','see',0),(@cau,'D','sees',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (6,'Read the text. Choose the best answer for each blank.','Facilities · Elevator maintenance
-
-The main elevator will be (143) ____ on Tuesday. Please (144) ____ the stairs near reception. (145) ____ We apologize for any inconvenience this work may (146) ____.',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,88);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Choose the best completion for blank 143.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','unavailable',1),(@cau,'B','availability',0),(@cau,'C','unavailability of',0),(@cau,'D','avail',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Choose the best completion for blank 144.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','using',0),(@cau,'B','used',0),(@cau,'C','use',1),(@cau,'D','uses',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Choose the best sentence for blank 145.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','We are hiring accountants.',0),(@cau,'B','The cafeteria has a new chef.',0),(@cau,'C','A second elevator is available near the rear entrance.',1),(@cau,'D','The meeting starts at noon.',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Choose the best completion for blank 146.','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,4,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','causing',0),(@cau,'B','cause',1),(@cau,'C','caused',0),(@cau,'D','causes',0);
-
--- Part ID 7
-INSERT INTO test_sections(test_skill_id,part_id,position) VALUES (@kn,7,7);
-SET @part = LAST_INSERT_ID();
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (7,'Read the notice and answer the questions.','Harbor Arts Center  /  Open House
-
-Join us on April 12 from 10 a.m. to 4 p.m. for our annual open house. In the morning, visitors can explore the new studios. After a short lunch break, participants will work in small groups.
-
-To attend, please reserve a seat online at least two days in advance. We will provide art supplies at no extra charge. Lunch is not included.',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,89);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why was the notice written?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','To hire a manager',0),(@cau,'B','To announce a relocation',0),(@cau,'C','To invite people to an open house',1),(@cau,'D','To report a delay',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'How can someone take part?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Buy a monthly pass',0),(@cau,'B','Reserve a seat online',1),(@cau,'C','Visit the city hall',0),(@cau,'D','Send a bank statement',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is provided free of charge?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Art supplies',1),(@cau,'B','Accommodation',0),(@cau,'C','Lunch',0),(@cau,'D','Transportation',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (7,'Read the notice and answer the questions.','Elm Street Library  /  Writing Workshop
-
-Join us on March 18 from 10 a.m. to 4 p.m. for our annual writing workshop. In the morning, authors will discuss their first novels. After a short lunch break, participants will work in small groups.
-
-To attend, please email the library at least two days in advance. We will provide notebooks at no extra charge. Lunch is not included.',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,90);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why was the notice written?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','To report a delay',0),(@cau,'B','To invite people to a writing workshop',1),(@cau,'C','To hire a manager',0),(@cau,'D','To announce a relocation',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'How can someone take part?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Buy a monthly pass',0),(@cau,'B','Visit the city hall',0),(@cau,'C','Email the library',1),(@cau,'D','Send a bank statement',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is provided free of charge?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Lunch',0),(@cau,'B','Accommodation',0),(@cau,'C','Transportation',0),(@cau,'D','Notebooks',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (7,'Read the notice and answer the questions.','West Park Club  /  Cycling Event
-
-Join us on May 20 from 10 a.m. to 4 p.m. for our annual cycling event. In the morning, a coach will lead a ride through the park. After a short lunch break, participants will work in small groups.
-
-To attend, please complete a safety form at least two days in advance. We will provide helmets at no extra charge. Lunch is not included.',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,91);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why was the notice written?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','To invite people to a cycling event',1),(@cau,'B','To hire a manager',0),(@cau,'C','To report a delay',0),(@cau,'D','To announce a relocation',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'How can someone take part?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Complete a safety form',1),(@cau,'B','Visit the city hall',0),(@cau,'C','Send a bank statement',0),(@cau,'D','Buy a monthly pass',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is provided free of charge?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Helmets',1),(@cau,'B','Transportation',0),(@cau,'C','Accommodation',0),(@cau,'D','Lunch',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (7,'Read the notice and answer the questions.','Oakwood Hotel  /  Cooking Demonstration
-
-Join us on June 8 from 10 a.m. to 4 p.m. for our annual cooking demonstration. In the morning, the head chef will prepare three dishes. After a short lunch break, participants will work in small groups.
-
-To attend, please call the front desk at least two days in advance. We will provide recipe cards at no extra charge. Lunch is not included.',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,92);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why was the notice written?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','To announce a relocation',0),(@cau,'B','To report a delay',0),(@cau,'C','To invite people to a cooking demonstration',1),(@cau,'D','To hire a manager',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'How can someone take part?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Visit the city hall',0),(@cau,'B','Send a bank statement',0),(@cau,'C','Call the front desk',1),(@cau,'D','Buy a monthly pass',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is provided free of charge?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Recipe cards',1),(@cau,'B','Accommodation',0),(@cau,'C','Lunch',0),(@cau,'D','Transportation',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (7,'Read the notice and answer the questions.','City Museum  /  Guided Tour
-
-Join us on May 24 from 10 a.m. to 4 p.m. for our annual guided tour. In the morning, a historian will explain the new exhibit. After a short lunch break, participants will work in small groups.
-
-To attend, please book at reception at least two days in advance. We will provide audio guides at no extra charge. Lunch is not included.',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,93);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why was the notice written?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','To announce a relocation',0),(@cau,'B','To report a delay',0),(@cau,'C','To hire a manager',0),(@cau,'D','To invite people to a guided tour',1);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'How can someone take part?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Buy a monthly pass',0),(@cau,'B','Book at reception',1),(@cau,'C','Visit the city hall',0),(@cau,'D','Send a bank statement',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is provided free of charge?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Accommodation',0),(@cau,'B','Lunch',0),(@cau,'C','Transportation',0),(@cau,'D','Audio guides',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (7,'Read the notice and answer the questions.','North Pier Studio  /  Photography Class
-
-Join us on July 15 from 10 a.m. to 4 p.m. for our annual photography class. In the morning, a photographer will demonstrate outdoor lighting. After a short lunch break, participants will work in small groups.
-
-To attend, please register by phone at least two days in advance. We will provide tripods at no extra charge. Lunch is not included.',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,94);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why was the notice written?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','To announce a relocation',0),(@cau,'B','To invite people to a photography class',1),(@cau,'C','To hire a manager',0),(@cau,'D','To report a delay',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'How can someone take part?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Visit the city hall',0),(@cau,'B','Register by phone',1),(@cau,'C','Send a bank statement',0),(@cau,'D','Buy a monthly pass',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is provided free of charge?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Accommodation',0),(@cau,'B','Lunch',0),(@cau,'C','Transportation',0),(@cau,'D','Tripods',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (7,'Read the notice and answer the questions.','Lakeview College  /  Career Fair
-
-Join us on August 19 from 10 a.m. to 4 p.m. for our annual career fair. In the morning, local employers will meet graduates. After a short lunch break, participants will work in small groups.
-
-To attend, please send a résumé at least two days in advance. We will provide name tags at no extra charge. Lunch is not included.',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,95);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why was the notice written?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','To report a delay',0),(@cau,'B','To hire a manager',0),(@cau,'C','To invite people to a career fair',1),(@cau,'D','To announce a relocation',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'How can someone take part?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Send a bank statement',0),(@cau,'B','Buy a monthly pass',0),(@cau,'C','Visit the city hall',0),(@cau,'D','Send a résumé',1);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is provided free of charge?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Accommodation',0),(@cau,'B','Name tags',1),(@cau,'C','Transportation',0),(@cau,'D','Lunch',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (7,'Read the notice and answer the questions.','Green Lane Nursery  /  Gardening Seminar
-
-Join us on March 11 from 10 a.m. to 4 p.m. for our annual gardening seminar. In the morning, a specialist will discuss indoor plants. After a short lunch break, participants will work in small groups.
-
-To attend, please sign up at the store at least two days in advance. We will provide seeds at no extra charge. Lunch is not included.',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,96);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why was the notice written?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','To announce a relocation',0),(@cau,'B','To invite people to a gardening seminar',1),(@cau,'C','To hire a manager',0),(@cau,'D','To report a delay',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'How can someone take part?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Sign up at the store',1),(@cau,'B','Send a bank statement',0),(@cau,'C','Buy a monthly pass',0),(@cau,'D','Visit the city hall',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is provided free of charge?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Transportation',0),(@cau,'B','Lunch',0),(@cau,'C','Accommodation',0),(@cau,'D','Seeds',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (7,'Read the notice and answer the questions.','Central Theater  /  Acting Workshop
-
-Join us on April 6 from 10 a.m. to 4 p.m. for our annual acting workshop. In the morning, cast members will share rehearsal techniques. After a short lunch break, participants will work in small groups.
-
-To attend, please contact the director at least two days in advance. We will provide scripts at no extra charge. Lunch is not included.',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,97);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why was the notice written?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','To invite people to an acting workshop',1),(@cau,'B','To announce a relocation',0),(@cau,'C','To report a delay',0),(@cau,'D','To hire a manager',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'How can someone take part?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Buy a monthly pass',0),(@cau,'B','Contact the director',1),(@cau,'C','Visit the city hall',0),(@cau,'D','Send a bank statement',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is provided free of charge?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Accommodation',0),(@cau,'B','Lunch',0),(@cau,'C','Scripts',1),(@cau,'D','Transportation',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (7,'Read the notice and answer the questions.','Riverside Office  /  Training Day
-
-Join us on July 2 from 10 a.m. to 4 p.m. for our annual training day. In the morning, team leaders will explain the new software. After a short lunch break, participants will work in small groups.
-
-To attend, please notify a supervisor at least two days in advance. We will provide laptops at no extra charge. Lunch is not included.',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,98);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why was the notice written?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','To announce a relocation',0),(@cau,'B','To hire a manager',0),(@cau,'C','To report a delay',0),(@cau,'D','To invite people to a training day',1);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'How can someone take part?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Visit the city hall',0),(@cau,'B','Notify a supervisor',1),(@cau,'C','Buy a monthly pass',0),(@cau,'D','Send a bank statement',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (7,'Read the documents together and answer the questions.','From: Kim Park
-To: Summit Supply
-Subject: Order 530
-
-We ordered twelve office chairs for our training room. The original delivery was scheduled for Monday, but the floor is being repaired. Could you bring the order on Wednesday instead?
----
-From: Summit Supply
-To: Kim Park
-Subject: Re: Order 530
-
-We have arranged the new date you requested. The driver will arrive at 9 a.m. Please have someone available to sign for the order. We will use the entrance on West Road.',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,99);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What did Mr. or Ms. Park order?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Wooden tables',0),(@cau,'B','Carpets',0),(@cau,'C','Office chairs',1),(@cau,'D','Phone chargers',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why is a change necessary?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A driver is ill.',0),(@cau,'B','The price has increased.',0),(@cau,'C','A shipment was lost.',0),(@cau,'D','The floor is under repair.',1);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'On which day will the order most likely arrive?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Tuesday',0),(@cau,'B','Monday',0),(@cau,'C','Thursday',0),(@cau,'D','Wednesday',1);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is the customer asked to do?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,4,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Arrange for a signature',1),(@cau,'B','Return a package',0),(@cau,'C','Pick up the order',0),(@cau,'D','Pay an extra fee',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Which entrance should the driver use?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,5,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','West Road',1),(@cau,'B','East Drive',0),(@cau,'C','Garden Row',0),(@cau,'D','York Boulevard',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (7,'Read the documents together and answer the questions.','From: John Park
-To: Summit Supply
-Subject: Order 531
-
-We ordered twelve desk lamps for our design studio. The original delivery was scheduled for Tuesday, but the floor is being repaired. Could you bring the order on Thursday instead?
----
-From: Summit Supply
-To: John Park
-Subject: Re: Order 531
-
-We have arranged the new date you requested. The driver will arrive at 9 a.m. Please have someone available to sign for the order. We will use the entrance on Harbor Lane.',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,100);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What did Mr. or Ms. Park order?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Phone chargers',0),(@cau,'B','Wooden tables',0),(@cau,'C','Desk lamps',1),(@cau,'D','Carpets',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why is a change necessary?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A shipment was lost.',0),(@cau,'B','The price has increased.',0),(@cau,'C','The floor is under repair.',1),(@cau,'D','A driver is ill.',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'On which day will the order most likely arrive?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Monday',0),(@cau,'B','Saturday',0),(@cau,'C','Thursday',1),(@cau,'D','Tuesday',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is the customer asked to do?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,4,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Arrange for a signature',1),(@cau,'B','Pick up the order',0),(@cau,'C','Return a package',0),(@cau,'D','Pay an extra fee',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Which entrance should the driver use?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,5,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','East Drive',0),(@cau,'B','York Boulevard',0),(@cau,'C','Garden Row',0),(@cau,'D','Harbor Lane',1);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (7,'Read the documents together and answer the questions.','From: Mary Park
-To: Summit Supply
-Subject: Order 532
-
-We ordered twelve filing cabinets for our records department. The original delivery was scheduled for Wednesday, but the floor is being repaired. Could you bring the order on Friday instead?
----
-From: Summit Supply
-To: Mary Park
-Subject: Re: Order 532
-
-We have arranged the new date you requested. The driver will arrive at 9 a.m. Please have someone available to sign for the order.
----
-Driver instructions  /  Order 532
-
-Use the entrance on Hill Street. Contact Mary Park if the gate is locked.',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,101);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What did Mr. or Ms. Park order?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Filing cabinets',1),(@cau,'B','Carpets',0),(@cau,'C','Wooden tables',0),(@cau,'D','Phone chargers',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why is a change necessary?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A shipment was lost.',0),(@cau,'B','The floor is under repair.',1),(@cau,'C','The price has increased.',0),(@cau,'D','A driver is ill.',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'On which day will the order most likely arrive?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Thursday',0),(@cau,'B','Friday',1),(@cau,'C','Tuesday',0),(@cau,'D','Monday',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is the customer asked to do?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,4,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Pick up the order',0),(@cau,'B','Arrange for a signature',1),(@cau,'C','Pay an extra fee',0),(@cau,'D','Return a package',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Which entrance should the driver use?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,5,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Hill Street',1),(@cau,'B','Garden Row',0),(@cau,'C','York Boulevard',0),(@cau,'D','East Drive',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (7,'Read the documents together and answer the questions.','From: Alex Park
-To: Summit Supply
-Subject: Order 533
-
-We ordered twelve display stands for our exhibition hall. The original delivery was scheduled for Thursday, but the floor is being repaired. Could you bring the order on Saturday instead?
----
-From: Summit Supply
-To: Alex Park
-Subject: Re: Order 533
-
-We have arranged the new date you requested. The driver will arrive at 9 a.m. Please have someone available to sign for the order.
----
-Driver instructions  /  Order 533
-
-Use the entrance on River Avenue. Contact Alex Park if the gate is locked.',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,102);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What did Mr. or Ms. Park order?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Carpets',0),(@cau,'B','Display stands',1),(@cau,'C','Wooden tables',0),(@cau,'D','Phone chargers',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why is a change necessary?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','A shipment was lost.',0),(@cau,'B','The price has increased.',0),(@cau,'C','The floor is under repair.',1),(@cau,'D','A driver is ill.',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'On which day will the order most likely arrive?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Thursday',0),(@cau,'B','Saturday',1),(@cau,'C','Tuesday',0),(@cau,'D','Monday',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is the customer asked to do?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,4,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Arrange for a signature',1),(@cau,'B','Pay an extra fee',0),(@cau,'C','Pick up the order',0),(@cau,'D','Return a package',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Which entrance should the driver use?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,5,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','East Drive',0),(@cau,'B','River Avenue',1),(@cau,'C','York Boulevard',0),(@cau,'D','Garden Row',0);
-INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (7,'Read the documents together and answer the questions.','From: Lee Park
-To: Summit Supply
-Subject: Order 534
-
-We ordered twelve laptop computers for our sales office. The original delivery was scheduled for Friday, but the floor is being repaired. Could you bring the order on Sunday instead?
----
-From: Summit Supply
-To: Lee Park
-Subject: Re: Order 534
-
-We have arranged the new date you requested. The driver will arrive at 9 a.m. Please have someone available to sign for the order.
----
-Driver instructions  /  Order 534
-
-Use the entrance on Market Street. Contact Lee Park if the gate is locked.',NULL,NULL);
-SET @nl = LAST_INSERT_ID();
-INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,103);
-SET @nhom = LAST_INSERT_ID();
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What did Mr. or Ms. Park order?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Laptop computers',1),(@cau,'B','Phone chargers',0),(@cau,'C','Carpets',0),(@cau,'D','Wooden tables',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Why is a change necessary?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','The floor is under repair.',1),(@cau,'B','The price has increased.',0),(@cau,'C','A driver is ill.',0),(@cau,'D','A shipment was lost.',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'On which day will the order most likely arrive?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Tuesday',0),(@cau,'B','Sunday',1),(@cau,'C','Monday',0),(@cau,'D','Thursday',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What is the customer asked to do?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,4,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Return a package',0),(@cau,'B','Pay an extra fee',0),(@cau,'C','Arrange for a signature',1),(@cau,'D','Pick up the order',0);
-INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Which entrance should the driver use?','');
-SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,5,NULL);
-INSERT INTO question_options(question_id,option_code,option_text,is_correct) VALUES (@cau,'A','Garden Row',0),(@cau,'B','Market Street',1),(@cau,'C','East Drive',0),(@cau,'D','York Boulevard',0);
 INSERT INTO test_skills(test_id,skill_id,position,limit_time) VALUES (@de,4,3,1200);
 SET @kn = LAST_INSERT_ID();
 
@@ -1912,14 +558,8 @@ SET @nhom = LAST_INSERT_ID();
 INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Which approach do you prefer, and why?','');
 SET @cau = LAST_INSERT_ID();
 INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo5);
-INSERT INTO exams(title,description,created_by,created_at) VALUES ('TOEIC · Practice Test 01','219 câu · 4 kỹ năng · 200 phút. Đề minh họa, audio tổng hợp.',@gv,UTC_TIMESTAMP(3));
+INSERT INTO exams(title,description,created_by,created_at) VALUES ('Kiểm tra bản ghi phần Nói','Bài Nói mẫu dùng để kiểm tra phát lại bản ghi.',@gv,UTC_TIMESTAMP(3));
 SET @ky = LAST_INSERT_ID();
-INSERT INTO exam_sessions(exam_id,name,room,start_join_time,end_join_time,published_at)
-VALUES (@ky,'Ca thực hành 219 câu','Online',UTC_TIMESTAMP(3) - INTERVAL 1 MINUTE,UTC_TIMESTAMP(3) + INTERVAL 30 DAY,UTC_TIMESTAMP(3) - INTERVAL 2 MINUTE);
-SET @ca = LAST_INSERT_ID();
-INSERT INTO session_tests(session_id,test_id) VALUES (@ca,@de);
-INSERT INTO session_candidates(session_id,candidate_id,exam_code) VALUES (@ca,@ts,'EH21901');
-INSERT INTO exam_session_grader(exam_session_id,grader_id) VALUES (@ca,@gv);
 
 -- Bộ chấm của câu trong đề mẫu cũng là gợi ý khi chọn câu từ ngân hàng.
 UPDATE questions q JOIN test_questions tq ON tq.question_id = q.id
@@ -2105,4 +745,1661 @@ VALUES (@item_noi, @bo_noi, @gv, 2, 'Điểm và âm thanh dùng để kiểm tr
 INSERT INTO grades (submission_id, skill, status, raw_score, max_score, grader_id, graded_at, published_at)
 SELECT @luot_noi, 4, 'final', 2, max_raw, @gv, @nop_noi, @nop_noi FROM criteria_sets WHERE id = @bo_noi;
 
+COMMIT;
+
+-- Bổ sung bộ tư liệu TOEIC Test 01 vào nhom9. Chạy một lần.
+-- Nguồn đối soát nằm trong docs/toeic-test-01-du-lieu.json.
+-- Tệp này thêm đề và ca mới, giữ nguyên các đề và lượt thi đã tồn tại.
+USE nhom9;
+SET NAMES utf8mb4;
+SET time_zone = '+00:00';
+
+SET @test01_teacher = (SELECT id FROM users WHERE username='giangvien' AND role='lecturer');
+SET @test01_candidate = (SELECT id FROM users WHERE username='thisinh' AND role='candidate');
+SET @test01_base = (
+    SELECT id FROM tests
+    WHERE created_by=@test01_teacher AND title IN ('Bộ mẫu Nói và Viết · 19 câu','ExamHub · Practice 01 · 219 câu')
+    ORDER BY (title='Bộ mẫu Nói và Viết · 19 câu') DESC, id LIMIT 1
+);
+CREATE TEMPORARY TABLE toeic_test01_preflight (can_import TINYINT NOT NULL CHECK (can_import = 1));
+INSERT INTO toeic_test01_preflight (can_import) SELECT IF(
+    @test01_teacher IS NOT NULL AND @test01_candidate IS NOT NULL AND @test01_base IS NOT NULL
+    AND NOT EXISTS (SELECT 1 FROM tests WHERE title IN ('TOEIC Test 01 · Nghe và Đọc · 200 câu','TOEIC Test 01 · Bốn kỹ năng · 219 câu'))
+    AND NOT EXISTS (SELECT 1 FROM exams WHERE title='TOEIC Test 01 · Tư liệu mới')
+    AND 19 = (SELECT COUNT(*) FROM test_questions tq JOIN test_groups g ON g.id=tq.group_id
+        JOIN test_sections p ON p.id=g.test_section_id JOIN test_skills sk ON sk.id=p.test_skill_id
+        WHERE sk.test_id=@test01_base AND sk.skill_id IN (3,4)), 1, 0);
+DROP TEMPORARY TABLE toeic_test01_preflight;
+
+START TRANSACTION;
+INSERT INTO tests (title, created_by, created_at) VALUES ('TOEIC Test 01 · Nghe và Đọc · 200 câu', @test01_teacher, UTC_TIMESTAMP(3));
+SET @test01_lr = LAST_INSERT_ID();
+-- Chừa thời gian thao tác chuyển đoạn cho chế độ luyện tập phát từng tệp.
+INSERT INTO test_skills (test_id, skill_id, position, limit_time) VALUES (@test01_lr,1,1,3000);
+SET @test01_listening = LAST_INSERT_ID();
+INSERT INTO test_skills (test_id, skill_id, position, limit_time) VALUES (@test01_lr,2,2,4500);
+SET @test01_reading = LAST_INSERT_ID();
+
+-- Part 1
+INSERT INTO test_sections (test_skill_id,part_id,position) VALUES (@test01_listening,1,1);
+SET @test01_section=LAST_INSERT_ID();
+
+-- p1-001, LC-TEST 1.pdf / 1
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (1, 'Look at the photograph. Listen to the four statements and choose the best description.', NULL, 'templates/uploads/mau/test-01-lr/p1-001.jpg', 'templates/uploads/mau/test-01-lr/p1-001.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,1);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Which statement best describes the photograph?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,1);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,1),(@test01_question,'B',NULL,0),(@test01_question,'C',NULL,0),(@test01_question,'D',NULL,0);
+
+
+-- p1-002, LC-TEST 1.pdf / 1
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (1, 'Look at the photograph. Listen to the four statements and choose the best description.', NULL, 'templates/uploads/mau/test-01-lr/p1-002.jpg', 'templates/uploads/mau/test-01-lr/p1-002.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,2);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Which statement best describes the photograph?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,2);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,0),(@test01_question,'B',NULL,1),(@test01_question,'C',NULL,0),(@test01_question,'D',NULL,0);
+
+
+-- p1-003, LC-TEST 1.pdf / 2
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (1, 'Look at the photograph. Listen to the four statements and choose the best description.', NULL, 'templates/uploads/mau/test-01-lr/p1-003.jpg', 'templates/uploads/mau/test-01-lr/p1-003.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,3);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Which statement best describes the photograph?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,3);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,0),(@test01_question,'B',NULL,0),(@test01_question,'C',NULL,1),(@test01_question,'D',NULL,0);
+
+
+-- p1-004, LC-TEST 1.pdf / 2
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (1, 'Look at the photograph. Listen to the four statements and choose the best description.', NULL, 'templates/uploads/mau/test-01-lr/p1-004.jpg', 'templates/uploads/mau/test-01-lr/p1-004.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,4);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Which statement best describes the photograph?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,4);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,0),(@test01_question,'B',NULL,0),(@test01_question,'C',NULL,1),(@test01_question,'D',NULL,0);
+
+
+-- p1-005, LC-TEST 1.pdf / 3
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (1, 'Look at the photograph. Listen to the four statements and choose the best description.', NULL, 'templates/uploads/mau/test-01-lr/p1-005.jpg', 'templates/uploads/mau/test-01-lr/p1-005.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,5);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Which statement best describes the photograph?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,5);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,0),(@test01_question,'B',NULL,0),(@test01_question,'C',NULL,0),(@test01_question,'D',NULL,1);
+
+
+-- p1-006, LC-TEST 1.pdf / 3
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (1, 'Look at the photograph. Listen to the four statements and choose the best description.', NULL, 'templates/uploads/mau/test-01-lr/p1-006.jpg', 'templates/uploads/mau/test-01-lr/p1-006.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,6);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Which statement best describes the photograph?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,6);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,1),(@test01_question,'B',NULL,0),(@test01_question,'C',NULL,0),(@test01_question,'D',NULL,0);
+
+
+-- Part 2
+INSERT INTO test_sections (test_skill_id,part_id,position) VALUES (@test01_listening,2,2);
+SET @test01_section=LAST_INSERT_ID();
+
+-- p2-007, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-007.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,7);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,7);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,0),(@test01_question,'B',NULL,1),(@test01_question,'C',NULL,0);
+
+
+-- p2-008, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-008.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,8);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,8);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,1),(@test01_question,'B',NULL,0),(@test01_question,'C',NULL,0);
+
+
+-- p2-009, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-009.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,9);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,9);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,0),(@test01_question,'B',NULL,1),(@test01_question,'C',NULL,0);
+
+
+-- p2-010, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-010.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,10);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,10);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,0),(@test01_question,'B',NULL,0),(@test01_question,'C',NULL,1);
+
+
+-- p2-011, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-011.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,11);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,11);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,1),(@test01_question,'B',NULL,0),(@test01_question,'C',NULL,0);
+
+
+-- p2-012, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-012.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,12);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,12);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,0),(@test01_question,'B',NULL,1),(@test01_question,'C',NULL,0);
+
+
+-- p2-013, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-013.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,13);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,13);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,1),(@test01_question,'B',NULL,0),(@test01_question,'C',NULL,0);
+
+
+-- p2-014, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-014.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,14);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,14);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,0),(@test01_question,'B',NULL,0),(@test01_question,'C',NULL,1);
+
+
+-- p2-015, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-015.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,15);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,15);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,0),(@test01_question,'B',NULL,0),(@test01_question,'C',NULL,1);
+
+
+-- p2-016, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-016.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,16);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,16);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,1),(@test01_question,'B',NULL,0),(@test01_question,'C',NULL,0);
+
+
+-- p2-017, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-017.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,17);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,17);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,0),(@test01_question,'B',NULL,0),(@test01_question,'C',NULL,1);
+
+
+-- p2-018, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-018.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,18);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,18);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,1),(@test01_question,'B',NULL,0),(@test01_question,'C',NULL,0);
+
+
+-- p2-019, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-019.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,19);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,19);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,0),(@test01_question,'B',NULL,1),(@test01_question,'C',NULL,0);
+
+
+-- p2-020, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-020.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,20);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,20);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,0),(@test01_question,'B',NULL,1),(@test01_question,'C',NULL,0);
+
+
+-- p2-021, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-021.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,21);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,21);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,0),(@test01_question,'B',NULL,1),(@test01_question,'C',NULL,0);
+
+
+-- p2-022, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-022.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,22);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,22);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,0),(@test01_question,'B',NULL,0),(@test01_question,'C',NULL,1);
+
+
+-- p2-023, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-023.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,23);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,23);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,0),(@test01_question,'B',NULL,1),(@test01_question,'C',NULL,0);
+
+
+-- p2-024, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-024.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,24);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,24);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,0),(@test01_question,'B',NULL,1),(@test01_question,'C',NULL,0);
+
+
+-- p2-025, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-025.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,25);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,25);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,0),(@test01_question,'B',NULL,0),(@test01_question,'C',NULL,1);
+
+
+-- p2-026, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-026.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,26);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,26);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,0),(@test01_question,'B',NULL,1),(@test01_question,'C',NULL,0);
+
+
+-- p2-027, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-027.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,27);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,27);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,1),(@test01_question,'B',NULL,0),(@test01_question,'C',NULL,0);
+
+
+-- p2-028, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-028.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,28);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,28);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,1),(@test01_question,'B',NULL,0),(@test01_question,'C',NULL,0);
+
+
+-- p2-029, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-029.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,29);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,29);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,0),(@test01_question,'B',NULL,0),(@test01_question,'C',NULL,1);
+
+
+-- p2-030, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-030.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,30);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,30);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,0),(@test01_question,'B',NULL,0),(@test01_question,'C',NULL,1);
+
+
+-- p2-031, LC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (2, 'Listen to the question or statement and choose the best response.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p2-031.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,31);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Select the best response.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,31);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A',NULL,1),(@test01_question,'B',NULL,0),(@test01_question,'C',NULL,0);
+
+
+-- Part 3
+INSERT INTO test_sections (test_skill_id,part_id,position) VALUES (@test01_listening,3,3);
+SET @test01_section=LAST_INSERT_ID();
+
+-- p3-032-034, LC-TEST 1.pdf / 5
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (3, 'Listen to the conversation and answer the three questions.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p3-032-034.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,32);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What product are the speakers discussing?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,32);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','A laundry detergent',1),(@test01_question,'B','A hand cream',0),(@test01_question,'C','A hair care item',0),(@test01_question,'D','A household cleaner',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What do product testers like about the product?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,33);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','It is inexpensive.',0),(@test01_question,'B','It has attractive packaging.',0),(@test01_question,'C','It is environmentally friendly',0),(@test01_question,'D','It has a pleasant smell.',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What will the man''s team work on?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,34);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','User instructions',0),(@test01_question,'B','Sales projections',0),(@test01_question,'C','A marketing campaign',0),(@test01_question,'D','A product formula',1);
+
+
+-- p3-035-037, LC-TEST 1.pdf / 5
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (3, 'Listen to the conversation and answer the three questions.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p3-035-037.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,35);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Why is the woman moving out of her apartment?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,35);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','She wants to raise a pet.',0),(@test01_question,'B','She can no longer afford it.',1),(@test01_question,'C','She is tired of her commute.',0),(@test01_question,'D','She prefers to live in a quieter area.',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What does the man remind the woman to do?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,36);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Cancel her utility services',0),(@test01_question,'B','Repair damage to the apartment',1),(@test01_question,'C','Return a set of keys to him',0),(@test01_question,'D','Have her mail forwarded',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What will the speakers do next?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,37);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Reserve an elevator',1),(@test01_question,'B','Examine a lease',0),(@test01_question,'C','Walk through a lobby',0),(@test01_question,'D','Arrange an inspection',0);
+
+
+-- p3-038-040, LC-TEST 1.pdf / 5
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (3, 'Listen to the conversation and answer the three questions.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p3-038-040.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,38);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What are the speakers mainly discussing?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,38);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Filling some job openings',0),(@test01_question,'B','Organizing a sales event',0),(@test01_question,'C','Solving a parking shortage',0),(@test01_question,'D','Spending a budget surplus',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What does the woman like about a suggestion?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,39);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','It will reduce an expense.',1),(@test01_question,'B','It will generate good publicity.',0),(@test01_question,'C','It can be implemented quickly.',0),(@test01_question,'D','It has not been tried before.',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What does Ted say he will do?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,40);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Visit some potential sites',0),(@test01_question,'B','Create a short questionnaire',0),(@test01_question,'C','Contact some technology suppliers',1),(@test01_question,'D','Revise a project timeline',0);
+
+
+-- p3-041-043, LC-TEST 1.pdf / 5
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (3, 'Listen to the conversation and answer the three questions.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p3-041-043.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,41);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Where does the man work?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,41);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','At a hair salon',1),(@test01_question,'B','At a coffee shop',0),(@test01_question,'C','At a public library',0),(@test01_question,'D','At a paint store',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What problem does the man discuss?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,42);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','An appliance is noisy.',0),(@test01_question,'B','A Wi-Fi connection is weak.',0),(@test01_question,'C','Some seating is uncomfortable.',0),(@test01_question,'D','Some lighting is inadequate.',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What does the woman ask the man to do?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,43);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Provide a receipt',0),(@test01_question,'B','Wait for a manager',0),(@test01_question,'C','Look at some samples',1),(@test01_question,'D','Make a video recording',0);
+
+
+-- p3-044-046, LC-TEST 1.pdf / 6
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (3, 'Listen to the conversation and answer the three questions.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p3-044-046.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,44);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What event is the woman most likely preparing for?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,44);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','A store opening',0),(@test01_question,'B','A fitness class',1),(@test01_question,'C','A sports competition',0),(@test01_question,'D','A musical performance',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What problem does the woman mention?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,45);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Some equipment is malfunctioning.',1),(@test01_question,'B','Heavy rain is predicted.',0),(@test01_question,'C','A volunteer did not show up.',0),(@test01_question,'D','A sign-up sheet cannot be found.',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'How will the man help the woman?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,46);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','By changing the venue',0),(@test01_question,'B','By setting up some furniture',0),(@test01_question,'C','By printing a document',0),(@test01_question,'D','By borrowing an item',1);
+
+
+-- p3-047-049, LC-TEST 1.pdf / 6
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (3, 'Listen to the conversation and answer the three questions.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p3-047-049.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,47);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What are the speakers discussing?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,47);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Manufacturing new types of goods',0),(@test01_question,'B','Mining some metals from the ground',0),(@test01_question,'C','Outsourcing the design of some equipment',0),(@test01_question,'D','Treating metal components with heat',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What does the man imply when he says, "We''ve been relying on other companies for decades"?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,48);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','He thinks a procedure is out of date.',0),(@test01_question,'B','He is proud of some business partnerships.',0),(@test01_question,'C','He is frustrated about an expense.',0),(@test01_question,'D','He is uncertain about making a change.',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What does the woman offer to do?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,49);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Lead a pilot project',1),(@test01_question,'B','Draft an announcement',0),(@test01_question,'C','Research competitors'' practices',0),(@test01_question,'D','Take a training course',0);
+
+
+-- p3-050-052, LC-TEST 1.pdf / 6
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (3, 'Listen to the conversation and answer the three questions.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p3-050-052.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,50);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What most likely is the man''s job?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,50);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Carpet installer',0),(@test01_question,'B','Security consultant',0),(@test01_question,'C','Cleaner',0),(@test01_question,'D','Plumber',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What does the woman say about the office?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,51);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','It has a unique layout.',0),(@test01_question,'B','It will be shown to potential buyers.',0),(@test01_question,'C','It will be closed until a problem is resolved.',1),(@test01_question,'D','It is frequently visited by members of the public.',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What will the man probably do next?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,52);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Look at his calendar',0),(@test01_question,'B','Return to his vehicle',1),(@test01_question,'C','Prepare a document',0),(@test01_question,'D','Call a colleague',0);
+
+
+-- p3-053-055, LC-TEST 1.pdf / 6
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (3, 'Listen to the conversation and answer the three questions.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p3-053-055.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,53);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Who most likely is the man?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,53);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','A bank loan officer',0),(@test01_question,'B','A sales representative',1),(@test01_question,'C','A government official',0),(@test01_question,'D','An auto mechanic',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What information does the man ask for?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,54);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','A spending limit',0),(@test01_question,'B','A business location',0),(@test01_question,'C','Vehicle specifications',1),(@test01_question,'D','Work histories',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What does the man recommend doing?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,55);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Reviewing some regulations',1),(@test01_question,'B','Completing an application',0),(@test01_question,'C','Making an appointment',0),(@test01_question,'D','Considering leasing options',0);
+
+
+-- p3-056-058, LC-TEST 1.pdf / 7
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (3, 'Listen to the conversation and answer the three questions.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p3-056-058.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,56);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is the conversation mostly about?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,56);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Improving employee benefits',0),(@test01_question,'B','Extending a facility''s operating hours',0),(@test01_question,'C','Negotiating a vendor agreement',1),(@test01_question,'D','Investing in new machinery',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Who most likely is the woman?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,57);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','A financial analyst',1),(@test01_question,'B','An engineer',0),(@test01_question,'C','A company lawyer',0),(@test01_question,'D','A factory supervisor',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What does the speakers'' company manufacture?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,58);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Aircraft parts',0),(@test01_question,'B','Household furniture',0),(@test01_question,'C','Cooking appliances',1),(@test01_question,'D','Medical devices',0);
+
+
+-- p3-059-061, LC-TEST 1.pdf / 7
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (3, 'Listen to the conversation and answer the three questions.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p3-059-061.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,59);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Why is the woman meeting with the man?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,59);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','To inspect a restaurant',0),(@test01_question,'B','To conduct an interview',1),(@test01_question,'C','To discuss a potential deal',0),(@test01_question,'D','To make plans for a dinner',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Who will the woman be introduced to?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,60);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','A frequent customer',0),(@test01_question,'B','A food critic',0),(@test01_question,'C','A business owner',1),(@test01_question,'D','A catering manager',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Why does the woman say, "I have to get back to my office by eleven-thirty"?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,61);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','To justify a cost',0),(@test01_question,'B','To ask for some assistance',0),(@test01_question,'C','To give a deadline for a decision',0),(@test01_question,'D','To refuse an invitation',1);
+
+
+-- p3-062-064, LC-TEST 1.pdf / 7
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (3, 'Listen to the conversation and answer the three questions.', NULL, 'templates/uploads/mau/test-01-lr/p3-062-064.jpg', 'templates/uploads/mau/test-01-lr/p3-062-064.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,62);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Why is the woman calling?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,62);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','To inquire about returning some items',0),(@test01_question,'B','To place another order',0),(@test01_question,'C','To complain about a price increase',0),(@test01_question,'D','To report that a shipment is incomplete',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Look at the graphic. What is the item code for the product being discussed?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,63);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','N-90',0),(@test01_question,'B','V-34',0),(@test01_question,'C','B-15',0),(@test01_question,'D','K-78',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What will the man most likely do next?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,64);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Open a software program',1),(@test01_question,'B','Speak with a coworker',0),(@test01_question,'C','Look for some paperwork',0),(@test01_question,'D','Give the woman a phone number',0);
+
+
+-- p3-065-067, LC-TEST 1.pdf / 8
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (3, 'Listen to the conversation and answer the three questions.', NULL, 'templates/uploads/mau/test-01-lr/p3-065-067.jpg', 'templates/uploads/mau/test-01-lr/p3-065-067.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,65);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Look at the graphic. Which session did the woman lead?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,65);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Company Values Discussion',0),(@test01_question,'B','Industry Trends Seminar',0),(@test01_question,'C','Teambuilding Activity',1),(@test01_question,'D','Goal-setting Exercise',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What complaint did participants have about the company retreat?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,66);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','The food was not good.',0),(@test01_question,'B','The location was too far away.',0),(@test01_question,'C','There was not enough free time.',1),(@test01_question,'D','Some of the sessions were boring.',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is the company considering doing for next year''s retreat?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,67);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Changing the event site',0),(@test01_question,'B','Increasing the budget',1),(@test01_question,'C','Hiring a guest speaker',0),(@test01_question,'D','Making attendance optional',0);
+
+
+-- p3-068-070, LC-TEST 1.pdf / 8
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (3, 'Listen to the conversation and answer the three questions.', NULL, 'templates/uploads/mau/test-01-lr/p3-068-070.jpg', 'templates/uploads/mau/test-01-lr/p3-068-070.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,68);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What kind of business is the man starting?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,68);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','An accounting firm',1),(@test01_question,'B','A software company',0),(@test01_question,'C','A medical practice',0),(@test01_question,'D','A graphic design studio',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Look at the graphic. Which office will the man see?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,69);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Office 1A',0),(@test01_question,'B','Office 1B',1),(@test01_question,'C','Office 1C',0),(@test01_question,'D','Office 1D',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is the man concerned about?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,70);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Dealing with noise',0),(@test01_question,'B','Maintaining privacy',0),(@test01_question,'C','Sharing resources',1),(@test01_question,'D','Breaking a contract',0);
+
+
+-- Part 4
+INSERT INTO test_sections (test_skill_id,part_id,position) VALUES (@test01_listening,4,4);
+SET @test01_section=LAST_INSERT_ID();
+
+-- p4-071-073, LC-TEST 1.pdf / 9
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (4, 'Listen to the talk and answer the three questions.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p4-071-073.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,71);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Why is the speaker calling?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,71);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','To resolve a client complaint',0),(@test01_question,'B','To discuss redistributing workloads',1),(@test01_question,'C','To recommend allowing remote work',0),(@test01_question,'D','To request help with an assignment',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What problem does the speaker mention about some managers?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,72);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','They are rarely in the office.',0),(@test01_question,'B','They do not check e-mail frequently.',0),(@test01_question,'C','They prefer to handle a task in person.',1),(@test01_question,'D','They do not have support staff.',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Why should the listener return the call?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,73);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','To explain a choice',0),(@test01_question,'B','To plan a meeting',0),(@test01_question,'C','To confirm receipt of a form',0),(@test01_question,'D','To give feedback on some ideas',1);
+
+
+-- p4-074-076, LC-TEST 1.pdf / 9
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (4, 'Listen to the talk and answer the three questions.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p4-074-076.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,74);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is the topic of the message?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,74);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','A staff workshop',0),(@test01_question,'B','A product launch',0),(@test01_question,'C','An author reading',0),(@test01_question,'D','An inventory count',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What does the speaker say the listener can receive?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,75);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','A discount on a book',0),(@test01_question,'B','A free meal',1),(@test01_question,'C','Extra time off',0),(@test01_question,'D','An employee award',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What does the speaker imply when she says, "I called a couple of staff members before this"?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,76);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','The listener should respond quickly to an offer.',1),(@test01_question,'B','The listener''s coworkers are aware of a problem.',0),(@test01_question,'C','The speaker has not had time for some preparations.',0),(@test01_question,'D','The speaker has finalized the plan for an event.',0);
+
+
+-- p4-077-079, LC-TEST 1.pdf / 9
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (4, 'Listen to the talk and answer the three questions.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p4-077-079.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,77);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What did a company announce?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,77);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','A rebranding effort',1),(@test01_question,'B','A corporate merger',0),(@test01_question,'C','An office relocation',0),(@test01_question,'D','An anniversary celebration',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Who did Su-Ho Park mention at a press conference?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,78);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','A company''s founder',0),(@test01_question,'B','A celebrity spokesperson',0),(@test01_question,'C','Buyers for retail shoe stores',0),(@test01_question,'D','A company''s target customers',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is special about some new shoes?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,79);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','They come in unusual sizes.',0),(@test01_question,'B','They are resistant to staining.',0),(@test01_question,'C','They prevent wearers from slipping.',1),(@test01_question,'D','They are made from recycled materials.',0);
+
+
+-- p4-080-082, LC-TEST 1.pdf / 9
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (4, 'Listen to the talk and answer the three questions.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p4-080-082.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,80);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What industry do the listeners most likely work in?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,80);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Retail',0),(@test01_question,'B','Education',0),(@test01_question,'C','Publishing',0),(@test01_question,'D','Travel',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What does the speaker say the listeners can do?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,81);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Sign up to receive a newsletter',0),(@test01_question,'B','Download some presentation slides',0),(@test01_question,'C','Schedule a personal consultation',1),(@test01_question,'D','Leave reviews on a Web site',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'According to the speaker, what will happen next week?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,82);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','A registration period will end.',1),(@test01_question,'B','Additional seminars will be announced.',0),(@test01_question,'C','An industry journal will be published.',0),(@test01_question,'D','A special offer will expire.',0);
+
+
+-- p4-083-085, LC-TEST 1.pdf / 10
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (4, 'Listen to the talk and answer the three questions.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p4-083-085.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,83);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What change to the rail transit system is being discussed?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,83);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','The extension of a rail line',0),(@test01_question,'B','The renovation of some stations',1),(@test01_question,'C','Revisions to operating timetables',0),(@test01_question,'D','The replacement of some trains',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What are some city residents concerned about?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,84);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Inconvenience to passengers',1),(@test01_question,'B','Fare prices',0),(@test01_question,'C','Safety',0),(@test01_question,'D','Environmental issues',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What does the speaker imply when she says, "the agency has created a new section on its Web site"?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,85);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Some information is being made available to the public.',0),(@test01_question,'B','People can submit suggestions for a project online.',1),(@test01_question,'C','An earlier report misidentified a communication method.',0),(@test01_question,'D','Steps have been taken to address some criticism,',0);
+
+
+-- p4-086-088, LC-TEST 1.pdf / 10
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (4, 'Listen to the talk and answer the three questions.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p4-086-088.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,86);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Where is the announcement most likely being made?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,86);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','At a train terminal',0),(@test01_question,'B','At a convention center',0),(@test01_question,'C','At a home goods store',0),(@test01_question,'D','At an amusement park',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What are the listeners encouraged to use?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,87);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','A mobile app',0),(@test01_question,'B','Self-service kiosks',1),(@test01_question,'C','Storage lockers',0),(@test01_question,'D','A rest area',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What can listeners do near the entrance?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,88);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Try out a product',0),(@test01_question,'B','Watch a performance',0),(@test01_question,'C','Rent some equipment',1),(@test01_question,'D','Report lost belongings',0);
+
+
+-- p4-089-091, LC-TEST 1.pdf / 10
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (4, 'Listen to the talk and answer the three questions.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p4-089-091.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,89);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What event are the listeners preparing for?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,89);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','A job fair',1),(@test01_question,'B','A training session',0),(@test01_question,'C','A groundbreaking ceremony',0),(@test01_question,'D','An awards banquet',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What service does the company provide?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,90);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Interior design',0),(@test01_question,'B','Corporate security',0),(@test01_question,'C','Property management',0),(@test01_question,'D','Housing construction',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Why does the speaker say, "we''re all going to be there with you"?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,91);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','To express her excitement',0),(@test01_question,'B','To provide some reassurance',1),(@test01_question,'C','To suggest sharing transportation',0),(@test01_question,'D','To explain why an office will be closed',0);
+
+
+-- p4-092-094, LC-TEST 1.pdf / 10
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (4, 'Listen to the talk and answer the three questions.', NULL, NULL, 'templates/uploads/mau/test-01-lr/p4-092-094.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,92);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What does the speaker say about Theresa Lombardi?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,92);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','She will attend a ceremony.',0),(@test01_question,'B','She is a famous painter.',0),(@test01_question,'C','She lent artwork to a museum.',1),(@test01_question,'D','She is the new director of an organization.',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is on the first floor of the museum?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,93);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','A café',1),(@test01_question,'B','A gift shop',0),(@test01_question,'C','A special gallery',0),(@test01_question,'D','An auditorium',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Which museum visitors can receive a discount?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,94);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Young children',0),(@test01_question,'B','University students',1),(@test01_question,'C','Membership holders',0),(@test01_question,'D','Local residents',0);
+
+
+-- p4-095-097, LC-TEST 1.pdf / 11
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (4, 'Listen to the talk and answer the three questions.', NULL, 'templates/uploads/mau/test-01-lr/p4-095-097.jpg', 'templates/uploads/mau/test-01-lr/p4-095-097.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,95);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Why has Ms. Simms requested a new ticket?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,95);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','She misplaced her original one.',0),(@test01_question,'B','She wants to bring a guest.',0),(@test01_question,'C','Her schedule has changed.',1),(@test01_question,'D','Her seat is in an unfavorable location.',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Look at the graphic. Which piece of information has been entered incorrectly?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,96);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','The account number',0),(@test01_question,'B','The show code',0),(@test01_question,'C','The ticket number',0),(@test01_question,'D','The transaction type',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What should the listener do after a process is completed?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,97);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Print some records',0),(@test01_question,'B','Return the speaker''s call',0),(@test01_question,'C','Restart a software program',0),(@test01_question,'D','Notify a patron',1);
+
+
+-- p4-098-100, LC-TEST 1.pdf / 11
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (4, 'Listen to the talk and answer the three questions.', NULL, 'templates/uploads/mau/test-01-lr/p4-098-100.jpg', 'templates/uploads/mau/test-01-lr/p4-098-100.mp3');
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,98);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'According to the speaker, what did Keith Chapman do?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,98);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','He designed a structure.',0),(@test01_question,'B','He made scientific discoveries.',1),(@test01_question,'C','He held a political office in the city.',0),(@test01_question,'D','He used to own a piece of land.',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Look at the graphic. Which walking path will the listeners take first?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,99);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Lewis Walk',1),(@test01_question,'B','Moreno Walk',0),(@test01_question,'C','Huntley Walk',0),(@test01_question,'D','Warner Walk',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What does the speaker encourage the listeners to do?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,100);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Use sun protection',0),(@test01_question,'B','Take a copy of a map',0),(@test01_question,'C','Enter photos in a contest',1),(@test01_question,'D','Join a gardening class',0);
+
+
+-- Part 5
+INSERT INTO test_sections (test_skill_id,part_id,position) VALUES (@test01_reading,5,5);
+SET @test01_section=LAST_INSERT_ID();
+
+-- p5-101, RC-TEST 1.pdf / 1
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,101);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Mr. Ellis needs a ticket for a new flight because ____ was canceled.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,101);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','him',0),(@test01_question,'B','he',0),(@test01_question,'C','his',1),(@test01_question,'D','himself',0);
+
+
+-- p5-102, RC-TEST 1.pdf / 1
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,102);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Always wipe off the break room counters ____ preparing food on them.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,102);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','beside',0),(@test01_question,'B','over',0),(@test01_question,'C','after',1),(@test01_question,'D','with',0);
+
+
+-- p5-103, RC-TEST 1.pdf / 1
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,103);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Ms. Ito will be unable to attend the banquet, ____ the seating plan must be revised.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,103);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','so',1),(@test01_question,'B','for',0),(@test01_question,'C','rather',0),(@test01_question,'D','or',0);
+
+
+-- p5-104, RC-TEST 1.pdf / 1
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,104);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Place the parking pass on your vehicle''s dashboard so that it is clearly ____.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,104);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','display',0),(@test01_question,'B','displays',0),(@test01_question,'C','displaying',0),(@test01_question,'D','displayed',1);
+
+
+-- p5-105, RC-TEST 1.pdf / 1
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,105);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Shipping containers that have been sealed should be sent to the port ____.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,105);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','directs',0),(@test01_question,'B','direction',0),(@test01_question,'C','directing',0),(@test01_question,'D','directly',1);
+
+
+-- p5-106, RC-TEST 1.pdf / 1
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,106);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Some of the materials that would be needed for the renovation are in short ____.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,106);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','supply',1),(@test01_question,'B','distances',0),(@test01_question,'C','amounts',0),(@test01_question,'D','notice',0);
+
+
+-- p5-107, RC-TEST 1.pdf / 1
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,107);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'The public relations department deserves praise for the perfect ____ of our expansion announcement.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,107);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','timer',0),(@test01_question,'B','times',0),(@test01_question,'C','timing',1),(@test01_question,'D','timed',0);
+
+
+-- p5-108, RC-TEST 1.pdf / 1
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,108);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'All of the new items in the product line ____ at the trade fair.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,108);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','have demonstrated',0),(@test01_question,'B','will be demonstrating',0),(@test01_question,'C','were demonstrated',1),(@test01_question,'D','were demonstrating',0);
+
+
+-- p5-109, RC-TEST 1.pdf / 2
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,109);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'____ a scheduling conflict, the marketing team meeting has been postponed.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,109);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Despite',0),(@test01_question,'B','Due to',1),(@test01_question,'C','Not only',0),(@test01_question,'D','Whenever',0);
+
+
+-- p5-110, RC-TEST 1.pdf / 2
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,110);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'With this exhibition, one of Mr. Gu''s ____ is to highlight the beauty of his hometown.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,110);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','intention',0),(@test01_question,'B','intentions',1),(@test01_question,'C','intentional',0),(@test01_question,'D','intentionally',0);
+
+
+-- p5-111, RC-TEST 1.pdf / 2
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,111);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'An individual''s health can be influenced ____ by environmental factors.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,111);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','overly',0),(@test01_question,'B','namely',0),(@test01_question,'C','immensely',1),(@test01_question,'D','permissibly',0);
+
+
+-- p5-112, RC-TEST 1.pdf / 2
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,112);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'In certain cases, Holland Apartment Complex may allow tenants to move from one unit to ____.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,112);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','itself',0),(@test01_question,'B','another',1),(@test01_question,'C','all',0),(@test01_question,'D','each other',0);
+
+
+-- p5-113, RC-TEST 1.pdf / 2
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,113);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'____ the weather improves, the workers will be unable to pour concrete for the building''s foundation.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,113);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Even',0),(@test01_question,'B','Whereas',0),(@test01_question,'C','Except',0),(@test01_question,'D','Until',1);
+
+
+-- p5-114, RC-TEST 1.pdf / 2
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,114);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'To see your shift schedule and ____ any adjustments, you will have to download the company''s employee app.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,114);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','request',1),(@test01_question,'B','requests',0),(@test01_question,'C','requesting',0),(@test01_question,'D','requested',0);
+
+
+-- p5-115, RC-TEST 1.pdf / 2
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,115);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Jinseong Museum members are ____ to free admission year-round.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,115);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','fortunate',0),(@test01_question,'B','entitled',1),(@test01_question,'C','beneficial',0),(@test01_question,'D','dependable',0);
+
+
+-- p5-116, RC-TEST 1.pdf / 2
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,116);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Fortunately, the client agreed to the proposed second ____ on the deadline for his Web design project.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,116);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','extend',0),(@test01_question,'B','extension',1),(@test01_question,'C','extensive',0),(@test01_question,'D','extended',0);
+
+
+-- p5-117, RC-TEST 1.pdf / 2
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,117);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'The confusion over which employee is responsible for each task must be ____ immediately.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,117);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','cleared up',1),(@test01_question,'B','carried out',0),(@test01_question,'C','turned away',0),(@test01_question,'D','called off',0);
+
+
+-- p5-118, RC-TEST 1.pdf / 2
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,118);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'The prime minister accepted the ____ to join the international summit on ocean pollution.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,118);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','contribution',0),(@test01_question,'B','invitation',1),(@test01_question,'C','option',0),(@test01_question,'D','recognition',0);
+
+
+-- p5-119, RC-TEST 1.pdf / 2
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,119);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Kamala Dhar, director of Planet Scope, will ____ a seminar on funding resources for aspiring filmmakers.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,119);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','nominate',0),(@test01_question,'B','convince',0),(@test01_question,'C','proceed',0),(@test01_question,'D','conduct',1);
+
+
+-- p5-120, RC-TEST 1.pdf / 2
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,120);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'The study found that, ____ selling desirable products, location is the deciding factor in a physical store''s success.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,120);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','alongside',1),(@test01_question,'B','unlike',0),(@test01_question,'C','among',0),(@test01_question,'D','provided that',0);
+
+
+-- p5-121, RC-TEST 1.pdf / 3
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,121);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'The white balloon in the mural is ____ of the painter''s optimism for the community''s future.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,121);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','symbol',0),(@test01_question,'B','symbolize',0),(@test01_question,'C','symbolized',0),(@test01_question,'D','symbolic',1);
+
+
+-- p5-122, RC-TEST 1.pdf / 3
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,122);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'The Odetta neighborhood''s ____ paved sidewalks are difficult for people in wheelchairs to navigate.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,122);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','unevenly',1),(@test01_question,'B','heavily',0),(@test01_question,'C','abruptly',0),(@test01_question,'D','accidentally',0);
+
+
+-- p5-123, RC-TEST 1.pdf / 3
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,123);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Thanks to ____ planning by the architect, the house is both striking and comfortable for everyday living.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,123);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','thought',0),(@test01_question,'B','thoughtful',1),(@test01_question,'C','thoughtfulness',0),(@test01_question,'D','thoughtfully',0);
+
+
+-- p5-124, RC-TEST 1.pdf / 3
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,124);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Sorrell Company''s stock prices ____ steeply upon the news of its acquisition of Lytle Group.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,124);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','gained',0),(@test01_question,'B','declined',1),(@test01_question,'C','remained',0),(@test01_question,'D','performed',0);
+
+
+-- p5-125, RC-TEST 1.pdf / 3
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,125);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Gallo Hospital will not disclose sensitive health information without prior ____ from the patient in question.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,125);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','compliance',0),(@test01_question,'B','consequence',0),(@test01_question,'C','treatment',0),(@test01_question,'D','authorization',1);
+
+
+-- p5-126, RC-TEST 1.pdf / 3
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,126);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Widespread failures of wheat crops have caused ____ analysts are characterizing as a temporary rise in bread prices.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,126);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','that',0),(@test01_question,'B','those',0),(@test01_question,'C','whose',0),(@test01_question,'D','what',1);
+
+
+-- p5-127, RC-TEST 1.pdf / 3
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,127);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'The Brill Transportation Department''s road resurfacing project is ____ to require 60,000 tons of asphalt.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,127);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','predicted',1),(@test01_question,'B','predict',0),(@test01_question,'C','prediction',0),(@test01_question,'D','predicting',0);
+
+
+-- p5-128, RC-TEST 1.pdf / 3
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,128);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'____ 30 minutes of release, all tickets for the concert tour had sold out.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,128);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Around',0),(@test01_question,'B','Nearly',0),(@test01_question,'C','By',0),(@test01_question,'D','Within',1);
+
+
+-- p5-129, RC-TEST 1.pdf / 3
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,129);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Recruiters working on a commission basis must search ____ for the best job candidates.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,129);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','strategy',0),(@test01_question,'B','strategize',0),(@test01_question,'C','strategically',1),(@test01_question,'D','strategic',0);
+
+
+-- p5-130, RC-TEST 1.pdf / 3
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (5, 'Choose the word or phrase that best completes the sentence.', NULL, NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,130);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Readers are often surprised by how different the author''s debut novel is from her ____ works.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,130);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','relevant',0),(@test01_question,'B','eventual',0),(@test01_question,'C','subsequent',1),(@test01_question,'D','assorted',0);
+
+
+-- Part 6
+INSERT INTO test_sections (test_skill_id,part_id,position) VALUES (@test01_reading,6,6);
+SET @test01_section=LAST_INSERT_ID();
+
+-- p6-131-134, RC-TEST 1.pdf / 4
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (6, 'Read the text and choose the best answer for each blank.', 'MEMO
+To: Perry Senior Care Home staff
+From: Da-Hee Cheong, Executive Director
+Subject: Cedric Gibson
+Date: August 1
+
+I am sorry to announce that Cedric Gibson (131) ____ from his position as director of nursing on August 13. He is leaving to become the assistant director of nursing at Abbott Health, (132) ____ he hopes to take on new challenges but continue to help those in need of care.
+
+Mr. Gibson has worked here at Perry Senior Care Home for over 10 years in total, first performing and later overseeing the nursing services (133) ____ to our operations.
+
+(134) ____ . Please take the time to say goodbye before his last day.', NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,131);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Choose the option that completes this blank.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,131);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','will be resigning',1),(@test01_question,'B','was resigning',0),(@test01_question,'C','resigned',0),(@test01_question,'D','to resign',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Choose the option that completes this blank.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,132);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','while',0),(@test01_question,'B','where',1),(@test01_question,'C','someday',0),(@test01_question,'D','once',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Choose the option that completes this blank.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,133);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','critically',0),(@test01_question,'B','critical',1),(@test01_question,'C','criticize',0),(@test01_question,'D','criticism',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Choose the option that completes this blank.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,134);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','He earned his nursing degree from Murphy College.',0),(@test01_question,'B','We will begin interviewing replacement candidates shortly.',0),(@test01_question,'C','This change may necessitate adjustments to everyone''s workflow.',0),(@test01_question,'D','His expertise and cheerful presence will certainly be missed.',1);
+
+
+-- p6-135-138, RC-TEST 1.pdf / 5
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (6, 'Read the text and choose the best answer for each blank.', 'Lunch Soon Available
+
+Starting on Monday, January 15, Arlene''s Kitchen will be open for lunch from 11 A.M. to 3 P.M. on weekdays, offering a separate menu of moderately (135) ____ soups, salads, and sandwiches. (136) ____ .
+
+We will close for two hours in the afternoons to allow our employees to rest and prepare before opening for dinner at 5 P.M. (137) ____ . Please note that (138) ____ will not be available for lunch service, at least at first. We will be seating patrons on a first-come, first-served basis until further notice.
+
+We hope you will stop by!
+
+Arlene''s Kitchen Management', NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,135);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Choose the option that completes this blank.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,135);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','prices',0),(@test01_question,'B','price',0),(@test01_question,'C','priced',1),(@test01_question,'D','pricing',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Choose the option that completes this blank.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,136);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Part-time kitchen and serving positions are still open.',0),(@test01_question,'B','These changes will benefit diners with dietary restrictions.',0),(@test01_question,'C','As with our dinner menu, items will change seasonally.',1),(@test01_question,'D','The restaurant is now under new management.',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Choose the option that completes this blank.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,137);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','after all',0),(@test01_question,'B','instead',0),(@test01_question,'C','likewise',0),(@test01_question,'D','as always',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Choose the option that completes this blank.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,138);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','waitstaff',0),(@test01_question,'B','reservations',1),(@test01_question,'C','discounts',0),(@test01_question,'D','delivery',0);
+
+
+-- p6-139-142, RC-TEST 1.pdf / 6
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (6, 'Read the text and choose the best answer for each blank.', 'To: Stonelight employees
+From: Alina Bashir
+Subject: E-mail security
+Date: July 2
+
+Hello everyone,
+
+The company''s latest e-mail security awareness test has been completed, and I am pleased to report a pass rate of 90%. (139) ____ , almost all of you demonstrated the ability to identify a suspicious e-mail. This is a significant improvement over our previous (140) ____ . (141) ____ . The trainings that IT has been providing are clearly bringing us ever closer to the goal of (142) ____ our security awareness. I appreciate that everyone has been taking the trainings seriously and hope that you will continue to be vigilant about keeping our company''s systems safe.
+
+Sincerely,
+
+Alina Bashir
+Chief of Operations', NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,139);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Choose the option that completes this blank.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,139);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Even so',0),(@test01_question,'B','As a result',0),(@test01_question,'C','On the contrary',0),(@test01_question,'D','In other words',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Choose the option that completes this blank.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,140);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','assessment',1),(@test01_question,'B','incident',0),(@test01_question,'C','arrangement',0),(@test01_question,'D','prospect',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Choose the option that completes this blank.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,141);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Congratulations are due to the information technology team.',1),(@test01_question,'B','Please do not respond to messages from unverified sources.',0),(@test01_question,'C','The committee will make additional results available shortly.',0),(@test01_question,'D','I am glad that the new e-mail program has better security features.',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Choose the option that completes this blank.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,142);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','perfect',0),(@test01_question,'B','perfectly',0),(@test01_question,'C','perfecting',1),(@test01_question,'D','perfection',0);
+
+
+-- p6-143-146, RC-TEST 1.pdf / 7
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (6, 'Read the text and choose the best answer for each blank.', 'Boone Water Supply Company wants to make sure that our customers are prepared for the upcoming winter. Frozen pipes are inconvenient and can even cause flooding. (143) ____ . Check (144) ____ home''s outdoor or unheated spaces for water supply lines. (145) ____ pipes in these areas should be covered with a pipe sleeve or similar product before winter begins. In the case of severe cold weather, open faucets served by pipes that are at risk of freezing to allow a steady drip of water to pass through. (146) ____ heating is also important. If you will be away from home for a long period, set the thermostat to keep the temperature above 12° Celsius.', NULL, NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,143);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Choose the option that completes this blank.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,143);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Unfortunately, they are sometimes unavoidable.',0),(@test01_question,'B','Insulation and other precautions are thus necessities.',1),(@test01_question,'C','Repairs should be attempted only by licensed plumbers.',0),(@test01_question,'D','Many customers use less water during the winter.',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Choose the option that completes this blank.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,144);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','their',0),(@test01_question,'B','every',0),(@test01_question,'C','which',0),(@test01_question,'D','your',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Choose the option that completes this blank.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,145);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','The exposure of',0),(@test01_question,'B','To be exposed',0),(@test01_question,'C','Exposed',1),(@test01_question,'D','Exposing',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Choose the option that completes this blank.',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,146);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Continuous',1),(@test01_question,'B','Inexpensive',0),(@test01_question,'C','Tolerable',0),(@test01_question,'D','Rapid',0);
+
+
+-- Part 7
+INSERT INTO test_sections (test_skill_id,part_id,position) VALUES (@test01_reading,7,7);
+SET @test01_section=LAST_INSERT_ID();
+
+-- p7-147-148, RC-TEST 1.pdf / 8
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (7, 'Read the material and answer the questions for this set.', NULL, 'templates/uploads/mau/test-01-lr/p7-147-148.jpg', NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,147);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What will happen on September 30?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,147);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','A section of Hirsch Street will be closed for roadwork.',0),(@test01_question,'B','Galloway employees will be expected to commute via public transport.',0),(@test01_question,'C','A new parking policy will go into effect at Galloway Corporation.',0),(@test01_question,'D','A parking area improvement project will begin in Cassidy.',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What does the notice say staff members can do online?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,148);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Schedule some remote work days',0),(@test01_question,'B','Request reimbursement for payments',1),(@test01_question,'C','Reserve a spot in a parking structure',0),(@test01_question,'D','Submit feedback about a change',0);
+
+
+-- p7-149-150, RC-TEST 1.pdf / 9
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (7, 'Read the material and answer the questions for this set.', NULL, 'templates/uploads/mau/test-01-lr/p7-149-150.jpg', NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,149);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Who most likely is Mr. Pearce?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,149);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','A translator',0),(@test01_question,'B','A language teacher',1),(@test01_question,'C','An e-book publisher',0),(@test01_question,'D','A videographer',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is offered to Mr. Pearce?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,150);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','A reduced membership fee',1),(@test01_question,'B','Free educational materials',0),(@test01_question,'C','The draft manuscript of a book',0),(@test01_question,'D','Access to personalized coaching',0);
+
+
+-- p7-151-152, RC-TEST 1.pdf / 10
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (7, 'Read the material and answer the questions for this set.', NULL, 'templates/uploads/mau/test-01-lr/p7-151-152.jpg', NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,151);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What kind of event is being advertised?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,151);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','A book publishers'' fair',0),(@test01_question,'B','A seasonal sale',0),(@test01_question,'C','A charity fund-raiser',1),(@test01_question,'D','A bookstore opening',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is indicated about the event?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,152);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','There will be books suitable for diverse ages.',1),(@test01_question,'B','Certain products will be available at half price.',0),(@test01_question,'C','Attendees are encouraged to bring their friends.',0),(@test01_question,'D','Live entertainment will be provided.',0);
+
+
+-- p7-153-154, RC-TEST 1.pdf / 11
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (7, 'Read the material and answer the questions for this set.', NULL, 'templates/uploads/mau/test-01-lr/p7-153-154.jpg', NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,153);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Why did Mr. Oakley contact customer support?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,153);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','He noticed incorrect information on a map.',0),(@test01_question,'B','He was asked to supply evidence of a problem.',0),(@test01_question,'C','He was unable to complete a registration process,',1),(@test01_question,'D','He received a message about a change to a Web site.',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'At 3:35 P.M., what does Ms. Edwards most likely mean when she writes, "Give me a moment to pull that up"?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,154);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','She will find a location on a map.',0),(@test01_question,'B','She will search for a record of Mr. Oakley''s case.',1),(@test01_question,'C','She will revise the listing for Mr. Oakley''s business.',0),(@test01_question,'D','She will move a piece of equipment.',0);
+
+
+-- p7-155-157, RC-TEST 1.pdf / 12
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (7, 'Read the material and answer the questions for this set.', NULL, 'templates/uploads/mau/test-01-lr/p7-155-157.jpg', NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,155);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Why did Ms. Yoshida send the e-mail?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,155);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','To explain how some investment funds will be used',0),(@test01_question,'B','To announce a change in business strategy',0),(@test01_question,'C','To ask for an opinion on a promotional idea',1),(@test01_question,'D','To arrange transportation to and from an event',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is NOT indicated about the event in September?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,156);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','It will feature some executives.',0),(@test01_question,'B','It will take place over several days.',1),(@test01_question,'C','It will be available for viewing online.',0),(@test01_question,'D','It will include a chance for journalists to ask questions.',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is indicated about Mr. Mueller?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,157);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','He is involved in the development of some vehicles.',1),(@test01_question,'B','He works at Sommer Automotive''s headquarters.',0),(@test01_question,'C','He sometimes speaks publicly on behalf of the company.',0),(@test01_question,'D','He has expressed concern about some sales results.',0);
+
+
+-- p7-158-160, RC-TEST 1.pdf / 13
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (7, 'Read the material and answer the questions for this set.', NULL, 'templates/uploads/mau/test-01-lr/p7-158-160.jpg', NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,158);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is the purpose of the e-mail?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,158);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','To assign tasks related to a new project',0),(@test01_question,'B','To advertise a short-term job opening',0),(@test01_question,'C','To detail the effects of some budget cuts',0),(@test01_question,'D','To make plans for an employee''s absence',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'According to the e-mail, who will be responsible for filing in November?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,159);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Elena',1),(@test01_question,'B','June',0),(@test01_question,'C','Barney',0),(@test01_question,'D','Gary',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'The phrase "refer to" in paragraph 3, line 1, is closest in meaning to',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,160);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','concern',0),(@test01_question,'B','discuss',0),(@test01_question,'C','consult',1),(@test01_question,'D','describe',0);
+
+
+-- p7-161-164, RC-TEST 1.pdf / 14
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (7, 'Read the material and answer the questions for this set.', NULL, 'templates/uploads/mau/test-01-lr/p7-161-164.jpg', NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,161);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What aspect of Navi Airlines is Ms. Malloy dissatisfied with?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,161);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','The frequent flight delays',0),(@test01_question,'B','The poor customer service',1),(@test01_question,'C','The careless baggage handling',0),(@test01_question,'D','The badly designed plane seating',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'The word "rest" in paragraph 2, line 5, is closest in meaning to',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,162);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','downtime',0),(@test01_question,'B','holder',0),(@test01_question,'C','comfort',0),(@test01_question,'D','remainder',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'According to her e-mail, when did Ms. Malloy try to raise an issue with her domestic flight in November?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,163);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','At check-in',0),(@test01_question,'B','During boarding',0),(@test01_question,'C','During the flight',0),(@test01_question,'D','After disembarking',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What can be inferred about Hoyle Airport?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,164);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','It offers direct connections to Lofton,',1),(@test01_question,'B','It is the headquarters of Navi Airlines.',0),(@test01_question,'C','It is near Ms. Malloy''s home.',0),(@test01_question,'D','It was built 15 years ago.',0);
+
+
+-- p7-165-167, RC-TEST 1.pdf / 15
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (7, 'Read the material and answer the questions for this set.', NULL, 'templates/uploads/mau/test-01-lr/p7-165-167.jpg', NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,165);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is suggested about Ms. Stephens?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,165);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','She currently has a contract with Campbell Office Solutions.',1),(@test01_question,'B','She recently visited a Campbell Office Solutions showroom.',0),(@test01_question,'C','She inquired about ways to lower a price.',0),(@test01_question,'D','She plans to relocate her business.',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is mentioned as a free service of Campbell Office Solutions?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,166);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Cleaning of office spaces',0),(@test01_question,'B','Repairs of damaged items',0),(@test01_question,'C','Advising on interior design',0),(@test01_question,'D','Transport of furniture',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Alternatively, you can purchase the items permanently for a total of $3,225."',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,167);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','[1]',0),(@test01_question,'B','[2]',0),(@test01_question,'C','[3]',1),(@test01_question,'D','[4]',0);
+
+
+-- p7-168-171, RC-TEST 1.pdf / 16
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (7, 'Read the material and answer the questions for this set.', NULL, 'templates/uploads/mau/test-01-lr/p7-168-171.jpg', NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,168);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is suggested about Ms. Ham?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,168);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','She invented some new technology.',1),(@test01_question,'B','She attended Duncan University,',0),(@test01_question,'C','She is an employee of Malone Group.',0),(@test01_question,'D','She is the lawyer who drew up the contract.',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What does the contract give Malone Group the right to do?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,169);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Establish an overseas satellite campus of Duncan University',0),(@test01_question,'B','Commercialize a patent owned by Duncan University',1),(@test01_question,'C','Receive discounted educational services from Duncan University',0),(@test01_question,'D','Be the exclusive supplier of a product to Duncan University',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What might lead to the cancellation of the contract?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,170);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','If a project is not progressing at a pre-determined pace',1),(@test01_question,'B','If the profits from some sales do not reach a certain figure',0),(@test01_question,'C','If adequate amounts of necessary equipment cannot be procured',0),(@test01_question,'D','If a key worker is no longer available for consultation',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? "Delayed or insufficiently detailed reporting may also be a legitimate reason."',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,171);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','[1]',0),(@test01_question,'B','[2]',0),(@test01_question,'C','[3]',0),(@test01_question,'D','[4]',1);
+
+
+-- p7-172-175, RC-TEST 1.pdf / 17, 18
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (7, 'Read the material and answer the questions for this set.', NULL, 'templates/uploads/mau/test-01-lr/p7-172-175.jpg', NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,172);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Where do the writers most likely work?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,172);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','At a travel agency',0),(@test01_question,'B','At a real estate firm',1),(@test01_question,'C','At a photography studio',0),(@test01_question,'D','At a house-cleaning company',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is probably true about Mr. Hayashi?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,173);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','He recently purchased a house.',0),(@test01_question,'B','His family owns the writers'' company.',0),(@test01_question,'C','He is going out of town soon.',1),(@test01_question,'D','He wants to be present for a photo shoot.',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is indicated about Burton Media?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,174);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Its prices have recently risen.',0),(@test01_question,'B','It has a long turnaround time for photographs.',0),(@test01_question,'C','Its appointments can be scheduled online.',0),(@test01_question,'D','It usually cannot be booked on short notice.',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'At 11:10 A.M., what does Ms. Rivera imply when she writes, "I''d appreciate that"?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,175);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','She is concerned about the cost of a service.',0),(@test01_question,'B','She will be too busy to complete a task herself.',0),(@test01_question,'C','She would prefer to hire a company they have used before.',1),(@test01_question,'D','She does not have access to some required information.',0);
+
+
+-- p7-176-180, RC-TEST 1.pdf / 19, 20
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (7, 'Read the material and answer the questions for this set.', NULL, 'templates/uploads/mau/test-01-lr/p7-176-180.jpg', NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,176);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is one purpose of the application described in the advertisement?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,176);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','To process retail transactions',1),(@test01_question,'B','To track employee working hours',0),(@test01_question,'C','To compare prices between vendors',0),(@test01_question,'D','To plan promotional campaigns',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What did users of the application most recently become able to do?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,177);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Request to receive alerts about certain issues',0),(@test01_question,'B','Search for information in a user manual',0),(@test01_question,'C','Increase the security of important data',0),(@test01_question,'D','Obtain live technical support at any time',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What does Mr. Quinn''s store sell?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,178);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Kitchen equipment',0),(@test01_question,'B','Gardening supplies',0),(@test01_question,'C','Sporting goods',1),(@test01_question,'D','Formal wear',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What aspect of the store does Mr. Quinn especially expect to improve?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,179);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','The compatibility with new payment technologies',1),(@test01_question,'B','The reliable availability of the inventory',0),(@test01_question,'C','The matching of staffing levels with customer demand',0),(@test01_question,'D','The simplicity of its customer loyalty program',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'On what date are all staff expected to go to the store?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,180);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','March 6',0),(@test01_question,'B','March 7',1),(@test01_question,'C','March 8',0),(@test01_question,'D','April 1',0);
+
+
+-- p7-181-185, RC-TEST 1.pdf / 21, 22
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (7, 'Read the material and answer the questions for this set.', NULL, 'templates/uploads/mau/test-01-lr/p7-181-185.jpg', NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,181);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is suggested about Ms. Boylan?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,181);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','She was charged €10 for shipping.',0),(@test01_question,'B','She likes to wear colorful clothing.',0),(@test01_question,'C','She is a member of the store''s loyalty program.',1),(@test01_question,'D','She used a gift card to pay for part of her order.',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is indicated about the dress?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,182);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','It was sent separately.',0),(@test01_question,'B','It has been customized.',0),(@test01_question,'C','It is not eligible for return.',1),(@test01_question,'D','It is part of a limited-edition collection.',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Why did Ms. Boylan fill out the form?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,183);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','She received a product she did not order.',0),(@test01_question,'B','She wishes to try an item in a different size.',0),(@test01_question,'C','She discovered a defect in some merchandise.',0),(@test01_question,'D','She does not want to keep some unflattering clothing.',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'How much will Ms. Boylan be refunded?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,184);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','€55.00',0),(@test01_question,'B','€61.00',0),(@test01_question,'C','€88.00',0),(@test01_question,'D','€94.00',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'In the form, what is Ms. Boylan NOT instructed to do?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,185);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Cover a shipping cost',0),(@test01_question,'B','Re-use some packaging',0),(@test01_question,'C','Place a return label on a package',0),(@test01_question,'D','Pay a restocking fee',1);
+
+
+-- p7-186-190, RC-TEST 1.pdf / 23, 24
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (7, 'Read the material and answer the questions for this set.', NULL, 'templates/uploads/mau/test-01-lr/p7-186-190.jpg', NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,186);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What does Ms. Fletcher mention about August 21?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,186);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','The library will be undergoing some renovations.',0),(@test01_question,'B','The library staff''s break schedule will be different than usual.',0),(@test01_question,'C','It will be the final date that seminar registrations are accepted.',0),(@test01_question,'D','Mr. Jo can choose whether to eat his lunch on-site.',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'In the first e-mail, what is indicated about Mr. Jo?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,187);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','He proposed other seminar topics to Ms. Fletcher,',0),(@test01_question,'B','He requested some presentation technology.',0),(@test01_question,'C','He has been to Merrick Library before.',1),(@test01_question,'D','He will be disappointed with the registration figures.',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What are the seminar participants most likely interested in?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,188);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Writing a book',0),(@test01_question,'B','Finding employment',1),(@test01_question,'C','Applying for university',0),(@test01_question,'D','Starting a small business',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'How many people have signed up for the seminar that focuses on online resources?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,189);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','7',0),(@test01_question,'B','16',1),(@test01_question,'C','18',0),(@test01_question,'D','21',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What will Ms. Miles most likely do?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,190);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Administer a survey to participants',1),(@test01_question,'B','Assist with planning future seminars',0),(@test01_question,'C','Help Mr. Jo keep track of his allotted time',0),(@test01_question,'D','Collect some documents from participants via e-mail',0);
+
+
+-- p7-191-195, RC-TEST 1.pdf / 25, 26
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (7, 'Read the material and answer the questions for this set.', NULL, 'templates/uploads/mau/test-01-lr/p7-191-195.jpg', NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,191);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is different about this year''s Sandel Marketing Awards?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,191);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','The longer judging period',0),(@test01_question,'B','The new award category',1),(@test01_question,'C','The weekend ceremony',0),(@test01_question,'D','The qualifications required of nominators',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'According to the form, what most likely is one of Ellsworth Partners'' services?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,192);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Planning launch events',0),(@test01_question,'B','Designing creative billboards',0),(@test01_question,'C','Providing access to market research',0),(@test01_question,'D','Producing promotional films',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'In what industry does Gladney, Inc., most likely do business?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,193);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Financial services',1),(@test01_question,'B','Automotive',0),(@test01_question,'C','Telecommunications',0),(@test01_question,'D','Healthcare',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is one purpose of the e-mail?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,194);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','To accept an invitation to an event',0),(@test01_question,'B','To express appreciation for a nomination',0),(@test01_question,'C','To give justifications for an expense',1),(@test01_question,'D','To find out the winner of an award',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'Where do some of Mr. Greer''s relatives live?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,195);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','Shipham',0),(@test01_question,'B','Chadwick',1),(@test01_question,'C','Kenyon',0),(@test01_question,'D','Halcomb',0);
+
+
+-- p7-196-200, RC-TEST 1.pdf / 27, 28
+INSERT INTO question_groups (part_id, instruction, passage_text, image, audio) VALUES (7, 'Read the material and answer the questions for this set.', NULL, 'templates/uploads/mau/test-01-lr/p7-196-200.jpg', NULL);
+SET @test01_material=LAST_INSERT_ID();
+INSERT INTO test_groups (test_section_id,question_group_id,position) VALUES (@test01_section,@test01_material,196);
+SET @test01_group=LAST_INSERT_ID();
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'From whom did Ms. Chua learn about the discontinuation of Medley Ranch Dressing in Singapore?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,196);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','A store manager',0),(@test01_question,'B','A Medley Singapore employee',0),(@test01_question,'C','A friend from a study program',0),(@test01_question,'D','A restaurant server',1);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What feature of Medley Ranch Dressing is different in the USA?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,197);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','The graphics on the label',0),(@test01_question,'B','The shape of the bottle',1),(@test01_question,'C','The sharpness of the taste',0),(@test01_question,'D','The pricing relative to competitors',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What does Mr. Tan indicate about some consumers in the USA?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,198);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','They use ranch dressing in a variety of dishes.',1),(@test01_question,'B','They suggested adjustments to a product''s recipe.',0),(@test01_question,'C','They prefer to make their own salad dressings.',0),(@test01_question,'D','They have spent significant time in other countries.',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What is the code of the product that Mr. Tan offers to send a sample of to Ms. Chua?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,199);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','DR02',0),(@test01_question,'B','DR03',0),(@test01_question,'C','DR04',1),(@test01_question,'D','DR05',0);
+INSERT INTO questions (question_group_id, created_by, question_text, created_at) VALUES (@test01_material,@test01_teacher,'What does the order form indicate about Medley Soy & Sesame Oil Dressing?',UTC_TIMESTAMP(3));
+SET @test01_question=LAST_INSERT_ID();
+INSERT INTO test_questions (group_id, question_id, position) VALUES (@test01_group,@test01_question,200);
+INSERT INTO question_options (question_id, option_code, option_text, is_correct) VALUES (@test01_question,'A','It is currently available at a discount.',0),(@test01_question,'B','Its six-bottle cases are temporarily out of stock.',1),(@test01_question,'C','It is Medley Singapore''s most expensive product.',0),(@test01_question,'D','It can only be ordered in small quantities.',0);
+
+-- Tạo đề bốn kỹ năng bằng chính 200 câu mới và 19 câu Nói, Viết của đề gốc.
+INSERT INTO tests (title, created_by, created_at) VALUES ('TOEIC Test 01 · Bốn kỹ năng · 219 câu', @test01_teacher, UTC_TIMESTAMP(3));
+SET @test01_four = LAST_INSERT_ID();
+INSERT INTO test_skills (test_id,skill_id,position,limit_time)
+SELECT @test01_four, skill_id, position, limit_time FROM test_skills
+WHERE test_id=@test01_lr OR (test_id=@test01_base AND skill_id IN (3,4));
+
+INSERT INTO test_sections (test_skill_id,part_id,position)
+SELECT dest.id, p.part_id, p.position
+FROM test_sections p JOIN test_skills src ON src.id=p.test_skill_id
+JOIN test_skills dest ON dest.test_id=@test01_four AND dest.skill_id=src.skill_id
+WHERE src.test_id=@test01_lr OR (src.test_id=@test01_base AND src.skill_id IN (3,4));
+
+INSERT INTO test_groups (test_section_id,question_group_id,position)
+SELECT dest_p.id, g.question_group_id, g.position
+FROM test_groups g JOIN test_sections p ON p.id=g.test_section_id
+JOIN test_skills src ON src.id=p.test_skill_id
+JOIN test_skills dest ON dest.test_id=@test01_four AND dest.skill_id=src.skill_id
+JOIN test_sections dest_p ON dest_p.test_skill_id=dest.id AND dest_p.part_id=p.part_id
+WHERE src.test_id=@test01_lr OR (src.test_id=@test01_base AND src.skill_id IN (3,4));
+
+INSERT INTO test_questions (group_id,question_id,position,criteria_set_id)
+SELECT dest_g.id, tq.question_id, tq.position, tq.criteria_set_id
+FROM test_questions tq JOIN test_groups g ON g.id=tq.group_id
+JOIN test_sections p ON p.id=g.test_section_id JOIN test_skills src ON src.id=p.test_skill_id
+JOIN test_skills dest ON dest.test_id=@test01_four AND dest.skill_id=src.skill_id
+JOIN test_sections dest_p ON dest_p.test_skill_id=dest.id AND dest_p.part_id=p.part_id
+JOIN test_groups dest_g ON dest_g.test_section_id=dest_p.id AND dest_g.position=g.position
+WHERE src.test_id=@test01_lr OR (src.test_id=@test01_base AND src.skill_id IN (3,4));
+
+INSERT INTO exams (title,description,created_by,created_at)
+VALUES ('TOEIC Test 01 · Tư liệu mới','Hai ca thực hành dùng cùng bộ Nghe và Đọc mới. Ca 219 câu bổ sung 19 câu Nói và Viết từ đề mẫu trước.',@test01_teacher,UTC_TIMESTAMP(3));
+SET @test01_exam=LAST_INSERT_ID();
+SET @test01_now=UTC_TIMESTAMP(3);
+INSERT INTO exam_sessions (exam_id,name,room,start_join_time,end_join_time,published_at)
+VALUES (@test01_exam,'Ca Nghe và Đọc · 200 câu','Online',@test01_now-INTERVAL 1 MINUTE,@test01_now+INTERVAL 30 DAY,@test01_now-INTERVAL 2 MINUTE);
+SET @test01_session_lr=LAST_INSERT_ID();
+INSERT INTO exam_sessions (exam_id,name,room,start_join_time,end_join_time,published_at)
+VALUES (@test01_exam,'Ca bốn kỹ năng · 219 câu','Online',@test01_now-INTERVAL 1 MINUTE,@test01_now+INTERVAL 30 DAY,@test01_now-INTERVAL 2 MINUTE);
+SET @test01_session_four=LAST_INSERT_ID();
+INSERT INTO session_tests(session_id,test_id) VALUES (@test01_session_lr,@test01_lr),(@test01_session_four,@test01_four);
+INSERT INTO session_candidates(session_id,candidate_id,exam_code)
+VALUES (@test01_session_lr,@test01_candidate,'TEST01LR200'),(@test01_session_four,@test01_candidate,'TEST01FULL219');
+INSERT INTO exam_session_grader(exam_session_id,grader_id) VALUES (@test01_session_four,@test01_teacher);
 COMMIT;

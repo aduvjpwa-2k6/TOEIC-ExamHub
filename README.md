@@ -1,6 +1,6 @@
 # TOEIC ExamHub
 
-**Bắt đầu tại [HUONG-DAN-PHONG-THI.md](HUONG-DAN-PHONG-THI.md)** để chạy phòng thi và thử dữ liệu mẫu. Tệp [database/nhom9.sql](database/nhom9.sql) chứa cấu trúc CSDL, tài khoản mẫu, đề 219 câu và bài Nói có bản ghi WebM mẫu.
+**Bắt đầu tại [HUONG-DAN-PHONG-THI.md](HUONG-DAN-PHONG-THI.md)** để chạy phòng thi và thử dữ liệu mẫu. Tệp [database/nhom9.sql](database/nhom9.sql) chứa cấu trúc CSDL, tài khoản mẫu, bộ TOEIC Test 01 và bài Nói có bản ghi WebM mẫu. Với `nhom9` đã cài từ trước, dùng [tệp nhập thêm Test 01](database/nhom9-toeic-test-01.sql) một lần để thêm bộ đề vào CSDL đang dùng.
 
 Ứng dụng thi thử tiếng Anh bốn kỹ năng, viết bằng PHP thuần và MySQL. Mã nguồn dùng tên biến tiếng Việt. JavaScript hỗ trợ đồng hồ đếm ngược, tự lưu, ghi âm, thu gọn trình đơn và hiện mật khẩu.
 
@@ -22,7 +22,9 @@ $tenCoSoDuLieu = 'nhom9';
 
 Tệp config.local.php ghi đè thiết lập mặc định trong config.php và được loại khỏi Git. Muốn dùng lại dữ liệu cũ, đổi `$tenCoSoDuLieu` về `toeic_examhub` và đăng nhập lại bằng tài khoản của CSDL đó.
 
-## 2. Thử TOEIC · Practice Test 01 (219 câu)
+## 2. Thử TOEIC Test 01
+
+Để dùng tư liệu mới, đăng nhập bằng `thisinh`, vào **Danh sách các kỳ thi → TOEIC Test 01 · Tư liệu mới** rồi chọn **Ca Nghe và Đọc · 200 câu** hoặc **Ca bốn kỹ năng · 219 câu**. Thời lượng luyện tập Nghe là 50 phút để có thời gian chuyển giữa các đoạn. Ảnh và MP3 phát trong phòng thi nằm ở `templates/uploads/mau/test-01-lr/`. Tài liệu nguồn và đáp án trong `docs/` chỉ dành cho việc soạn đề.
 
 Trong `nhom9`, ba tài khoản mẫu dùng chung mật khẩu `123456`. Chỉ dùng các tài khoản này để học trên máy cá nhân. Đổi mật khẩu hoặc bỏ dữ liệu mẫu trước khi cho người khác truy cập.
 

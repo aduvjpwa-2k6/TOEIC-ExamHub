@@ -1,4 +1,5 @@
--- Nhập một lần sau database.sql và du-lieu-mau.sql trong CSDL thử.
+-- Seed lưu trữ của đề cũ. Phần Nghe cần gói tư liệu cũ từ lịch sử Git.
+-- Để cài bộ mẫu đang dùng, nhập nhom9.sql.
 -- Tạo ca mới, không cập nhật hay xóa đề cũ.
 SET NAMES utf8mb4;
 START TRANSACTION;
