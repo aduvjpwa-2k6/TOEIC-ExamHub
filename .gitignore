@@ -1,8 +1,0 @@
-/config.local.php
-/TOEIC-ExamHub.zip
-/templates/uploads/*
-!/templates/uploads/.htaccess
-!/templates/uploads/huong-dan.wav
-/tests/local*
-!/templates/uploads/mau/
-!/templates/uploads/mau/*

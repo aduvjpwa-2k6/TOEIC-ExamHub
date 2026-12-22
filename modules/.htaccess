@@ -1,3 +1,0 @@
-<FilesMatch "^(?!login\.php$|logout\.php$).*">
-    Require all denied
-</FilesMatch>
