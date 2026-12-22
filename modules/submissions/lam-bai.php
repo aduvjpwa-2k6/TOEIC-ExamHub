@@ -36,65 +36,57 @@ $daQua = $phan['limit_time'] - $miliGiay / 1000;
 if ($guiBieuMau) {
     $traLoi = docMang($_POST, 'tra_loi');
     $maCauGhiAm = (int) docChu($_POST, 'cau_ghi_am');
-    $daGhiAm = false;
-    $tepCu = null;
-    $nhom9 = cauTrucNhom9();
-    $cotBanGhi = $nhom9 ? 'audio' : 'audio_asset_id';
+    if ($maCauGhiAm || isset($_POST['mo_luot_ghi_am'])) {
+        kiemTra($thaoTac === 'tu-luu' && $kyNang === 'speaking' && !$traLoi
+            && in_array($maCauGhiAm, array_column($cacCau, 'id')), 'Câu ghi âm không thuộc phần đang mở.');
+        $moLuot = isset($_POST['mo_luot_ghi_am']);
+        $thanhCong = xuLyLuotGhiAm($maCauGhiAm, $phan['deadline_at'], $moLuot);
+        mysqli_commit($ketNoi);
+        if (!$thanhCong) {
+            http_response_code(423);
+            exit('Lượt ghi âm đã khóa.');
+        }
+        exit($moLuot ? 'Đã mở lượt ghi âm' : 'Đã lưu');
+    }
+
     // Chỉ nhận câu thuộc phần đang mở, lấy danh sách từ MySQL.
     foreach ($cacCau as $cau) {
         $maCau = $cau['id'];
+        if ($kyNang === 'speaking' || !isset($traLoi[$maCau])) {
+            continue;
+        }
         $luaChon = null;
         $baiViet = null;
-        $banGhiMoi = null;
-        if ($kyNang === 'speaking') {
-            if ($maCau != $maCauGhiAm) {
+        $noiDung = docChu($traLoi, $maCau);
+        unset($traLoi[$maCau]);
+        if ($kyNang === 'writing') {
+            if ($noiDung === (string) $cau['text_answer']) {
                 continue;
             }
-            kiemTra(isset($_FILES['ghi_am']), 'Thiếu bản ghi.');
-            $banGhiMoi = luuGhiAm($_FILES['ghi_am'], $phan['deadline_at']);
-            if (!$nhom9) {
-                $tepCu = $cau['ban_ghi'];
+            if ($chiaGioViet) {
+                list($tu, $den) = mocViet($cau['so_cau']);
+                kiemTra($daQua >= $tu && $daQua < $den, 'This writing task is closed.');
             }
-            $daGhiAm = true;
+            $baiViet = $noiDung;
         } else {
-            if (!isset($traLoi[$maCau])) {
+            if ($noiDung === $cau['chosen_option']) {
                 continue;
             }
-            $noiDung = docChu($traLoi, $maCau);
-            unset($traLoi[$maCau]);
-            if ($kyNang === 'writing') {
-                if ($noiDung === (string) $cau['text_answer']) {
-                    continue;
-                }
-                if ($chiaGioViet) {
-                    list($tu, $den) = mocViet($cau['so_cau']);
-                    kiemTra($daQua >= $tu && $daQua < $den, 'This writing task is closed.');
-                }
-                $baiViet = $noiDung;
-            } else {
-                if ($noiDung === $cau['chosen_option']) {
-                    continue;
-                }
-                $luaChon = $noiDung;
-                $cacLuaChon = layPhuongAn($cau['question_id']);
-                kiemTra(isset($cacLuaChon['lua_chon'][$luaChon]), 'Lựa chọn không thuộc câu hỏi.');
-            }
+            $luaChon = $noiDung;
+            $cacLuaChon = layPhuongAn($cau['question_id']);
+            kiemTra(isset($cacLuaChon['lua_chon'][$luaChon]), 'Lựa chọn không thuộc câu hỏi.');
         }
-        if ($cau['chosen_option'] === null && $cau['text_answer'] === null && $cau['ban_ghi'] === null) {
-            thucHien("INSERT INTO answers (submission_item_id, chosen_option, text_answer, $cotBanGhi, updated_at)
-                VALUES (?, ?, ?, ?, UTC_TIMESTAMP(3))", [$maCau, $luaChon, $baiViet, $banGhiMoi]);
+        if (!$cau['co_dong_tra_loi']) {
+            thucHien('INSERT INTO answers (submission_item_id, chosen_option, text_answer, updated_at)
+                VALUES (?, ?, ?, UTC_TIMESTAMP(3))', [$maCau, $luaChon, $baiViet]);
         } else {
-            thucHien("UPDATE answers SET chosen_option = ?, text_answer = ?, $cotBanGhi = ?, updated_at = UTC_TIMESTAMP(3)
-                WHERE submission_item_id = ?", [$luaChon, $baiViet, $banGhiMoi, $maCau]);
+            thucHien('UPDATE answers SET chosen_option = ?, text_answer = ?, updated_at = UTC_TIMESTAMP(3)
+                WHERE submission_item_id = ?', [$luaChon, $baiViet, $maCau]);
         }
     }
-    kiemTra(!$traLoi && (!$maCauGhiAm || $daGhiAm), 'Câu trả lời không thuộc phần đang mở.');
+    kiemTra(!$traLoi, 'Câu trả lời không thuộc phần đang mở.');
     if ($thaoTac === 'tu-luu') {
         mysqli_commit($ketNoi);
-        // Chỉ bỏ bản cũ khi MySQL đã xác nhận lưu bản thay thế.
-        if ($tepCu && is_file($thuMucGhiAm . '/' . $tepCu . '.webm')) {
-            unlink($thuMucGhiAm . '/' . $tepCu . '.webm');
-        }
         exit('Đã lưu');
     }
     $tiepTheo = capNhatDongHo($ma, $thaoTac, $maPhanGui);

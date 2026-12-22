@@ -64,7 +64,8 @@ function cauCuaPhan($maLuot, $maPhanThi)
     $danhSach = danhSach("SELECT submission_items.id, display_position, question_id, skills.skill_code, test_questions.criteria_set_id, group_id,
             question_text, explanation, question_groups.instruction, passage_text,
             question_groups.$cotAudio AS audio_url, question_groups.$cotAnh AS image_url,
-            part_number, parts.instruction AS ten_phan, chosen_option, text_answer, $banGhi AS ban_ghi
+            part_number, parts.instruction AS ten_phan, chosen_option, text_answer, $banGhi AS ban_ghi,
+            answers.submission_item_id IS NOT NULL AS co_dong_tra_loi
         FROM submission_items JOIN test_questions ON test_question_id = test_questions.id
         JOIN test_groups ON group_id = test_groups.id JOIN test_sections ON test_section_id = test_sections.id
         JOIN questions ON question_id = questions.id JOIN question_groups ON question_groups.id = questions.question_group_id

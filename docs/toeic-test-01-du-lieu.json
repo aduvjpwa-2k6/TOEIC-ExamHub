@@ -1,0 +1,3426 @@
+{
+    "title": "TOEIC Test 01",
+    "answer_key": {
+        "listening": "ANSWER KEY [LISTENING].pdf, p. 2, Test 1",
+        "reading": "ANSWER KEY [READING].pdf, p. 2, Test 1"
+    },
+    "groups": {
+        "p1-001": {
+            "part": 1,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                1
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p1-001.mp3",
+            "image": "templates/uploads/mau/test-01-lr/p1-001.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 1,
+                    "text": "Which statement best describes the photograph?",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null,
+                        "D": null
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p1-002": {
+            "part": 1,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                1
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p1-002.mp3",
+            "image": "templates/uploads/mau/test-01-lr/p1-002.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 2,
+                    "text": "Which statement best describes the photograph?",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null,
+                        "D": null
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p1-003": {
+            "part": 1,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                2
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p1-003.mp3",
+            "image": "templates/uploads/mau/test-01-lr/p1-003.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 3,
+                    "text": "Which statement best describes the photograph?",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null,
+                        "D": null
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p1-004": {
+            "part": 1,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                2
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p1-004.mp3",
+            "image": "templates/uploads/mau/test-01-lr/p1-004.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 4,
+                    "text": "Which statement best describes the photograph?",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null,
+                        "D": null
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p1-005": {
+            "part": 1,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                3
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p1-005.mp3",
+            "image": "templates/uploads/mau/test-01-lr/p1-005.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 5,
+                    "text": "Which statement best describes the photograph?",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null,
+                        "D": null
+                    },
+                    "answer": "D"
+                }
+            ]
+        },
+        "p1-006": {
+            "part": 1,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                3
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p1-006.mp3",
+            "image": "templates/uploads/mau/test-01-lr/p1-006.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 6,
+                    "text": "Which statement best describes the photograph?",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null,
+                        "D": null
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p2-007": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-007.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 7,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p2-008": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-008.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 8,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p2-009": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-009.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 9,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p2-010": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-010.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 10,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p2-011": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-011.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 11,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p2-012": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-012.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 12,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p2-013": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-013.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 13,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p2-014": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-014.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 14,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p2-015": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-015.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 15,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p2-016": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-016.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 16,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p2-017": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-017.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 17,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p2-018": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-018.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 18,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p2-019": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-019.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 19,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p2-020": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-020.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 20,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p2-021": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-021.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 21,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p2-022": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-022.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 22,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p2-023": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-023.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 23,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p2-024": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-024.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 24,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p2-025": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-025.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 25,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p2-026": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-026.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 26,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p2-027": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-027.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 27,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p2-028": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-028.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 28,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p2-029": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-029.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 29,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p2-030": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-030.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 30,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p2-031": {
+            "part": 2,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p2-031.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 31,
+                    "text": "Select the best response.",
+                    "options": {
+                        "A": null,
+                        "B": null,
+                        "C": null
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p3-032-034": {
+            "part": 3,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                5
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p3-032-034.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 32,
+                    "text": "What product are the speakers discussing?",
+                    "options": {
+                        "A": "A laundry detergent",
+                        "B": "A hand cream",
+                        "C": "A hair care item",
+                        "D": "A household cleaner"
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 33,
+                    "text": "What do product testers like about the product?",
+                    "options": {
+                        "A": "It is inexpensive.",
+                        "B": "It has attractive packaging.",
+                        "C": "It is environmentally friendly",
+                        "D": "It has a pleasant smell."
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 34,
+                    "text": "What will the man's team work on?",
+                    "options": {
+                        "A": "User instructions",
+                        "B": "Sales projections",
+                        "C": "A marketing campaign",
+                        "D": "A product formula"
+                    },
+                    "answer": "D"
+                }
+            ]
+        },
+        "p3-035-037": {
+            "part": 3,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                5
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p3-035-037.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 35,
+                    "text": "Why is the woman moving out of her apartment?",
+                    "options": {
+                        "A": "She wants to raise a pet.",
+                        "B": "She can no longer afford it.",
+                        "C": "She is tired of her commute.",
+                        "D": "She prefers to live in a quieter area."
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 36,
+                    "text": "What does the man remind the woman to do?",
+                    "options": {
+                        "A": "Cancel her utility services",
+                        "B": "Repair damage to the apartment",
+                        "C": "Return a set of keys to him",
+                        "D": "Have her mail forwarded"
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 37,
+                    "text": "What will the speakers do next?",
+                    "options": {
+                        "A": "Reserve an elevator",
+                        "B": "Examine a lease",
+                        "C": "Walk through a lobby",
+                        "D": "Arrange an inspection"
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p3-038-040": {
+            "part": 3,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                5
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p3-038-040.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 38,
+                    "text": "What are the speakers mainly discussing?",
+                    "options": {
+                        "A": "Filling some job openings",
+                        "B": "Organizing a sales event",
+                        "C": "Solving a parking shortage",
+                        "D": "Spending a budget surplus"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 39,
+                    "text": "What does the woman like about a suggestion?",
+                    "options": {
+                        "A": "It will reduce an expense.",
+                        "B": "It will generate good publicity.",
+                        "C": "It can be implemented quickly.",
+                        "D": "It has not been tried before."
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 40,
+                    "text": "What does Ted say he will do?",
+                    "options": {
+                        "A": "Visit some potential sites",
+                        "B": "Create a short questionnaire",
+                        "C": "Contact some technology suppliers",
+                        "D": "Revise a project timeline"
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p3-041-043": {
+            "part": 3,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                5
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p3-041-043.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 41,
+                    "text": "Where does the man work?",
+                    "options": {
+                        "A": "At a hair salon",
+                        "B": "At a coffee shop",
+                        "C": "At a public library",
+                        "D": "At a paint store"
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 42,
+                    "text": "What problem does the man discuss?",
+                    "options": {
+                        "A": "An appliance is noisy.",
+                        "B": "A Wi-Fi connection is weak.",
+                        "C": "Some seating is uncomfortable.",
+                        "D": "Some lighting is inadequate."
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 43,
+                    "text": "What does the woman ask the man to do?",
+                    "options": {
+                        "A": "Provide a receipt",
+                        "B": "Wait for a manager",
+                        "C": "Look at some samples",
+                        "D": "Make a video recording"
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p3-044-046": {
+            "part": 3,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                6
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p3-044-046.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 44,
+                    "text": "What event is the woman most likely preparing for?",
+                    "options": {
+                        "A": "A store opening",
+                        "B": "A fitness class",
+                        "C": "A sports competition",
+                        "D": "A musical performance"
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 45,
+                    "text": "What problem does the woman mention?",
+                    "options": {
+                        "A": "Some equipment is malfunctioning.",
+                        "B": "Heavy rain is predicted.",
+                        "C": "A volunteer did not show up.",
+                        "D": "A sign-up sheet cannot be found."
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 46,
+                    "text": "How will the man help the woman?",
+                    "options": {
+                        "A": "By changing the venue",
+                        "B": "By setting up some furniture",
+                        "C": "By printing a document",
+                        "D": "By borrowing an item"
+                    },
+                    "answer": "D"
+                }
+            ]
+        },
+        "p3-047-049": {
+            "part": 3,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                6
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p3-047-049.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 47,
+                    "text": "What are the speakers discussing?",
+                    "options": {
+                        "A": "Manufacturing new types of goods",
+                        "B": "Mining some metals from the ground",
+                        "C": "Outsourcing the design of some equipment",
+                        "D": "Treating metal components with heat"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 48,
+                    "text": "What does the man imply when he says, \"We've been relying on other companies for decades\"?",
+                    "options": {
+                        "A": "He thinks a procedure is out of date.",
+                        "B": "He is proud of some business partnerships.",
+                        "C": "He is frustrated about an expense.",
+                        "D": "He is uncertain about making a change."
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 49,
+                    "text": "What does the woman offer to do?",
+                    "options": {
+                        "A": "Lead a pilot project",
+                        "B": "Draft an announcement",
+                        "C": "Research competitors' practices",
+                        "D": "Take a training course"
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p3-050-052": {
+            "part": 3,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                6
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p3-050-052.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 50,
+                    "text": "What most likely is the man's job?",
+                    "options": {
+                        "A": "Carpet installer",
+                        "B": "Security consultant",
+                        "C": "Cleaner",
+                        "D": "Plumber"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 51,
+                    "text": "What does the woman say about the office?",
+                    "options": {
+                        "A": "It has a unique layout.",
+                        "B": "It will be shown to potential buyers.",
+                        "C": "It will be closed until a problem is resolved.",
+                        "D": "It is frequently visited by members of the public."
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 52,
+                    "text": "What will the man probably do next?",
+                    "options": {
+                        "A": "Look at his calendar",
+                        "B": "Return to his vehicle",
+                        "C": "Prepare a document",
+                        "D": "Call a colleague"
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p3-053-055": {
+            "part": 3,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                6
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p3-053-055.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 53,
+                    "text": "Who most likely is the man?",
+                    "options": {
+                        "A": "A bank loan officer",
+                        "B": "A sales representative",
+                        "C": "A government official",
+                        "D": "An auto mechanic"
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 54,
+                    "text": "What information does the man ask for?",
+                    "options": {
+                        "A": "A spending limit",
+                        "B": "A business location",
+                        "C": "Vehicle specifications",
+                        "D": "Work histories"
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 55,
+                    "text": "What does the man recommend doing?",
+                    "options": {
+                        "A": "Reviewing some regulations",
+                        "B": "Completing an application",
+                        "C": "Making an appointment",
+                        "D": "Considering leasing options"
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p3-056-058": {
+            "part": 3,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                7
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p3-056-058.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 56,
+                    "text": "What is the conversation mostly about?",
+                    "options": {
+                        "A": "Improving employee benefits",
+                        "B": "Extending a facility's operating hours",
+                        "C": "Negotiating a vendor agreement",
+                        "D": "Investing in new machinery"
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 57,
+                    "text": "Who most likely is the woman?",
+                    "options": {
+                        "A": "A financial analyst",
+                        "B": "An engineer",
+                        "C": "A company lawyer",
+                        "D": "A factory supervisor"
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 58,
+                    "text": "What does the speakers' company manufacture?",
+                    "options": {
+                        "A": "Aircraft parts",
+                        "B": "Household furniture",
+                        "C": "Cooking appliances",
+                        "D": "Medical devices"
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p3-059-061": {
+            "part": 3,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                7
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p3-059-061.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 59,
+                    "text": "Why is the woman meeting with the man?",
+                    "options": {
+                        "A": "To inspect a restaurant",
+                        "B": "To conduct an interview",
+                        "C": "To discuss a potential deal",
+                        "D": "To make plans for a dinner"
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 60,
+                    "text": "Who will the woman be introduced to?",
+                    "options": {
+                        "A": "A frequent customer",
+                        "B": "A food critic",
+                        "C": "A business owner",
+                        "D": "A catering manager"
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 61,
+                    "text": "Why does the woman say, \"I have to get back to my office by eleven-thirty\"?",
+                    "options": {
+                        "A": "To justify a cost",
+                        "B": "To ask for some assistance",
+                        "C": "To give a deadline for a decision",
+                        "D": "To refuse an invitation"
+                    },
+                    "answer": "D"
+                }
+            ]
+        },
+        "p3-062-064": {
+            "part": 3,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                7
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p3-062-064.mp3",
+            "image": "templates/uploads/mau/test-01-lr/p3-062-064.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 62,
+                    "text": "Why is the woman calling?",
+                    "options": {
+                        "A": "To inquire about returning some items",
+                        "B": "To place another order",
+                        "C": "To complain about a price increase",
+                        "D": "To report that a shipment is incomplete"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 63,
+                    "text": "Look at the graphic. What is the item code for the product being discussed?",
+                    "options": {
+                        "A": "N-90",
+                        "B": "V-34",
+                        "C": "B-15",
+                        "D": "K-78"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 64,
+                    "text": "What will the man most likely do next?",
+                    "options": {
+                        "A": "Open a software program",
+                        "B": "Speak with a coworker",
+                        "C": "Look for some paperwork",
+                        "D": "Give the woman a phone number"
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p3-065-067": {
+            "part": 3,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                8
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p3-065-067.mp3",
+            "image": "templates/uploads/mau/test-01-lr/p3-065-067.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 65,
+                    "text": "Look at the graphic. Which session did the woman lead?",
+                    "options": {
+                        "A": "Company Values Discussion",
+                        "B": "Industry Trends Seminar",
+                        "C": "Teambuilding Activity",
+                        "D": "Goal-setting Exercise"
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 66,
+                    "text": "What complaint did participants have about the company retreat?",
+                    "options": {
+                        "A": "The food was not good.",
+                        "B": "The location was too far away.",
+                        "C": "There was not enough free time.",
+                        "D": "Some of the sessions were boring."
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 67,
+                    "text": "What is the company considering doing for next year's retreat?",
+                    "options": {
+                        "A": "Changing the event site",
+                        "B": "Increasing the budget",
+                        "C": "Hiring a guest speaker",
+                        "D": "Making attendance optional"
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p3-068-070": {
+            "part": 3,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                8
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p3-068-070.mp3",
+            "image": "templates/uploads/mau/test-01-lr/p3-068-070.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 68,
+                    "text": "What kind of business is the man starting?",
+                    "options": {
+                        "A": "An accounting firm",
+                        "B": "A software company",
+                        "C": "A medical practice",
+                        "D": "A graphic design studio"
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 69,
+                    "text": "Look at the graphic. Which office will the man see?",
+                    "options": {
+                        "A": "Office 1A",
+                        "B": "Office 1B",
+                        "C": "Office 1C",
+                        "D": "Office 1D"
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 70,
+                    "text": "What is the man concerned about?",
+                    "options": {
+                        "A": "Dealing with noise",
+                        "B": "Maintaining privacy",
+                        "C": "Sharing resources",
+                        "D": "Breaking a contract"
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p4-071-073": {
+            "part": 4,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                9
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p4-071-073.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 71,
+                    "text": "Why is the speaker calling?",
+                    "options": {
+                        "A": "To resolve a client complaint",
+                        "B": "To discuss redistributing workloads",
+                        "C": "To recommend allowing remote work",
+                        "D": "To request help with an assignment"
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 72,
+                    "text": "What problem does the speaker mention about some managers?",
+                    "options": {
+                        "A": "They are rarely in the office.",
+                        "B": "They do not check e-mail frequently.",
+                        "C": "They prefer to handle a task in person.",
+                        "D": "They do not have support staff."
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 73,
+                    "text": "Why should the listener return the call?",
+                    "options": {
+                        "A": "To explain a choice",
+                        "B": "To plan a meeting",
+                        "C": "To confirm receipt of a form",
+                        "D": "To give feedback on some ideas"
+                    },
+                    "answer": "D"
+                }
+            ]
+        },
+        "p4-074-076": {
+            "part": 4,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                9
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p4-074-076.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 74,
+                    "text": "What is the topic of the message?",
+                    "options": {
+                        "A": "A staff workshop",
+                        "B": "A product launch",
+                        "C": "An author reading",
+                        "D": "An inventory count"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 75,
+                    "text": "What does the speaker say the listener can receive?",
+                    "options": {
+                        "A": "A discount on a book",
+                        "B": "A free meal",
+                        "C": "Extra time off",
+                        "D": "An employee award"
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 76,
+                    "text": "What does the speaker imply when she says, \"I called a couple of staff members before this\"?",
+                    "options": {
+                        "A": "The listener should respond quickly to an offer.",
+                        "B": "The listener's coworkers are aware of a problem.",
+                        "C": "The speaker has not had time for some preparations.",
+                        "D": "The speaker has finalized the plan for an event."
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p4-077-079": {
+            "part": 4,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                9
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p4-077-079.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 77,
+                    "text": "What did a company announce?",
+                    "options": {
+                        "A": "A rebranding effort",
+                        "B": "A corporate merger",
+                        "C": "An office relocation",
+                        "D": "An anniversary celebration"
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 78,
+                    "text": "Who did Su-Ho Park mention at a press conference?",
+                    "options": {
+                        "A": "A company's founder",
+                        "B": "A celebrity spokesperson",
+                        "C": "Buyers for retail shoe stores",
+                        "D": "A company's target customers"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 79,
+                    "text": "What is special about some new shoes?",
+                    "options": {
+                        "A": "They come in unusual sizes.",
+                        "B": "They are resistant to staining.",
+                        "C": "They prevent wearers from slipping.",
+                        "D": "They are made from recycled materials."
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p4-080-082": {
+            "part": 4,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                9
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p4-080-082.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 80,
+                    "text": "What industry do the listeners most likely work in?",
+                    "options": {
+                        "A": "Retail",
+                        "B": "Education",
+                        "C": "Publishing",
+                        "D": "Travel"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 81,
+                    "text": "What does the speaker say the listeners can do?",
+                    "options": {
+                        "A": "Sign up to receive a newsletter",
+                        "B": "Download some presentation slides",
+                        "C": "Schedule a personal consultation",
+                        "D": "Leave reviews on a Web site"
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 82,
+                    "text": "According to the speaker, what will happen next week?",
+                    "options": {
+                        "A": "A registration period will end.",
+                        "B": "Additional seminars will be announced.",
+                        "C": "An industry journal will be published.",
+                        "D": "A special offer will expire."
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p4-083-085": {
+            "part": 4,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                10
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p4-083-085.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 83,
+                    "text": "What change to the rail transit system is being discussed?",
+                    "options": {
+                        "A": "The extension of a rail line",
+                        "B": "The renovation of some stations",
+                        "C": "Revisions to operating timetables",
+                        "D": "The replacement of some trains"
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 84,
+                    "text": "What are some city residents concerned about?",
+                    "options": {
+                        "A": "Inconvenience to passengers",
+                        "B": "Fare prices",
+                        "C": "Safety",
+                        "D": "Environmental issues"
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 85,
+                    "text": "What does the speaker imply when she says, \"the agency has created a new section on its Web site\"?",
+                    "options": {
+                        "A": "Some information is being made available to the public.",
+                        "B": "People can submit suggestions for a project online.",
+                        "C": "An earlier report misidentified a communication method.",
+                        "D": "Steps have been taken to address some criticism,"
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p4-086-088": {
+            "part": 4,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                10
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p4-086-088.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 86,
+                    "text": "Where is the announcement most likely being made?",
+                    "options": {
+                        "A": "At a train terminal",
+                        "B": "At a convention center",
+                        "C": "At a home goods store",
+                        "D": "At an amusement park"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 87,
+                    "text": "What are the listeners encouraged to use?",
+                    "options": {
+                        "A": "A mobile app",
+                        "B": "Self-service kiosks",
+                        "C": "Storage lockers",
+                        "D": "A rest area"
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 88,
+                    "text": "What can listeners do near the entrance?",
+                    "options": {
+                        "A": "Try out a product",
+                        "B": "Watch a performance",
+                        "C": "Rent some equipment",
+                        "D": "Report lost belongings"
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p4-089-091": {
+            "part": 4,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                10
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p4-089-091.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 89,
+                    "text": "What event are the listeners preparing for?",
+                    "options": {
+                        "A": "A job fair",
+                        "B": "A training session",
+                        "C": "A groundbreaking ceremony",
+                        "D": "An awards banquet"
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 90,
+                    "text": "What service does the company provide?",
+                    "options": {
+                        "A": "Interior design",
+                        "B": "Corporate security",
+                        "C": "Property management",
+                        "D": "Housing construction"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 91,
+                    "text": "Why does the speaker say, \"we're all going to be there with you\"?",
+                    "options": {
+                        "A": "To express her excitement",
+                        "B": "To provide some reassurance",
+                        "C": "To suggest sharing transportation",
+                        "D": "To explain why an office will be closed"
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p4-092-094": {
+            "part": 4,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                10
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p4-092-094.mp3",
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 92,
+                    "text": "What does the speaker say about Theresa Lombardi?",
+                    "options": {
+                        "A": "She will attend a ceremony.",
+                        "B": "She is a famous painter.",
+                        "C": "She lent artwork to a museum.",
+                        "D": "She is the new director of an organization."
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 93,
+                    "text": "What is on the first floor of the museum?",
+                    "options": {
+                        "A": "A café",
+                        "B": "A gift shop",
+                        "C": "A special gallery",
+                        "D": "An auditorium"
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 94,
+                    "text": "Which museum visitors can receive a discount?",
+                    "options": {
+                        "A": "Young children",
+                        "B": "University students",
+                        "C": "Membership holders",
+                        "D": "Local residents"
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p4-095-097": {
+            "part": 4,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                11
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p4-095-097.mp3",
+            "image": "templates/uploads/mau/test-01-lr/p4-095-097.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 95,
+                    "text": "Why has Ms. Simms requested a new ticket?",
+                    "options": {
+                        "A": "She misplaced her original one.",
+                        "B": "She wants to bring a guest.",
+                        "C": "Her schedule has changed.",
+                        "D": "Her seat is in an unfavorable location."
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 96,
+                    "text": "Look at the graphic. Which piece of information has been entered incorrectly?",
+                    "options": {
+                        "A": "The account number",
+                        "B": "The show code",
+                        "C": "The ticket number",
+                        "D": "The transaction type"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 97,
+                    "text": "What should the listener do after a process is completed?",
+                    "options": {
+                        "A": "Print some records",
+                        "B": "Return the speaker's call",
+                        "C": "Restart a software program",
+                        "D": "Notify a patron"
+                    },
+                    "answer": "D"
+                }
+            ]
+        },
+        "p4-098-100": {
+            "part": 4,
+            "source": "LC-TEST 1.pdf",
+            "source_pages": [
+                11
+            ],
+            "audio": "templates/uploads/mau/test-01-lr/p4-098-100.mp3",
+            "image": "templates/uploads/mau/test-01-lr/p4-098-100.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 98,
+                    "text": "According to the speaker, what did Keith Chapman do?",
+                    "options": {
+                        "A": "He designed a structure.",
+                        "B": "He made scientific discoveries.",
+                        "C": "He held a political office in the city.",
+                        "D": "He used to own a piece of land."
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 99,
+                    "text": "Look at the graphic. Which walking path will the listeners take first?",
+                    "options": {
+                        "A": "Lewis Walk",
+                        "B": "Moreno Walk",
+                        "C": "Huntley Walk",
+                        "D": "Warner Walk"
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 100,
+                    "text": "What does the speaker encourage the listeners to do?",
+                    "options": {
+                        "A": "Use sun protection",
+                        "B": "Take a copy of a map",
+                        "C": "Enter photos in a contest",
+                        "D": "Join a gardening class"
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p5-101": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                1
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 101,
+                    "text": "Mr. Ellis needs a ticket for a new flight because ____ was canceled.",
+                    "options": {
+                        "A": "him",
+                        "B": "he",
+                        "C": "his",
+                        "D": "himself"
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p5-102": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                1
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 102,
+                    "text": "Always wipe off the break room counters ____ preparing food on them.",
+                    "options": {
+                        "A": "beside",
+                        "B": "over",
+                        "C": "after",
+                        "D": "with"
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p5-103": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                1
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 103,
+                    "text": "Ms. Ito will be unable to attend the banquet, ____ the seating plan must be revised.",
+                    "options": {
+                        "A": "so",
+                        "B": "for",
+                        "C": "rather",
+                        "D": "or"
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p5-104": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                1
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 104,
+                    "text": "Place the parking pass on your vehicle's dashboard so that it is clearly ____.",
+                    "options": {
+                        "A": "display",
+                        "B": "displays",
+                        "C": "displaying",
+                        "D": "displayed"
+                    },
+                    "answer": "D"
+                }
+            ]
+        },
+        "p5-105": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                1
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 105,
+                    "text": "Shipping containers that have been sealed should be sent to the port ____.",
+                    "options": {
+                        "A": "directs",
+                        "B": "direction",
+                        "C": "directing",
+                        "D": "directly"
+                    },
+                    "answer": "D"
+                }
+            ]
+        },
+        "p5-106": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                1
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 106,
+                    "text": "Some of the materials that would be needed for the renovation are in short ____.",
+                    "options": {
+                        "A": "supply",
+                        "B": "distances",
+                        "C": "amounts",
+                        "D": "notice"
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p5-107": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                1
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 107,
+                    "text": "The public relations department deserves praise for the perfect ____ of our expansion announcement.",
+                    "options": {
+                        "A": "timer",
+                        "B": "times",
+                        "C": "timing",
+                        "D": "timed"
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p5-108": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                1
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 108,
+                    "text": "All of the new items in the product line ____ at the trade fair.",
+                    "options": {
+                        "A": "have demonstrated",
+                        "B": "will be demonstrating",
+                        "C": "were demonstrated",
+                        "D": "were demonstrating"
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p5-109": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                2
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 109,
+                    "text": "____ a scheduling conflict, the marketing team meeting has been postponed.",
+                    "options": {
+                        "A": "Despite",
+                        "B": "Due to",
+                        "C": "Not only",
+                        "D": "Whenever"
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p5-110": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                2
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 110,
+                    "text": "With this exhibition, one of Mr. Gu's ____ is to highlight the beauty of his hometown.",
+                    "options": {
+                        "A": "intention",
+                        "B": "intentions",
+                        "C": "intentional",
+                        "D": "intentionally"
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p5-111": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                2
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 111,
+                    "text": "An individual's health can be influenced ____ by environmental factors.",
+                    "options": {
+                        "A": "overly",
+                        "B": "namely",
+                        "C": "immensely",
+                        "D": "permissibly"
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p5-112": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                2
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 112,
+                    "text": "In certain cases, Holland Apartment Complex may allow tenants to move from one unit to ____.",
+                    "options": {
+                        "A": "itself",
+                        "B": "another",
+                        "C": "all",
+                        "D": "each other"
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p5-113": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                2
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 113,
+                    "text": "____ the weather improves, the workers will be unable to pour concrete for the building's foundation.",
+                    "options": {
+                        "A": "Even",
+                        "B": "Whereas",
+                        "C": "Except",
+                        "D": "Until"
+                    },
+                    "answer": "D"
+                }
+            ]
+        },
+        "p5-114": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                2
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 114,
+                    "text": "To see your shift schedule and ____ any adjustments, you will have to download the company's employee app.",
+                    "options": {
+                        "A": "request",
+                        "B": "requests",
+                        "C": "requesting",
+                        "D": "requested"
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p5-115": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                2
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 115,
+                    "text": "Jinseong Museum members are ____ to free admission year-round.",
+                    "options": {
+                        "A": "fortunate",
+                        "B": "entitled",
+                        "C": "beneficial",
+                        "D": "dependable"
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p5-116": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                2
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 116,
+                    "text": "Fortunately, the client agreed to the proposed second ____ on the deadline for his Web design project.",
+                    "options": {
+                        "A": "extend",
+                        "B": "extension",
+                        "C": "extensive",
+                        "D": "extended"
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p5-117": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                2
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 117,
+                    "text": "The confusion over which employee is responsible for each task must be ____ immediately.",
+                    "options": {
+                        "A": "cleared up",
+                        "B": "carried out",
+                        "C": "turned away",
+                        "D": "called off"
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p5-118": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                2
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 118,
+                    "text": "The prime minister accepted the ____ to join the international summit on ocean pollution.",
+                    "options": {
+                        "A": "contribution",
+                        "B": "invitation",
+                        "C": "option",
+                        "D": "recognition"
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p5-119": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                2
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 119,
+                    "text": "Kamala Dhar, director of Planet Scope, will ____ a seminar on funding resources for aspiring filmmakers.",
+                    "options": {
+                        "A": "nominate",
+                        "B": "convince",
+                        "C": "proceed",
+                        "D": "conduct"
+                    },
+                    "answer": "D"
+                }
+            ]
+        },
+        "p5-120": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                2
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 120,
+                    "text": "The study found that, ____ selling desirable products, location is the deciding factor in a physical store's success.",
+                    "options": {
+                        "A": "alongside",
+                        "B": "unlike",
+                        "C": "among",
+                        "D": "provided that"
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p5-121": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                3
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 121,
+                    "text": "The white balloon in the mural is ____ of the painter's optimism for the community's future.",
+                    "options": {
+                        "A": "symbol",
+                        "B": "symbolize",
+                        "C": "symbolized",
+                        "D": "symbolic"
+                    },
+                    "answer": "D"
+                }
+            ]
+        },
+        "p5-122": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                3
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 122,
+                    "text": "The Odetta neighborhood's ____ paved sidewalks are difficult for people in wheelchairs to navigate.",
+                    "options": {
+                        "A": "unevenly",
+                        "B": "heavily",
+                        "C": "abruptly",
+                        "D": "accidentally"
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p5-123": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                3
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 123,
+                    "text": "Thanks to ____ planning by the architect, the house is both striking and comfortable for everyday living.",
+                    "options": {
+                        "A": "thought",
+                        "B": "thoughtful",
+                        "C": "thoughtfulness",
+                        "D": "thoughtfully"
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p5-124": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                3
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 124,
+                    "text": "Sorrell Company's stock prices ____ steeply upon the news of its acquisition of Lytle Group.",
+                    "options": {
+                        "A": "gained",
+                        "B": "declined",
+                        "C": "remained",
+                        "D": "performed"
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p5-125": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                3
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 125,
+                    "text": "Gallo Hospital will not disclose sensitive health information without prior ____ from the patient in question.",
+                    "options": {
+                        "A": "compliance",
+                        "B": "consequence",
+                        "C": "treatment",
+                        "D": "authorization"
+                    },
+                    "answer": "D"
+                }
+            ]
+        },
+        "p5-126": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                3
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 126,
+                    "text": "Widespread failures of wheat crops have caused ____ analysts are characterizing as a temporary rise in bread prices.",
+                    "options": {
+                        "A": "that",
+                        "B": "those",
+                        "C": "whose",
+                        "D": "what"
+                    },
+                    "answer": "D"
+                }
+            ]
+        },
+        "p5-127": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                3
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 127,
+                    "text": "The Brill Transportation Department's road resurfacing project is ____ to require 60,000 tons of asphalt.",
+                    "options": {
+                        "A": "predicted",
+                        "B": "predict",
+                        "C": "prediction",
+                        "D": "predicting"
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p5-128": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                3
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 128,
+                    "text": "____ 30 minutes of release, all tickets for the concert tour had sold out.",
+                    "options": {
+                        "A": "Around",
+                        "B": "Nearly",
+                        "C": "By",
+                        "D": "Within"
+                    },
+                    "answer": "D"
+                }
+            ]
+        },
+        "p5-129": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                3
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 129,
+                    "text": "Recruiters working on a commission basis must search ____ for the best job candidates.",
+                    "options": {
+                        "A": "strategy",
+                        "B": "strategize",
+                        "C": "strategically",
+                        "D": "strategic"
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p5-130": {
+            "part": 5,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                3
+            ],
+            "audio": null,
+            "image": null,
+            "passage": null,
+            "questions": [
+                {
+                    "number": 130,
+                    "text": "Readers are often surprised by how different the author's debut novel is from her ____ works.",
+                    "options": {
+                        "A": "relevant",
+                        "B": "eventual",
+                        "C": "subsequent",
+                        "D": "assorted"
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p6-131-134": {
+            "part": 6,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                4
+            ],
+            "audio": null,
+            "image": null,
+            "passage": "MEMO\nTo: Perry Senior Care Home staff\nFrom: Da-Hee Cheong, Executive Director\nSubject: Cedric Gibson\nDate: August 1\n\nI am sorry to announce that Cedric Gibson (131) ____ from his position as director of nursing on August 13. He is leaving to become the assistant director of nursing at Abbott Health, (132) ____ he hopes to take on new challenges but continue to help those in need of care.\n\nMr. Gibson has worked here at Perry Senior Care Home for over 10 years in total, first performing and later overseeing the nursing services (133) ____ to our operations.\n\n(134) ____ . Please take the time to say goodbye before his last day.",
+            "questions": [
+                {
+                    "number": 131,
+                    "text": "Choose the option that completes this blank.",
+                    "options": {
+                        "A": "will be resigning",
+                        "B": "was resigning",
+                        "C": "resigned",
+                        "D": "to resign"
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 132,
+                    "text": "Choose the option that completes this blank.",
+                    "options": {
+                        "A": "while",
+                        "B": "where",
+                        "C": "someday",
+                        "D": "once"
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 133,
+                    "text": "Choose the option that completes this blank.",
+                    "options": {
+                        "A": "critically",
+                        "B": "critical",
+                        "C": "criticize",
+                        "D": "criticism"
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 134,
+                    "text": "Choose the option that completes this blank.",
+                    "options": {
+                        "A": "He earned his nursing degree from Murphy College.",
+                        "B": "We will begin interviewing replacement candidates shortly.",
+                        "C": "This change may necessitate adjustments to everyone's workflow.",
+                        "D": "His expertise and cheerful presence will certainly be missed."
+                    },
+                    "answer": "D"
+                }
+            ]
+        },
+        "p6-135-138": {
+            "part": 6,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                5
+            ],
+            "audio": null,
+            "image": null,
+            "passage": "Lunch Soon Available\n\nStarting on Monday, January 15, Arlene's Kitchen will be open for lunch from 11 A.M. to 3 P.M. on weekdays, offering a separate menu of moderately (135) ____ soups, salads, and sandwiches. (136) ____ .\n\nWe will close for two hours in the afternoons to allow our employees to rest and prepare before opening for dinner at 5 P.M. (137) ____ . Please note that (138) ____ will not be available for lunch service, at least at first. We will be seating patrons on a first-come, first-served basis until further notice.\n\nWe hope you will stop by!\n\nArlene's Kitchen Management",
+            "questions": [
+                {
+                    "number": 135,
+                    "text": "Choose the option that completes this blank.",
+                    "options": {
+                        "A": "prices",
+                        "B": "price",
+                        "C": "priced",
+                        "D": "pricing"
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 136,
+                    "text": "Choose the option that completes this blank.",
+                    "options": {
+                        "A": "Part-time kitchen and serving positions are still open.",
+                        "B": "These changes will benefit diners with dietary restrictions.",
+                        "C": "As with our dinner menu, items will change seasonally.",
+                        "D": "The restaurant is now under new management."
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 137,
+                    "text": "Choose the option that completes this blank.",
+                    "options": {
+                        "A": "after all",
+                        "B": "instead",
+                        "C": "likewise",
+                        "D": "as always"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 138,
+                    "text": "Choose the option that completes this blank.",
+                    "options": {
+                        "A": "waitstaff",
+                        "B": "reservations",
+                        "C": "discounts",
+                        "D": "delivery"
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p6-139-142": {
+            "part": 6,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                6
+            ],
+            "audio": null,
+            "image": null,
+            "passage": "To: Stonelight employees\nFrom: Alina Bashir\nSubject: E-mail security\nDate: July 2\n\nHello everyone,\n\nThe company's latest e-mail security awareness test has been completed, and I am pleased to report a pass rate of 90%. (139) ____ , almost all of you demonstrated the ability to identify a suspicious e-mail. This is a significant improvement over our previous (140) ____ . (141) ____ . The trainings that IT has been providing are clearly bringing us ever closer to the goal of (142) ____ our security awareness. I appreciate that everyone has been taking the trainings seriously and hope that you will continue to be vigilant about keeping our company's systems safe.\n\nSincerely,\n\nAlina Bashir\nChief of Operations",
+            "questions": [
+                {
+                    "number": 139,
+                    "text": "Choose the option that completes this blank.",
+                    "options": {
+                        "A": "Even so",
+                        "B": "As a result",
+                        "C": "On the contrary",
+                        "D": "In other words"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 140,
+                    "text": "Choose the option that completes this blank.",
+                    "options": {
+                        "A": "assessment",
+                        "B": "incident",
+                        "C": "arrangement",
+                        "D": "prospect"
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 141,
+                    "text": "Choose the option that completes this blank.",
+                    "options": {
+                        "A": "Congratulations are due to the information technology team.",
+                        "B": "Please do not respond to messages from unverified sources.",
+                        "C": "The committee will make additional results available shortly.",
+                        "D": "I am glad that the new e-mail program has better security features."
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 142,
+                    "text": "Choose the option that completes this blank.",
+                    "options": {
+                        "A": "perfect",
+                        "B": "perfectly",
+                        "C": "perfecting",
+                        "D": "perfection"
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p6-143-146": {
+            "part": 6,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                7
+            ],
+            "audio": null,
+            "image": null,
+            "passage": "Boone Water Supply Company wants to make sure that our customers are prepared for the upcoming winter. Frozen pipes are inconvenient and can even cause flooding. (143) ____ . Check (144) ____ home's outdoor or unheated spaces for water supply lines. (145) ____ pipes in these areas should be covered with a pipe sleeve or similar product before winter begins. In the case of severe cold weather, open faucets served by pipes that are at risk of freezing to allow a steady drip of water to pass through. (146) ____ heating is also important. If you will be away from home for a long period, set the thermostat to keep the temperature above 12° Celsius.",
+            "questions": [
+                {
+                    "number": 143,
+                    "text": "Choose the option that completes this blank.",
+                    "options": {
+                        "A": "Unfortunately, they are sometimes unavoidable.",
+                        "B": "Insulation and other precautions are thus necessities.",
+                        "C": "Repairs should be attempted only by licensed plumbers.",
+                        "D": "Many customers use less water during the winter."
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 144,
+                    "text": "Choose the option that completes this blank.",
+                    "options": {
+                        "A": "their",
+                        "B": "every",
+                        "C": "which",
+                        "D": "your"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 145,
+                    "text": "Choose the option that completes this blank.",
+                    "options": {
+                        "A": "The exposure of",
+                        "B": "To be exposed",
+                        "C": "Exposed",
+                        "D": "Exposing"
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 146,
+                    "text": "Choose the option that completes this blank.",
+                    "options": {
+                        "A": "Continuous",
+                        "B": "Inexpensive",
+                        "C": "Tolerable",
+                        "D": "Rapid"
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p7-147-148": {
+            "part": 7,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                8
+            ],
+            "audio": null,
+            "image": "templates/uploads/mau/test-01-lr/p7-147-148.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 147,
+                    "text": "What will happen on September 30?",
+                    "options": {
+                        "A": "A section of Hirsch Street will be closed for roadwork.",
+                        "B": "Galloway employees will be expected to commute via public transport.",
+                        "C": "A new parking policy will go into effect at Galloway Corporation.",
+                        "D": "A parking area improvement project will begin in Cassidy."
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 148,
+                    "text": "What does the notice say staff members can do online?",
+                    "options": {
+                        "A": "Schedule some remote work days",
+                        "B": "Request reimbursement for payments",
+                        "C": "Reserve a spot in a parking structure",
+                        "D": "Submit feedback about a change"
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p7-149-150": {
+            "part": 7,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                9
+            ],
+            "audio": null,
+            "image": "templates/uploads/mau/test-01-lr/p7-149-150.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 149,
+                    "text": "Who most likely is Mr. Pearce?",
+                    "options": {
+                        "A": "A translator",
+                        "B": "A language teacher",
+                        "C": "An e-book publisher",
+                        "D": "A videographer"
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 150,
+                    "text": "What is offered to Mr. Pearce?",
+                    "options": {
+                        "A": "A reduced membership fee",
+                        "B": "Free educational materials",
+                        "C": "The draft manuscript of a book",
+                        "D": "Access to personalized coaching"
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p7-151-152": {
+            "part": 7,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                10
+            ],
+            "audio": null,
+            "image": "templates/uploads/mau/test-01-lr/p7-151-152.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 151,
+                    "text": "What kind of event is being advertised?",
+                    "options": {
+                        "A": "A book publishers' fair",
+                        "B": "A seasonal sale",
+                        "C": "A charity fund-raiser",
+                        "D": "A bookstore opening"
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 152,
+                    "text": "What is indicated about the event?",
+                    "options": {
+                        "A": "There will be books suitable for diverse ages.",
+                        "B": "Certain products will be available at half price.",
+                        "C": "Attendees are encouraged to bring their friends.",
+                        "D": "Live entertainment will be provided."
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p7-153-154": {
+            "part": 7,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                11
+            ],
+            "audio": null,
+            "image": "templates/uploads/mau/test-01-lr/p7-153-154.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 153,
+                    "text": "Why did Mr. Oakley contact customer support?",
+                    "options": {
+                        "A": "He noticed incorrect information on a map.",
+                        "B": "He was asked to supply evidence of a problem.",
+                        "C": "He was unable to complete a registration process,",
+                        "D": "He received a message about a change to a Web site."
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 154,
+                    "text": "At 3:35 P.M., what does Ms. Edwards most likely mean when she writes, \"Give me a moment to pull that up\"?",
+                    "options": {
+                        "A": "She will find a location on a map.",
+                        "B": "She will search for a record of Mr. Oakley's case.",
+                        "C": "She will revise the listing for Mr. Oakley's business.",
+                        "D": "She will move a piece of equipment."
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p7-155-157": {
+            "part": 7,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                12
+            ],
+            "audio": null,
+            "image": "templates/uploads/mau/test-01-lr/p7-155-157.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 155,
+                    "text": "Why did Ms. Yoshida send the e-mail?",
+                    "options": {
+                        "A": "To explain how some investment funds will be used",
+                        "B": "To announce a change in business strategy",
+                        "C": "To ask for an opinion on a promotional idea",
+                        "D": "To arrange transportation to and from an event"
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 156,
+                    "text": "What is NOT indicated about the event in September?",
+                    "options": {
+                        "A": "It will feature some executives.",
+                        "B": "It will take place over several days.",
+                        "C": "It will be available for viewing online.",
+                        "D": "It will include a chance for journalists to ask questions."
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 157,
+                    "text": "What is indicated about Mr. Mueller?",
+                    "options": {
+                        "A": "He is involved in the development of some vehicles.",
+                        "B": "He works at Sommer Automotive's headquarters.",
+                        "C": "He sometimes speaks publicly on behalf of the company.",
+                        "D": "He has expressed concern about some sales results."
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p7-158-160": {
+            "part": 7,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                13
+            ],
+            "audio": null,
+            "image": "templates/uploads/mau/test-01-lr/p7-158-160.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 158,
+                    "text": "What is the purpose of the e-mail?",
+                    "options": {
+                        "A": "To assign tasks related to a new project",
+                        "B": "To advertise a short-term job opening",
+                        "C": "To detail the effects of some budget cuts",
+                        "D": "To make plans for an employee's absence"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 159,
+                    "text": "According to the e-mail, who will be responsible for filing in November?",
+                    "options": {
+                        "A": "Elena",
+                        "B": "June",
+                        "C": "Barney",
+                        "D": "Gary"
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 160,
+                    "text": "The phrase \"refer to\" in paragraph 3, line 1, is closest in meaning to",
+                    "options": {
+                        "A": "concern",
+                        "B": "discuss",
+                        "C": "consult",
+                        "D": "describe"
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p7-161-164": {
+            "part": 7,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                14
+            ],
+            "audio": null,
+            "image": "templates/uploads/mau/test-01-lr/p7-161-164.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 161,
+                    "text": "What aspect of Navi Airlines is Ms. Malloy dissatisfied with?",
+                    "options": {
+                        "A": "The frequent flight delays",
+                        "B": "The poor customer service",
+                        "C": "The careless baggage handling",
+                        "D": "The badly designed plane seating"
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 162,
+                    "text": "The word \"rest\" in paragraph 2, line 5, is closest in meaning to",
+                    "options": {
+                        "A": "downtime",
+                        "B": "holder",
+                        "C": "comfort",
+                        "D": "remainder"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 163,
+                    "text": "According to her e-mail, when did Ms. Malloy try to raise an issue with her domestic flight in November?",
+                    "options": {
+                        "A": "At check-in",
+                        "B": "During boarding",
+                        "C": "During the flight",
+                        "D": "After disembarking"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 164,
+                    "text": "What can be inferred about Hoyle Airport?",
+                    "options": {
+                        "A": "It offers direct connections to Lofton,",
+                        "B": "It is the headquarters of Navi Airlines.",
+                        "C": "It is near Ms. Malloy's home.",
+                        "D": "It was built 15 years ago."
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p7-165-167": {
+            "part": 7,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                15
+            ],
+            "audio": null,
+            "image": "templates/uploads/mau/test-01-lr/p7-165-167.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 165,
+                    "text": "What is suggested about Ms. Stephens?",
+                    "options": {
+                        "A": "She currently has a contract with Campbell Office Solutions.",
+                        "B": "She recently visited a Campbell Office Solutions showroom.",
+                        "C": "She inquired about ways to lower a price.",
+                        "D": "She plans to relocate her business."
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 166,
+                    "text": "What is mentioned as a free service of Campbell Office Solutions?",
+                    "options": {
+                        "A": "Cleaning of office spaces",
+                        "B": "Repairs of damaged items",
+                        "C": "Advising on interior design",
+                        "D": "Transport of furniture"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 167,
+                    "text": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"Alternatively, you can purchase the items permanently for a total of $3,225.\"",
+                    "options": {
+                        "A": "[1]",
+                        "B": "[2]",
+                        "C": "[3]",
+                        "D": "[4]"
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p7-168-171": {
+            "part": 7,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                16
+            ],
+            "audio": null,
+            "image": "templates/uploads/mau/test-01-lr/p7-168-171.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 168,
+                    "text": "What is suggested about Ms. Ham?",
+                    "options": {
+                        "A": "She invented some new technology.",
+                        "B": "She attended Duncan University,",
+                        "C": "She is an employee of Malone Group.",
+                        "D": "She is the lawyer who drew up the contract."
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 169,
+                    "text": "What does the contract give Malone Group the right to do?",
+                    "options": {
+                        "A": "Establish an overseas satellite campus of Duncan University",
+                        "B": "Commercialize a patent owned by Duncan University",
+                        "C": "Receive discounted educational services from Duncan University",
+                        "D": "Be the exclusive supplier of a product to Duncan University"
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 170,
+                    "text": "What might lead to the cancellation of the contract?",
+                    "options": {
+                        "A": "If a project is not progressing at a pre-determined pace",
+                        "B": "If the profits from some sales do not reach a certain figure",
+                        "C": "If adequate amounts of necessary equipment cannot be procured",
+                        "D": "If a key worker is no longer available for consultation"
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 171,
+                    "text": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? \"Delayed or insufficiently detailed reporting may also be a legitimate reason.\"",
+                    "options": {
+                        "A": "[1]",
+                        "B": "[2]",
+                        "C": "[3]",
+                        "D": "[4]"
+                    },
+                    "answer": "D"
+                }
+            ]
+        },
+        "p7-172-175": {
+            "part": 7,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                17,
+                18
+            ],
+            "audio": null,
+            "image": "templates/uploads/mau/test-01-lr/p7-172-175.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 172,
+                    "text": "Where do the writers most likely work?",
+                    "options": {
+                        "A": "At a travel agency",
+                        "B": "At a real estate firm",
+                        "C": "At a photography studio",
+                        "D": "At a house-cleaning company"
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 173,
+                    "text": "What is probably true about Mr. Hayashi?",
+                    "options": {
+                        "A": "He recently purchased a house.",
+                        "B": "His family owns the writers' company.",
+                        "C": "He is going out of town soon.",
+                        "D": "He wants to be present for a photo shoot."
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 174,
+                    "text": "What is indicated about Burton Media?",
+                    "options": {
+                        "A": "Its prices have recently risen.",
+                        "B": "It has a long turnaround time for photographs.",
+                        "C": "Its appointments can be scheduled online.",
+                        "D": "It usually cannot be booked on short notice."
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 175,
+                    "text": "At 11:10 A.M., what does Ms. Rivera imply when she writes, \"I'd appreciate that\"?",
+                    "options": {
+                        "A": "She is concerned about the cost of a service.",
+                        "B": "She will be too busy to complete a task herself.",
+                        "C": "She would prefer to hire a company they have used before.",
+                        "D": "She does not have access to some required information."
+                    },
+                    "answer": "C"
+                }
+            ]
+        },
+        "p7-176-180": {
+            "part": 7,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                19,
+                20
+            ],
+            "audio": null,
+            "image": "templates/uploads/mau/test-01-lr/p7-176-180.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 176,
+                    "text": "What is one purpose of the application described in the advertisement?",
+                    "options": {
+                        "A": "To process retail transactions",
+                        "B": "To track employee working hours",
+                        "C": "To compare prices between vendors",
+                        "D": "To plan promotional campaigns"
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 177,
+                    "text": "What did users of the application most recently become able to do?",
+                    "options": {
+                        "A": "Request to receive alerts about certain issues",
+                        "B": "Search for information in a user manual",
+                        "C": "Increase the security of important data",
+                        "D": "Obtain live technical support at any time"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 178,
+                    "text": "What does Mr. Quinn's store sell?",
+                    "options": {
+                        "A": "Kitchen equipment",
+                        "B": "Gardening supplies",
+                        "C": "Sporting goods",
+                        "D": "Formal wear"
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 179,
+                    "text": "What aspect of the store does Mr. Quinn especially expect to improve?",
+                    "options": {
+                        "A": "The compatibility with new payment technologies",
+                        "B": "The reliable availability of the inventory",
+                        "C": "The matching of staffing levels with customer demand",
+                        "D": "The simplicity of its customer loyalty program"
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 180,
+                    "text": "On what date are all staff expected to go to the store?",
+                    "options": {
+                        "A": "March 6",
+                        "B": "March 7",
+                        "C": "March 8",
+                        "D": "April 1"
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p7-181-185": {
+            "part": 7,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                21,
+                22
+            ],
+            "audio": null,
+            "image": "templates/uploads/mau/test-01-lr/p7-181-185.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 181,
+                    "text": "What is suggested about Ms. Boylan?",
+                    "options": {
+                        "A": "She was charged €10 for shipping.",
+                        "B": "She likes to wear colorful clothing.",
+                        "C": "She is a member of the store's loyalty program.",
+                        "D": "She used a gift card to pay for part of her order."
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 182,
+                    "text": "What is indicated about the dress?",
+                    "options": {
+                        "A": "It was sent separately.",
+                        "B": "It has been customized.",
+                        "C": "It is not eligible for return.",
+                        "D": "It is part of a limited-edition collection."
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 183,
+                    "text": "Why did Ms. Boylan fill out the form?",
+                    "options": {
+                        "A": "She received a product she did not order.",
+                        "B": "She wishes to try an item in a different size.",
+                        "C": "She discovered a defect in some merchandise.",
+                        "D": "She does not want to keep some unflattering clothing."
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 184,
+                    "text": "How much will Ms. Boylan be refunded?",
+                    "options": {
+                        "A": "€55.00",
+                        "B": "€61.00",
+                        "C": "€88.00",
+                        "D": "€94.00"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 185,
+                    "text": "In the form, what is Ms. Boylan NOT instructed to do?",
+                    "options": {
+                        "A": "Cover a shipping cost",
+                        "B": "Re-use some packaging",
+                        "C": "Place a return label on a package",
+                        "D": "Pay a restocking fee"
+                    },
+                    "answer": "D"
+                }
+            ]
+        },
+        "p7-186-190": {
+            "part": 7,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                23,
+                24
+            ],
+            "audio": null,
+            "image": "templates/uploads/mau/test-01-lr/p7-186-190.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 186,
+                    "text": "What does Ms. Fletcher mention about August 21?",
+                    "options": {
+                        "A": "The library will be undergoing some renovations.",
+                        "B": "The library staff's break schedule will be different than usual.",
+                        "C": "It will be the final date that seminar registrations are accepted.",
+                        "D": "Mr. Jo can choose whether to eat his lunch on-site."
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 187,
+                    "text": "In the first e-mail, what is indicated about Mr. Jo?",
+                    "options": {
+                        "A": "He proposed other seminar topics to Ms. Fletcher,",
+                        "B": "He requested some presentation technology.",
+                        "C": "He has been to Merrick Library before.",
+                        "D": "He will be disappointed with the registration figures."
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 188,
+                    "text": "What are the seminar participants most likely interested in?",
+                    "options": {
+                        "A": "Writing a book",
+                        "B": "Finding employment",
+                        "C": "Applying for university",
+                        "D": "Starting a small business"
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 189,
+                    "text": "How many people have signed up for the seminar that focuses on online resources?",
+                    "options": {
+                        "A": "7",
+                        "B": "16",
+                        "C": "18",
+                        "D": "21"
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 190,
+                    "text": "What will Ms. Miles most likely do?",
+                    "options": {
+                        "A": "Administer a survey to participants",
+                        "B": "Assist with planning future seminars",
+                        "C": "Help Mr. Jo keep track of his allotted time",
+                        "D": "Collect some documents from participants via e-mail"
+                    },
+                    "answer": "A"
+                }
+            ]
+        },
+        "p7-191-195": {
+            "part": 7,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                25,
+                26
+            ],
+            "audio": null,
+            "image": "templates/uploads/mau/test-01-lr/p7-191-195.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 191,
+                    "text": "What is different about this year's Sandel Marketing Awards?",
+                    "options": {
+                        "A": "The longer judging period",
+                        "B": "The new award category",
+                        "C": "The weekend ceremony",
+                        "D": "The qualifications required of nominators"
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 192,
+                    "text": "According to the form, what most likely is one of Ellsworth Partners' services?",
+                    "options": {
+                        "A": "Planning launch events",
+                        "B": "Designing creative billboards",
+                        "C": "Providing access to market research",
+                        "D": "Producing promotional films"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 193,
+                    "text": "In what industry does Gladney, Inc., most likely do business?",
+                    "options": {
+                        "A": "Financial services",
+                        "B": "Automotive",
+                        "C": "Telecommunications",
+                        "D": "Healthcare"
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 194,
+                    "text": "What is one purpose of the e-mail?",
+                    "options": {
+                        "A": "To accept an invitation to an event",
+                        "B": "To express appreciation for a nomination",
+                        "C": "To give justifications for an expense",
+                        "D": "To find out the winner of an award"
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 195,
+                    "text": "Where do some of Mr. Greer's relatives live?",
+                    "options": {
+                        "A": "Shipham",
+                        "B": "Chadwick",
+                        "C": "Kenyon",
+                        "D": "Halcomb"
+                    },
+                    "answer": "B"
+                }
+            ]
+        },
+        "p7-196-200": {
+            "part": 7,
+            "source": "RC-TEST 1.pdf",
+            "source_pages": [
+                27,
+                28
+            ],
+            "audio": null,
+            "image": "templates/uploads/mau/test-01-lr/p7-196-200.jpg",
+            "passage": null,
+            "questions": [
+                {
+                    "number": 196,
+                    "text": "From whom did Ms. Chua learn about the discontinuation of Medley Ranch Dressing in Singapore?",
+                    "options": {
+                        "A": "A store manager",
+                        "B": "A Medley Singapore employee",
+                        "C": "A friend from a study program",
+                        "D": "A restaurant server"
+                    },
+                    "answer": "D"
+                },
+                {
+                    "number": 197,
+                    "text": "What feature of Medley Ranch Dressing is different in the USA?",
+                    "options": {
+                        "A": "The graphics on the label",
+                        "B": "The shape of the bottle",
+                        "C": "The sharpness of the taste",
+                        "D": "The pricing relative to competitors"
+                    },
+                    "answer": "B"
+                },
+                {
+                    "number": 198,
+                    "text": "What does Mr. Tan indicate about some consumers in the USA?",
+                    "options": {
+                        "A": "They use ranch dressing in a variety of dishes.",
+                        "B": "They suggested adjustments to a product's recipe.",
+                        "C": "They prefer to make their own salad dressings.",
+                        "D": "They have spent significant time in other countries."
+                    },
+                    "answer": "A"
+                },
+                {
+                    "number": 199,
+                    "text": "What is the code of the product that Mr. Tan offers to send a sample of to Ms. Chua?",
+                    "options": {
+                        "A": "DR02",
+                        "B": "DR03",
+                        "C": "DR04",
+                        "D": "DR05"
+                    },
+                    "answer": "C"
+                },
+                {
+                    "number": 200,
+                    "text": "What does the order form indicate about Medley Soy & Sesame Oil Dressing?",
+                    "options": {
+                        "A": "It is currently available at a discount.",
+                        "B": "Its six-bottle cases are temporarily out of stock.",
+                        "C": "It is Medley Singapore's most expensive product.",
+                        "D": "It can only be ordered in small quantities."
+                    },
+                    "answer": "B"
+                }
+            ]
+        }
+    }
+}

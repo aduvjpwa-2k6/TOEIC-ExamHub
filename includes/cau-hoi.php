@@ -55,7 +55,13 @@ function hienNguLieu($nhom)
 {
     echo '<p class="van-ban">' . hienThi($nhom['instruction']) . '</p>';
     if ($nhom['image_url']) {
-        echo '<img src="' . hienThi($nhom['image_url']) . '" alt="Hình minh họa cho câu hỏi">';
+        $url = hienThi($nhom['image_url']);
+        if (($nhom['skill_code'] ?? '') === 'reading' && (int) $nhom['part_number'] === 7) {
+            echo '<p><a href="' . $url . '" target="_blank" rel="noopener">Mở tài liệu đọc ở tab mới</a></p>';
+            echo '<img loading="lazy" src="' . $url . '" alt="Tài liệu đọc dùng chung cho nhóm câu hỏi">';
+        } else {
+            echo '<img loading="lazy" src="' . $url . '" alt="Hình minh họa cho câu hỏi">';
+        }
     }
     if ($nhom['audio_url']) {
         echo '<audio controls preload="none" src="' . hienThi($nhom['audio_url']) . '"></audio>';

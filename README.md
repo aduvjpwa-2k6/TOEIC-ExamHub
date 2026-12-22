@@ -1,6 +1,6 @@
 # TOEIC ExamHub
 
-**Bắt đầu tại [HUONG-DAN-PHONG-THI.md](HUONG-DAN-PHONG-THI.md)** để chạy phòng thi và thử dữ liệu mẫu. Tệp [database/nhom9.sql](database/nhom9.sql) chứa cấu trúc CSDL, tài khoản mẫu, đề 219 câu và bài Nói có bản ghi WebM mẫu.
+**Bắt đầu tại [HUONG-DAN-PHONG-THI.md](HUONG-DAN-PHONG-THI.md)** để chạy phòng thi và thử dữ liệu mẫu. Tệp [database/nhom9.sql](database/nhom9.sql) chứa cấu trúc CSDL, tài khoản mẫu, bộ TOEIC Test 01 và một bài Nói–Viết đã nộp để thực hành chấm. Với `nhom9` đã cài từ trước và chưa có bộ đề, dùng [tệp nhập thêm Test 01](database/nhom9-toeic-test-01.sql) để bổ sung tư liệu.
 
 Ứng dụng thi thử tiếng Anh bốn kỹ năng, viết bằng PHP thuần và MySQL. Mã nguồn dùng tên biến tiếng Việt. JavaScript hỗ trợ đồng hồ đếm ngược, tự lưu, ghi âm, thu gọn trình đơn và hiện mật khẩu.
 
@@ -22,14 +22,16 @@ $tenCoSoDuLieu = 'nhom9';
 
 Tệp config.local.php ghi đè thiết lập mặc định trong config.php và được loại khỏi Git. Muốn dùng lại dữ liệu cũ, đổi `$tenCoSoDuLieu` về `toeic_examhub` và đăng nhập lại bằng tài khoản của CSDL đó.
 
-## 2. Thử TOEIC · Practice Test 01 (219 câu)
+## 2. Thử TOEIC Test 01
+
+Để dùng tư liệu mới, đăng nhập bằng `thisinh`, vào **Danh sách các kỳ thi → TOEIC Test 01 · Tư liệu mới** rồi chọn **Ca Nghe và Đọc · 200 câu** hoặc **Ca bốn kỹ năng · 219 câu**. Thời lượng luyện tập Nghe là 50 phút để có thời gian chuyển giữa các đoạn. Ảnh và MP3 phát trong phòng thi nằm ở `templates/uploads/mau/test-01-lr/`. Tài liệu nguồn và đáp án trong `docs/` chỉ dành cho việc soạn đề.
 
 Trong `nhom9`, ba tài khoản mẫu dùng chung mật khẩu `123456`. Chỉ dùng các tài khoản này để học trên máy cá nhân. Đổi mật khẩu hoặc bỏ dữ liệu mẫu trước khi cho người khác truy cập.
 
 | Tên đăng nhập | Vai trò | Thao tác đầu tiên |
 | --- | --- | --- |
 | thisinh | Thí sinh | Chọn ca từ Danh sách các kỳ thi, xem điểm trong Kết quả bài thi của tôi |
-| giangvien | Giảng viên | Mở Chấm bài để chấm hoặc công bố điểm |
+| giangvien | Giảng viên | Mở Chấm bài → Ca mẫu Nói–Viết đã nộp để nghe bản ghi, đọc câu trả lời và chấm thử |
 | admin | Quản trị viên | Tạo tài khoản, đặt lại mật khẩu, khóa hoặc mở khóa |
 
 1. Đăng nhập bằng `thisinh`. Ca mẫu nhận lượt mới trong 30 ngày kể từ khi nhập dữ liệu. Mỗi thí sinh được bắt đầu một lần trong mỗi ca.
@@ -80,7 +82,7 @@ Khi gửi biểu mẫu, dashboard.php bắt đầu một giao dịch. Ví dụ, 
 - Các tên vai trò trong MySQL là admin, lecturer và candidate. Tài khoản chỉ lưu mật khẩu đã băm.
 - Giờ trong MySQL dùng UTC. Màn hình dùng giờ Việt Nam. Thời lượng trong test_skills tính bằng giây. Máy chủ kiểm tra hạn khi có yêu cầu. Nếu đóng trình duyệt lâu, lần truy cập tiếp theo đi qua mọi phần đã hết giờ.
 - Mã A, B, C, D được ghi ở đầu question_options.option_text, ví dụ `B. Four`. answers.chosen_option chỉ lưu chữ B. Hãy giữ quy ước này khi thêm câu bằng SQL.
-- Trong `nhom9`, `answers.audio` lưu nội dung WebM. Có thể nghe bản ghi tổng hợp trong **Kết quả bài thi của tôi → Ca kiểm tra bản ghi đã nộp → Nói**.
+- Trong `nhom9`, `answers.audio` lưu nội dung WebM. Có thể nghe bản ghi tổng hợp trong **Chấm bài → Ca mẫu Nói–Viết đã nộp → Nói** hoặc xem lại từ **Kết quả bài thi của tôi**.
 - Với CSDL cũ, `answers.audio_asset_id` vẫn trỏ đến tệp `<mã>.webm` trong thư mục riêng `C:\laragon\toeic-ghi-am`. Sao lưu thư mục này cùng CSDL cũ.
 - Mỗi lượt có một kết quả hiện hành cho mỗi kỹ năng. Trước công bố, hệ thống lấy phiếu mới nhất cho từng câu và giữ các phiếu cũ. Sau công bố, điểm bị khóa.
 - Nghe và Đọc hiện số câu đúng ngay khi chốt bài. Đáp án và lời giải chỉ mở khi ca ngừng nhận lượt mới và mọi lượt đã chốt. Trong ca mẫu, thời điểm này sớm nhất là 30 ngày sau khi nhập. Để thử nhanh, tạo ca mới có khoảng nhận lượt ngắn.

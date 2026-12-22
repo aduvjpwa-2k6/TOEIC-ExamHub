@@ -3,7 +3,7 @@ require_once __DIR__ . '/../../includes/luot-thi.php';
 require_once __DIR__ . '/../../includes/cham-diem.php';
 
 $khoaBai = $guiBieuMau ? ' FOR UPDATE' : '';
-$bai = motDong("SELECT full_name, exam_code, session_id, c.exam_id, e.title, c.name, submissions.submitted_at
+$bai = motDong("SELECT full_name, exam_code, session_id, c.exam_id, e.title, c.name, submissions.submitted_at, submissions.status
     FROM submissions JOIN session_candidates ON session_candidate_id = session_candidates.id
     JOIN users ON users.id = candidate_id JOIN exam_session_grader ON exam_session_id = session_id
     JOIN exam_sessions c ON c.id = session_id JOIN exams e ON e.id = c.exam_id
@@ -15,7 +15,8 @@ $duoiCa = '&ky=' . $bai['exam_id'] . '&ca=' . $bai['session_id'] . '&' . http_bu
     'ky_nang' => max(0, (int) docChu($_GET, 'ky_nang')),
     'trang_thai' => locTrangThaiCham()
 ]);
-$cacPhan = cacPhanCuaLuot($ma);
+$duongDanBai = 'cham-bai&id=' . $ma . $duoiCa;
+$cacPhan = array_column(cacPhanCuaLuot($ma), null, 'ma_ky_nang');
 $diemTheoKyNang = array_column(danhSach('SELECT * FROM grades WHERE submission_id = ?', [$ma]), null, 'skill');
 $loiLuu = '';
 $maKyNangGui = 0;
@@ -38,7 +39,7 @@ if ($guiBieuMau) {
         $diem = motDong('SELECT * FROM grades WHERE submission_id = ? AND skill = ? FOR UPDATE', [$ma, $maKyNangGui]);
         kiemTra($diem && !$diem['published_at'], 'Điểm đã công bố hoặc không tìm thấy.');
         $cacCau = cauCuaPhan($ma, $phanCham['skill_id']);
-        $viTri = 'phan-' . $maKyNangGui;
+        $dichLuu = $duongDanBai . '&phan_cham=' . $maKyNangGui;
         $thongBao = 'Đã lưu nhận xét chung.';
         if ($thaoTac === 'cham') {
             $cauCham = null;
@@ -51,7 +52,7 @@ if ($guiBieuMau) {
             kiemTra($cauCham, 'Câu không thuộc kỹ năng này.');
             luuPhieu($cauCham, $maNguoiDung);
             tongHopDiem($cacCau, $diem['id'], $maNguoiDung);
-            $viTri = 'cau-' . $maCauGui;
+            $dichLuu .= '&cau=' . $maCauGui;
             $thongBao = 'Đã lưu phiếu chấm câu ' . $cauCham['so_cau'] . '.';
         } else {
             thucHien('UPDATE grades SET comment = ? WHERE id = ?', [docChu($_POST, 'nhan_xet_chung'), $diem['id']]);
@@ -61,7 +62,7 @@ if ($guiBieuMau) {
                 $thongBao = 'Đã công bố điểm phần ' . $phanCham['skill_name'] . '.';
             }
         }
-        daLuu('cham-bai&id=' . $ma . $duoiCa . '#' . $viTri, $thongBao);
+        daLuu($dichLuu, $thongBao);
     } catch (Exception $loi) {
         mysqli_rollback($ketNoi);
         $loiLuu = $loi->getMessage();
@@ -76,90 +77,165 @@ if ($guiBieuMau) {
 $phieuTheoCau = cacPhieuCuaBai($ma);
 $chiTietTheoPhieu = chiTietPhieuCuaBai($ma);
 $cacTrangThai = cacTrangThaiCham();
+$mauTrangThai = ['cho-cham' => 'is-pending', 'cho-cong-bo' => 'is-ready', 'da-cong-bo' => 'is-published'];
+$maKyNang = (int) docChu($_GET, 'phan_cham');
+if ($loiLuu !== '' && isset($cacPhan[$maKyNangGui])) {
+    $maKyNang = $maKyNangGui;
+}
+if (!isset($cacPhan[$maKyNang])) {
+    $maKyNang = array_key_first($cacPhan);
+    foreach ($cacPhan as $maPhan => $phan) {
+        if (!tracNghiem($phan['skill_code']) && empty($diemTheoKyNang[$maPhan]['published_at'])) {
+            $maKyNang = $maPhan;
+            break;
+        }
+    }
+}
 $tieuDeTrang = $bai['full_name'];
 require $thuMucGiaoDien . '/header.php';
 ?>
-<nav class="grading-path" aria-label="Đường dẫn chấm bài">
-    <a href="?trang=cham-bai">Chấm bài</a><span aria-hidden="true">›</span>
-    <a href="?trang=cham-bai&amp;ky=<?= $bai['exam_id'] ?>"><?= hienThi($bai['title']) ?></a><span aria-hidden="true">›</span>
-    <a href="?trang=cham-bai<?= hienThi($duoiCa) ?>"><?= hienThi($bai['name']) ?></a>
-</nav>
-<p>Số báo danh <strong><?= hienThi($bai['exam_code']) ?></strong>
-    <?php if ($bai['submitted_at']) { ?> · Chốt bài lúc <?= gioVietNam($bai['submitted_at'], 'H:i d/m/Y') ?><?php } ?>
-</p>
-<?php if ($loiLuu !== '') { ?>
-    <p class="error" role="alert"><?= hienThi($loiLuu) ?>
-        <?php if ($maCauGui > 0) { ?><a href="#cau-<?= $maCauGui ?>">Về câu đang chấm</a>
-        <?php } elseif (isset($diemTheoKyNang[$maKyNangGui])) { ?><a href="#phan-<?= $maKyNangGui ?>">Về kỹ năng đang chấm</a><?php } ?>
-    </p>
-<?php } ?>
-<nav class="grading-path grading-tabs" aria-label="Kỹ năng trong bài thi">
-    <?php foreach ($cacPhan as $phan) { ?>
-        <a href="#phan-<?= $phan['ma_ky_nang'] ?>"><?= hienThi($phan['skill_name']) ?></a>
+<div class="grading-page">
+    <nav class="grading-path" aria-label="Đường dẫn chấm bài">
+        <a href="?trang=cham-bai">Chấm bài</a><span aria-hidden="true">›</span>
+        <a href="?trang=cham-bai&amp;ky=<?= $bai['exam_id'] ?>"><?= hienThi($bai['title']) ?></a><span aria-hidden="true">›</span>
+        <a href="?trang=cham-bai<?= hienThi($duoiCa) ?>"><?= hienThi($bai['name']) ?></a>
+    </nav>
+    <div class="grading-panel grading-context">
+        <dl>
+            <div><dt>Số báo danh</dt><dd><?= hienThi($bai['exam_code']) ?></dd></div>
+            <?php if ($bai['submitted_at']) { ?>
+                <div>
+                    <dt><?= $bai['status'] === 'expired' ? 'Hết giờ lúc' : 'Nộp lúc' ?></dt>
+                    <dd><time datetime="<?= gioVietNam($bai['submitted_at'], 'c') ?>"><?= gioVietNam($bai['submitted_at'], 'H:i · d/m/Y') ?></time></dd>
+                </div>
+            <?php } ?>
+        </dl>
+    </div>
+    <?php if ($loiLuu !== '') { ?>
+        <p class="error" role="alert"><?= hienThi($loiLuu) ?>
+            <?php if ($maCauGui > 0) { ?><a href="#cau-<?= $maCauGui ?>">Về câu đang chấm</a>
+            <?php } elseif (isset($cacPhan[$maKyNangGui])) { ?><a href="#phan-<?= $maKyNangGui ?>">Về kỹ năng đang chấm</a><?php } ?>
+        </p>
     <?php } ?>
-</nav>
-<?php foreach ($cacPhan as $phan) {
-    $maKyNang = $phan['ma_ky_nang'];
-    $diem = $diemTheoKyNang[$maKyNang] ?? null;
-    $tuDong = tracNghiem($phan['skill_code']);
-    if (!$diem) { ?>
-        <section class="grading-section" id="phan-<?= $maKyNang ?>">
-            <h2><?= hienThi($phan['skill_name']) ?></h2>
-            <p>Chưa có dữ liệu điểm cho kỹ năng này.</p>
-        </section>
-        <?php continue;
-    }
-    $daCongBo = $diem['published_at'];
-    $trangThai = trangThaiDiem($diem);
-    ?>
-    <section class="grading-section" id="phan-<?= $maKyNang ?>">
-        <h2><?= hienThi($phan['skill_name']) ?></h2>
-        <?php if ($diem['status'] === 'final') { ?>
-            <p><strong><?= hienThi($diem['raw_score']) ?>/<?= hienThi($diem['max_score']) ?> điểm</strong>
-                · <?= $cacTrangThai[$trangThai] ?><?= $tuDong ? ' · Chấm tự động' : '' ?></p>
-        <?php } ?>
-        <?php if (!$tuDong) {
-            $cacCau = cauCuaPhan($ma, $phan['skill_id']);
-            $soDaCham = 0;
-            foreach ($cacCau as $cau) {
-                if (isset($phieuTheoCau[$cau['id']])) {
-                    $soDaCham++;
-                }
+    <?php if (!$cacPhan) { ?>
+        <p>Bài thi chưa có dữ liệu kỹ năng.</p>
+        <?php echo '</div>'; return;
+    } ?>
+    <nav class="grading-skills" aria-label="Kỹ năng trong bài thi">
+        <?php foreach ($cacPhan as $maPhan => $phan) {
+            $diemPhan = $diemTheoKyNang[$maPhan] ?? null;
+            $nhan = 'Chưa có dữ liệu điểm';
+            $mau = '';
+            if ($diemPhan) {
+                $trangThai = trangThaiDiem($diemPhan);
+                $nhan = tracNghiem($phan['skill_code']) ? 'Chấm tự động' : $cacTrangThai[$trangThai];
+                $mau = $mauTrangThai[$trangThai];
             }
             ?>
-            <p><strong><?= $soDaCham ?>/<?= count($cacCau) ?> câu đã chấm</strong></p>
-            <nav class="grading-path grading-questions" aria-label="Các câu phần <?= hienThi($phan['skill_name']) ?>">
-                <?php foreach ($cacCau as $cau) { ?>
-                    <a href="#cau-<?= $cau['id'] ?>" class="<?= isset($phieuTheoCau[$cau['id']]) ? 'graded' : '' ?>"
-                        aria-label="Câu <?= $cau['so_cau'] ?>, <?= isset($phieuTheoCau[$cau['id']]) ? 'đã chấm' : 'chưa chấm' ?>"><?= $cau['so_cau'] ?></a>
-                <?php } ?>
-            </nav>
-            <?php foreach ($cacCau as $cau) {
-                require __DIR__ . '/phieu-cham-cau.php';
-            } ?>
+            <a class="grading-skill" href="<?= hienThi('?trang=' . $duongDanBai . '&phan_cham=' . $maPhan) ?>"
+                <?= $maPhan == $maKyNang ? 'aria-current="page"' : '' ?>>
+                <strong><?= hienThi($phan['skill_name']) ?></strong><span class="grading-badge <?= $mau ?>"><?= $nhan ?></span>
+            </a>
+        <?php } ?>
+    </nav>
+    <?php
+    $phan = $cacPhan[$maKyNang];
+    $diem = $diemTheoKyNang[$maKyNang] ?? null;
+    $tuDong = tracNghiem($phan['skill_code']);
+    $tenPhan = hienThi($phan['skill_name']);
+    ?>
+    <section id="phan-<?= $maKyNang ?>">
+        <div class="grading-section-heading">
+            <h2>Phần <?= $tenPhan ?></h2>
+            <?php if ($diem && $diem['status'] === 'final') { ?>
+                <strong><?= hienThi($diem['raw_score']) ?> / <?= hienThi($diem['max_score']) ?> điểm</strong>
+            <?php } ?>
+        </div>
+        <?php if (!$diem) { ?>
+            <p>Chưa có dữ liệu điểm cho kỹ năng này.</p>
+        <?php } elseif ($tuDong) { ?>
+            <p>Điểm được chấm tự động khi chốt bài thi.</p>
+        <?php } else {
+            $daCongBo = $diem['published_at'];
+            $cacCau = array_column(cauCuaPhan($ma, $phan['skill_id']), null, 'id');
+            $soDaCham = 0;
+            $cauChoCham = null;
+            foreach ($cacCau as $idCau => $cau) {
+                if (isset($phieuTheoCau[$idCau])) {
+                    $soDaCham++;
+                } elseif ($cauChoCham === null) {
+                    $cauChoCham = $idCau;
+                }
+            }
+            $maCau = (int) docChu($_GET, 'cau');
+            if ($loiLuu !== '' && isset($cacCau[$maCauGui])) {
+                $maCau = $maCauGui;
+            }
+            if (!isset($cacCau[$maCau])) {
+                $maCau = $cauChoCham ?? array_key_first($cacCau);
+            }
+            $urlPhan = '?trang=' . $duongDanBai . '&phan_cham=' . $maKyNang;
+            ?>
+            <p class="grading-meta"><?= $soDaCham ?>/<?= count($cacCau) ?> câu đã chấm</p>
+            <?php if ($maCau !== null) { ?>
+                <nav class="grading-questions" aria-label="Câu hỏi phần <?= $tenPhan ?>">
+                    <?php foreach ($cacCau as $idCau => $cau) {
+                        $daCham = isset($phieuTheoCau[$idCau]);
+                        ?>
+                        <a class="grading-question-link<?= $daCham ? ' is-graded' : '' ?>"
+                            href="<?= hienThi($urlPhan . '&cau=' . $idCau) ?>"
+                            aria-label="Câu <?= $cau['so_cau'] ?>, <?= $daCham ? 'đã chấm' : 'chưa chấm' ?>"
+                            <?= $idCau == $maCau ? 'aria-current="page"' : '' ?>><?= $cau['so_cau'] ?>
+                            <?php if ($daCham) { ?><span aria-hidden="true">✓</span><?php } ?>
+                        </a>
+                    <?php } ?>
+                </nav>
+                <?php $cau = $cacCau[$maCau]; ?>
+                <div class="grading-work" id="cau-<?= $maCau ?>">
+                    <article class="grading-panel grading-task">
+                        <p class="grading-meta">Câu <?= $cau['so_cau'] ?> · <?= hienThi($cau['ten_phan']) ?></p>
+                        <h3>Đề bài</h3>
+                        <?php if ($cau['question_text']) { ?><p class="grading-prompt"><?= hienThi($cau['question_text']) ?></p><?php } ?>
+                        <?php if ($cau['instruction'] || $cau['passage_text'] || $cau['image_url'] || $cau['audio_url']) { ?>
+                            <div class="grading-material">
+                                <h3>Ngữ liệu</h3>
+                                <?php hienNguLieu($cau); ?>
+                            </div>
+                        <?php } ?>
+                        <div class="grading-answer">
+                            <h3>Bài làm của thí sinh</h3>
+                            <?php hienBaiLam($cau); ?>
+                        </div>
+                    </article>
+                    <?php require __DIR__ . '/phieu-cham.php'; ?>
+                </div>
+            <?php } ?>
             <?php if ($daCongBo) { ?>
-                <p>Đã công bố lúc <?= gioVietNam($daCongBo) ?></p>
-                <?php if ($diem['comment']) { ?><p class="van-ban"><strong>Nhận xét chung</strong><br><?= hienThi($diem['comment']) ?></p><?php } ?>
+                <div class="grading-panel grading-overall">
+                    <h3>Kết quả phần <?= $tenPhan ?></h3>
+                    <?php if ($diem['comment']) { ?><p class="grading-remarks"><?= hienThi($diem['comment']) ?></p><?php } ?>
+                    <p class="grading-meta">Đã công bố lúc <?= gioVietNam($daCongBo) ?></p>
+                </div>
             <?php } else {
                 $nhanXetChung = $diem['comment'];
                 if ($loiLuu !== '' && $maKyNangGui == $maKyNang && $maCauGui === 0) {
                     $nhanXetChung = docChu($_POST, 'nhan_xet_chung');
                 }
                 ?>
-                <form method="post">
+                <form class="grading-panel grading-overall" method="post">
                     <?php maBaoVe(); ?>
                     <input type="hidden" name="ky_nang" value="<?= $maKyNang ?>">
-                    <label>Nhận xét chung phần <?= hienThi($phan['skill_name']) ?>
-                        <textarea name="nhan_xet_chung"><?= hienThi($nhanXetChung) ?></textarea>
-                    </label>
-                    <div class="actions">
-                        <button name="thao_tac" value="nhan-xet">Lưu nhận xét chung</button>
+                    <h3>Kết quả phần <?= $tenPhan ?></h3>
+                    <label>Nhận xét chung<textarea name="nhan_xet_chung" rows="3"><?= hienThi($nhanXetChung) ?></textarea></label>
+                    <div class="grading-form-footer">
+                        <button class="grading-action grading-secondary" name="thao_tac" value="nhan-xet">Lưu nhận xét chung</button>
                         <?php if ($diem['status'] === 'final') { ?>
-                            <button name="thao_tac" value="cong-bo" onclick="return confirm('Sau khi công bố sẽ không thể chấm lại. Tiếp tục?')">Công bố điểm <?= hienThi($phan['skill_name']) ?></button>
+                            <button class="grading-action" name="thao_tac" value="cong-bo"
+                                onclick="return confirm('Sau khi công bố sẽ không thể chấm lại. Tiếp tục?')">Công bố điểm <?= $tenPhan ?></button>
                         <?php } ?>
                     </div>
                 </form>
             <?php }
         } ?>
     </section>
-<?php } ?>
+</div>

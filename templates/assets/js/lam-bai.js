@@ -62,7 +62,8 @@ function khoaNut() {
     danhSach.disabled = ban;
     ketThuc.disabled = ban || dangGui;
     for (const nut of document.querySelectorAll('.ghi')) {
-        nut.disabled = !dangNoi && banGhi !== null;
+        const o = nut.closest('.noi');
+        nut.disabled = banGhi !== null || (o.dataset.daBatDau === '1' && !o.classList.contains('dang-ghi'));
     }
 }
 function moTrang(i) {
@@ -167,12 +168,13 @@ async function luu() {
     if (banGhiDangGui) {
         banGhiDangGui.querySelector('.bo-ghi').hidden = true;
         banGhiDangGui.querySelector('.pha').textContent = 'Saving recording…';
-        duLieu.set('cau_ghi_am', oGhi.dataset.id);
+        duLieu.set('cau_ghi_am', banGhiDangGui.dataset.id);
+        duLieu.set('luot_ghi_am', banGhiDangGui.dataset.luot);
         duLieu.set('ghi_am', banGhi, 'response.webm');
     }
     try {
         const ketQua = await fetch(location.href, {method:'POST', body:duLieu});
-        if (ketQua.status === 409) {
+        if (ketQua.status === 409 || (banGhiDangGui && ketQua.status === 423)) {
             hetGio = true;
             location.reload();
             return;
@@ -186,7 +188,6 @@ async function luu() {
         if (banGhiDangGui) {
             banGhiDangGui.dataset.luu = '1';
             banGhiDangGui.querySelector('.pha').textContent = 'Recording saved';
-            banGhiDangGui.querySelector('.ghi').textContent = 'Record again';
             banGhiDangGui.querySelector('.tro-giup').textContent = 'You can move to the next question.';
             banGhi = null;
             oGhi = null;
@@ -197,7 +198,7 @@ async function luu() {
         trangThai.textContent = banGhiDangGui ? 'Recording not saved' : 'Not saved · Check connection';
         if (banGhiDangGui) {
             banGhiDangGui.querySelector('.pha').textContent = 'Recording not saved';
-            banGhiDangGui.querySelector('.tro-giup').textContent = loi.message || 'Check your connection and select Retry.';
+            banGhiDangGui.querySelector('.tro-giup').textContent = loi.message || 'Select Retry to upload the same recording.';
             banGhiDangGui.querySelector('.bo-ghi').hidden = false;
         }
         thuLai.hidden = false;
@@ -216,8 +217,8 @@ for (const nut of document.querySelectorAll('.bo-ghi')) {
         oGhi = null;
         nut.hidden = true;
         thuLai.hidden = true;
-        cauGhi.querySelector('.pha').textContent = cauGhi.dataset.luu ? 'Previous recording kept' : 'Ready to speak';
-        cauGhi.querySelector('.tro-giup').textContent = 'You can record again or move to the next question.';
+        cauGhi.querySelector('.pha').textContent = 'Recording attempt used';
+        cauGhi.querySelector('.tro-giup').textContent = 'You can move to the next question.';
         trangThai.textContent = 'Unsaved recording discarded';
         khoaNut();
     };

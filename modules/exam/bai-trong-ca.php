@@ -108,14 +108,14 @@ if (!$cacBaiHienThi) { ?>
         }
         $duongDanBai = $duongDanCa . '&id=' . $bai['id'] . '&' . $boLoc;
         if ($locKyNang) {
-            $duongDanBai .= '#phan-' . $locKyNang;
+            $duongDanBai .= '&phan_cham=' . $locKyNang;
         }
         ?>
         <tr>
             <td><strong><?= hienThi($bai['full_name']) ?></strong><small><?= hienThi($bai['exam_code']) ?></small></td>
             <td><?= $bai['submitted_at'] ? gioVietNam($bai['submitted_at'], 'H:i d/m/Y') : '—' ?>
                 <small><?= $bai['status'] === 'expired' ? 'Hết giờ' : 'Đã nộp' ?></small></td>
-            <td><ul class="grading-skills">
+            <td><ul class="grading-skill-statuses">
                 <?php foreach ($cacDiemBai as $diem) {
                     $trangThaiKyNang = trangThaiDiem($diem); ?>
                     <li><strong><?= hienThi($diem['skill_name']) ?></strong> ·
