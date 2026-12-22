@@ -184,3 +184,6 @@ article:focus-within .so { text-decoration:underline; text-underline-offset:4px 
     .chu:has(label:nth-child(3):last-child) { grid-template-columns:repeat(3,1fr) }
     .chu label { min-height:96px }
 }
+
+.xem-truoc-cau-hoi .trang { margin-bottom: 24px; }
+.xem-truoc-cau-hoi audio { width: 100%; }

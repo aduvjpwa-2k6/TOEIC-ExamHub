@@ -1,22 +1,107 @@
 <?php
+require_once __DIR__ . '/../../includes/cham-diem.php';
+$maKyLoc = (int) docChu($_GET, 'ky');
+$maCaLoc = (int) docChu($_GET, 'ca');
 require __DIR__ . '/pham-vi.php';
-$cacBai = danhSach("SELECT s.id, u.full_name, sc.exam_code, c.name, c.title, cho.submission_id
-    $luot JOIN (SELECT c.id, c.name, e.title $phamVi) c ON c.id = sc.session_id
-    JOIN users u ON u.id = sc.candidate_id
-    WHERE cho.submission_id IS NOT NULL OR EXISTS (
-        SELECT 1 FROM grades WHERE submission_id = s.id AND published_at IS NULL
-    ) ORDER BY s.id DESC", $thamSo);
+
+$cacCa = danhSach("SELECT c.id, c.exam_id, c.name, c.room, c.start_join_time, e.title,
+    COALESCE(tk.nop, 0) nop, COALESCE(tk.cho_cham, 0) cho_cham, COALESCE(tk.cho_cong_bo, 0) cho_cong_bo
+    $noiCa
+    LEFT JOIN ($thongKeCa) tk ON tk.session_id = c.id
+    $dieuKienCa
+    ORDER BY (COALESCE(tk.cho_cham, 0) + COALESCE(tk.cho_cong_bo, 0) > 0) DESC, c.start_join_time DESC, c.id DESC",
+    $thamSo);
+
+$caLoc = null;
+$kyLoc = null;
+$tuKhoa = tuKhoaCham();
+if ($maCaLoc > 0 || $maKyLoc > 0) {
+    kiemTra($cacCa, 'Bạn không được phân công chấm kỳ thi hoặc ca thi này.');
+    $kyLoc = $cacCa[0];
+    $maKyLoc = (int) $kyLoc['exam_id'];
+}
+if ($maCaLoc > 0) {
+    $caLoc = $cacCa[0];
+}
+$tieuDeTrang = 'Chấm bài';
 require $thuMucGiaoDien . '/header.php';
 ?>
+<nav class="grading-path" aria-label="Đường dẫn chấm bài">
+    <a href="?trang=cham-bai">Kỳ thi</a>
+    <?php if ($kyLoc) { ?>
+        <span aria-hidden="true">›</span>
+        <a href="?trang=cham-bai&amp;ky=<?= $maKyLoc ?>"><?= hienThi($kyLoc['title']) ?></a>
+    <?php } ?>
+    <?php if ($caLoc) { ?>
+        <span aria-hidden="true">›</span><span aria-current="page"><?= hienThi($caLoc['name']) ?></span>
+    <?php } ?>
+</nav>
+<?php
+if ($caLoc) {
+    require __DIR__ . '/bai-trong-ca.php';
+    return;
+}
+
+$cacKy = [];
+foreach ($cacCa as $ca) {
+    $maKy = $ca['exam_id'];
+    if (!isset($cacKy[$maKy])) {
+        $cacKy[$maKy] = ['title' => $ca['title'], 'so_ca' => 0, 'nop' => 0, 'cho_cham' => 0, 'cho_cong_bo' => 0];
+    }
+    $cacKy[$maKy]['so_ca']++;
+    $cacKy[$maKy]['nop'] += $ca['nop'];
+    $cacKy[$maKy]['cho_cham'] += $ca['cho_cham'];
+    $cacKy[$maKy]['cho_cong_bo'] += $ca['cho_cong_bo'];
+}
+?>
+<h2><?= $kyLoc ? 'Chọn ca thi' : 'Chọn kỳ thi' ?></h2>
+<form method="get" class="grading-filters">
+    <input type="hidden" name="trang" value="cham-bai">
+    <?php if ($kyLoc) { ?><input type="hidden" name="ky" value="<?= $maKyLoc ?>"><?php } ?>
+    <label><?= $kyLoc ? 'Tên ca thi hoặc phòng' : 'Tên kỳ thi' ?>
+        <input type="search" name="q" value="<?= hienThi($tuKhoa) ?>" maxlength="150">
+    </label>
+    <button>Tìm kiếm</button>
+</form>
+<?php
+$cacDong = [];
+if ($kyLoc) {
+    foreach ($cacCa as $ca) {
+        if ($tuKhoa === '' || mb_stripos($ca['name'] . ' ' . $ca['room'], $tuKhoa) !== false) {
+            $cacDong[] = $ca;
+        }
+    }
+} else {
+    foreach ($cacKy as $maKy => $ky) {
+        if ($tuKhoa === '' || mb_stripos($ky['title'], $tuKhoa) !== false) {
+            $ky['exam_id'] = $maKy;
+            $cacDong[] = $ky;
+        }
+    }
+}
+if (!$cacDong) { ?>
+    <p><?= $tuKhoa === '' ? 'Chưa có ca thi được phân công chấm.' : 'Không tìm thấy kết quả phù hợp.' ?></p>
+    <?php return;
+} ?>
 <div class="sheet"><table>
-<tr><th>Thí sinh</th><th>Kỳ thi / Ca thi</th><th>Trạng thái</th><th></th></tr>
-<?php foreach ($cacBai as $bai) { ?>
-<tr>
-    <td><?= hienThi($bai['full_name']) ?><small><?= hienThi($bai['exam_code']) ?></small></td>
-    <td><?= hienThi($bai['title']) ?><small><?= hienThi($bai['name']) ?></small></td>
-    <td><?= $bai['submission_id'] ? 'Chờ chấm' : 'Chờ công bố' ?></td>
-    <td><a href="?trang=cham-bai&id=<?= $bai['id'] ?>"><?= $bai['submission_id'] ? 'Chấm bài' : 'Xem điểm' ?></a></td>
-</tr>
-<?php } ?>
+    <thead><tr><th><?= $kyLoc ? 'Ca thi' : 'Kỳ thi' ?></th><th><?= $kyLoc ? 'Bắt đầu' : 'Số ca' ?></th>
+        <th>Đã chốt</th><th>Cần chấm</th><th>Chờ công bố</th><th>Đã công bố</th><th>Thao tác</th></tr></thead>
+    <tbody>
+    <?php foreach ($cacDong as $dong) { ?>
+        <tr>
+            <td><strong><?= hienThi($kyLoc ? $dong['name'] : $dong['title']) ?></strong>
+                <?php if ($kyLoc && $dong['room']) { ?><small><?= hienThi($dong['room']) ?></small><?php } ?></td>
+            <td><?= $kyLoc ? gioVietNam($dong['start_join_time'], 'H:i d/m/Y') : $dong['so_ca'] ?></td>
+            <td><?= $dong['nop'] ?></td><td><?= $dong['cho_cham'] ?></td><td><?= $dong['cho_cong_bo'] ?></td>
+            <td><?= $dong['nop'] - $dong['cho_cham'] - $dong['cho_cong_bo'] ?></td>
+            <td>
+                <?php if ($kyLoc) { ?>
+                    <a href="?trang=cham-bai&amp;ky=<?= $maKyLoc ?>&amp;ca=<?= $dong['id'] ?>">Xem bài thi</a>
+                <?php } else { ?>
+                    <a href="?trang=cham-bai&amp;ky=<?= $dong['exam_id'] ?>">Chọn ca thi</a>
+                <?php } ?>
+            </td>
+        </tr>
+    <?php } ?>
+    </tbody>
 </table></div>
-<?php if (!$cacBai) { ?><p>Không có bài chờ chấm hoặc chờ công bố.</p><?php } ?>

@@ -1,7 +1,21 @@
 <?php
 require_once __DIR__ . '/../../includes/de-thi.php';
+require_once __DIR__ . '/../../includes/toeic.php';
+if (!$guiBieuMau && docChu($_GET, 'boc_de') === '1') {
+    require __DIR__ . '/boc-de.php';
+    return;
+}
 $de = ['title' => ''];
+$mauHienTai = '';
 $daDung = false;
+$cheDo = docChu($_GET, 'che_do');
+$trangKho = 'de-thi&' . http_build_query([
+    'ky_nang' => (int) docChu($_GET, 'ky_nang'),
+    'tu_khoa' => docChu($_GET, 'tu_khoa'),
+]);
+$duongDanGoc = $trangKho . '&id=' . $ma;
+$taoBanSao = $ma > 0 && in_array($cheDo, ['sao-chep', 'tao-theo-mau'], true);
+$tenDeGoc = '';
 if (!$guiBieuMau && !$ma && !$themMoi) {
     require __DIR__ . '/ngan-hang.php';
     return;
@@ -14,15 +28,45 @@ if ($ma > 0) {
     $de = motDong('SELECT * FROM tests WHERE id = ? AND created_by = ? FOR UPDATE', [$ma, $maNguoiDung]);
     kiemTra($de, 'Chỉ người soạn được sửa đề thi.');
     $daDung = motDong('SELECT id FROM session_tests WHERE test_id = ?', [$ma]);
-    foreach (cacCauTrongDe($ma) as $cau) {
+    $cacCauDaLuu = cacCauTrongDe($ma);
+    foreach (kyNangTheoMau() as $maMau => $kyNangCuaMau) {
+        if (loiCauTrucMau($cacCauDaLuu, $maMau) === '') {
+            $mauHienTai = $maMau;
+            break;
+        }
+    }
+    foreach ($cacCauDaLuu as $cau) {
+        $cau['la_nhom'] = soCauTrongNhom($cau) !== null;
         $cauDaChon[] = array_intersect_key($cau, array_flip([
             'question_id', 'question_group_id', 'question_text', 'skill_name', 'skill_code',
-            'part_number', 'criteria_set_id', 'image_url', 'audio_url'
+            'part_number', 'criteria_set_id', 'image_url', 'audio_url', 'passage', 'la_nhom'
         ]));
         $thoiLuong[$cau['skill_id']] = $cau['limit_time'];
     }
 }
+if ($taoBanSao) {
+    $tenDeGoc = $de['title'];
+    kiemTra($mauHienTai !== '' || $cheDo === 'tao-theo-mau', 'Hãy dùng Tạo đề theo mẫu TOEIC cho đề ngắn.');
+    if ($cheDo === 'tao-theo-mau') {
+        $cauDaChon = [];
+        $thoiLuong = [];
+        $mauHienTai = '';
+        $de['title'] = mb_substr($tenDeGoc . ' · TOEIC', 0, 200);
+    } else {
+        $de['title'] = mb_substr('Bản sao · ' . $tenDeGoc, 0, 200);
+    }
+}
+$chiXem = $daDung && !$taoBanSao;
 if ($guiBieuMau) {
+    if ($taoBanSao) {
+        kiemTra($thaoTac === 'sao-chep', 'Biểu mẫu này chỉ dùng để lưu thành đề mới.');
+    }
+    $mauGui = docChu($_POST, 'mau_de');
+    $kiemTraTheoMau = !$ma || $thaoTac === 'sao-chep' || $mauHienTai !== '' || $mauGui !== '';
+    if ($thaoTac !== 'xoa' && $kiemTraTheoMau) {
+        $cacMau = kyNangTheoMau();
+        kiemTra(isset($cacMau[$mauGui]), 'Hãy chọn và tạo đề theo một mẫu TOEIC.');
+    }
     if ($thaoTac === 'sao-chep') {
         $ma = 0;
     }
@@ -32,7 +76,7 @@ if ($guiBieuMau) {
     }
     if ($thaoTac === 'xoa') {
         thucHien('DELETE FROM tests WHERE id = ?', [$ma]);
-        daLuu($trang, 'Đã xóa đề, giữ nguyên câu trong ngân hàng.');
+        daLuu($trangKho, 'Đã xóa đề, giữ nguyên câu trong ngân hàng.');
     }
     $ten = batBuoc('ten', 'Tên đề', 200);
     if ($ma > 0) {
@@ -83,34 +127,96 @@ if ($guiBieuMau) {
         $maBo = null;
         if (!tracNghiem($cau['skill_code'])) {
             $maBo = (int) (docChu($boCham, $maCau) ?: $cau['bo_mac_dinh']);
-            kiemTra(motDong('SELECT id FROM criteria_sets WHERE id = ? FOR UPDATE', [$maBo]), 'Chọn bộ chấm cho câu ' . $maCau);
+            kiemTra(timBoTieuChiDeGan($maBo), 'Chọn bộ chấm cho câu ' . $maCau);
         }
         thucHien('INSERT INTO test_questions (group_id, question_id, position, criteria_set_id)
                   VALUES (?, ?, ?, ?)', [$maNhomVuaLuu[$nhom], $maCau, $viTri, $maBo]);
     }
+    if ($kiemTraTheoMau) {
+        $cacCau = cacCauTrongDe($ma);
+        $loi = loiCauTrucMau($cacCau, $mauGui);
+        kiemTra($loi === '', $loi);
+        $cacNhomDaKiem = [];
+        foreach ($cacCau as $cau) {
+            $maNhom = $cau['question_group_id'];
+            if (!isset($cacNhomDaKiem[$maNhom])) {
+                $demKho = motDong('SELECT COUNT(*) AS so_cau FROM questions WHERE question_group_id=?', [$maNhom]);
+                $demDe = motDong('SELECT COUNT(*) AS so_cau FROM test_questions WHERE group_id=(SELECT group_id FROM test_questions WHERE id=?)', [$cau['id']]);
+                kiemTra((int) $demKho['so_cau'] === (int) $demDe['so_cau'],
+                    'Hãy chọn nguyên nhóm câu hỏi #' . $maNhom . '.');
+                $cacNhomDaKiem[$maNhom] = true;
+            }
+            $truong = truongCauHoi($cau);
+            kiemTra(!$truong['hinh_anh'] || $cau['image_url'], 'Thiếu ảnh ở câu #' . $cau['question_id'] . '.');
+            kiemTra(!$truong['doan_van'] || $cau['passage'] || $cau['image_url'], 'Thiếu ngữ liệu ở câu #' . $cau['question_id'] . '.');
+            if ($truong['lua_chon']) {
+                $phuongAn = layPhuongAn($cau['question_id']);
+                kiemTra(array_keys($phuongAn['lua_chon']) === $truong['lua_chon'],
+                    'Chưa đủ phương án ở câu #' . $cau['question_id'] . '.');
+            }
+        }
+    }
     kiemTraDe($ma);
-    daLuu($trang, 'Đã lưu đề thi.');
+    daLuu($trangKho, 'Đã lưu đề thi.');
 }
 
-$tieuDeTrang = $ma ? ($daDung ? 'Chi tiết đề thi' : 'Sửa đề thi') : 'Thêm đề thi';
-$cacBo = danhSach('SELECT id, name, max_raw FROM criteria_sets ORDER BY name');
-$cacPhan = danhSach('SELECT skill_id, part_number FROM parts ORDER BY part_number');
+$tieuDeTrang = 'Thêm đề thi';
+if ($taoBanSao) {
+    $tieuDeTrang = $cheDo === 'tao-theo-mau' ? 'Tạo đề theo mẫu TOEIC' : 'Tạo bản sao đề thi';
+} elseif ($ma) {
+    $tieuDeTrang = $chiXem ? 'Chi tiết đề thi' : 'Sửa đề thi';
+}
+$cacBo = danhSachBoTieuChi();
+$cacPhan = danhSach('SELECT skill_id, skill_code, part_number FROM parts JOIN skills ON skills.id = parts.skill_id ORDER BY part_number');
+foreach ($cacPhan as $i => $muc) {
+    $cacPhan[$i]['ghep_trang'] = ghepCauCungTrang($muc['skill_code'], $muc['part_number']);
+}
 require $thuMucGiaoDien . '/header.php';
 ?>
+<?php if ($taoBanSao) { ?>
+    <p>Đề nguồn: <strong><?= hienThi($tenDeGoc) ?></strong></p>
+    <p><?= $cheDo === 'tao-theo-mau' ? 'Chọn mẫu và bốc đủ câu để lưu đề mới.' : 'Có thể chỉnh tên, thời lượng và nội dung trước khi lưu đề mới.' ?></p>
+<?php } elseif ($ma) { ?>
+    <div class="actions">
+        <a href="?trang=<?= hienThi($trangKho) ?>">← Ngân hàng đề thi</a>
+        <?php if ($mauHienTai !== '') { ?>
+            <a class="nut cancel" href="?trang=<?= hienThi($duongDanGoc) ?>&amp;che_do=sao-chep">Tạo bản sao</a>
+        <?php } else { ?>
+            <a class="nut cancel" href="?trang=<?= hienThi($duongDanGoc) ?>&amp;che_do=tao-theo-mau">Tạo đề theo mẫu TOEIC</a>
+        <?php } ?>
+    </div>
+    <?php if ($chiXem) { ?><p>Đề đã gắn với ca thi và đang ở chế độ xem.</p><?php } ?>
+<?php } ?>
 <form method="post" id="test-editor">
     <?php maBaoVe(); ?>
     <article>
-        <label>Tên đề<input name="ten" value="<?php echo hienThi($de['title']); ?>" maxlength="200" required></label>
-        <h2>Thêm câu hỏi theo kỹ năng</h2>
+        <label>Tên đề<input name="ten" value="<?php echo hienThi($de['title']); ?>" maxlength="200" required <?= $chiXem ? 'readonly' : '' ?>></label>
+        <fieldset class="test-template" <?= $chiXem ? 'hidden' : '' ?>>
+            <legend>Mẫu đề TOEIC</legend>
+            <div class="actions">
+                <label>Cấu hình đề
+                    <select name="mau_de" id="mau-de">
+                        <option value="">Chọn mẫu đề</option>
+                        <option value="lr" <?= $mauHienTai === 'lr' ? 'selected' : '' ?>>Listening + Reading · 200 câu</option>
+                        <option value="sw" <?= $mauHienTai === 'sw' ? 'selected' : '' ?>>Speaking + Writing · 19 câu</option>
+                        <option value="all" <?= $mauHienTai === 'all' ? 'selected' : '' ?>>Toàn bộ 4 kỹ năng · 219 câu</option>
+                    </select>
+                </label>
+                <button type="button" id="boc-de">Tạo đề ngẫu nhiên</button>
+            </div>
+            <p id="trang-thai-de" role="status"></p>
+        </fieldset>
+        <div id="cau-truc-mau"></div>
+        <h2>Thời lượng theo kỹ năng</h2>
         <div class="columns">
         <?php
         $macDinh = ['listening' => 2700, 'reading' => 4500, 'writing' => 3600, 'speaking' => 1200];
         foreach ($cacKyNang as $kyNang) {
             $soGiay = $thoiLuong[$kyNang['id']] ?? $macDinh[$kyNang['skill_code']] ?? '';
             ?>
-            <div>
+            <div data-time-skill="<?= hienThi($kyNang['skill_code']) ?>">
                 <label for="time-<?= $kyNang['id'] ?>"><?= hienThi($kyNang['skill_name']) ?> (giây)</label>
-                <input id="time-<?= $kyNang['id'] ?>" type="number" min="1" name="giay[<?= $kyNang['id'] ?>]" value="<?= $soGiay ?>">
+                <input id="time-<?= $kyNang['id'] ?>" type="number" min="1" name="giay[<?= $kyNang['id'] ?>]" value="<?= $soGiay ?>" <?= $chiXem ? 'readonly' : '' ?>>
                 <button type="button" class="cancel" data-pick-skill="<?= $kyNang['id'] ?>">+ Câu <?= hienThi($kyNang['skill_name']) ?></button>
             </div>
         <?php } ?>
@@ -118,19 +224,26 @@ require $thuMucGiaoDien . '/header.php';
     </article>
     <div class="gv-heading">
         <h2 id="chosen-count" aria-live="polite">Câu hỏi đã chọn</h2>
-        <button type="button" id="open-rubrics" hidden>Gán bộ tiêu chí</button>
+        <?php if (!$chiXem) { ?>
+            <div class="actions">
+                <button type="button" id="open-rubrics" hidden>Gán bộ tiêu chí</button>
+                <button type="button" class="cancel" id="open-preview" disabled>Xem trước cấu trúc</button>
+                <button type="button" class="cancel" id="open-candidate-preview" disabled>Xem như thí sinh</button>
+            </div>
+        <?php } ?>
     </div>
-    <p>Các câu cùng kỹ năng, phần và nhóm được xếp liền nhau theo lần xuất hiện đầu tiên.</p>
     <div id="chosen"></div>
-    <div id="chosen-pages" class="actions"></div>
     <div id="fields"></div>
     <noscript>Hãy bật JavaScript để chọn và lưu câu hỏi.</noscript>
-    <?php if (!$daDung) { ?>
+    <?php if ($taoBanSao) { ?>
+        <button name="thao_tac" value="sao-chep">Lưu thành đề mới</button>
+    <?php } elseif (!$chiXem) { ?>
         <button name="thao_tac" value="luu">Lưu đề thi</button>
         <?php if ($ma) { nutXoa(); } ?>
-    <?php } else { ?><p>Đề đã gắn với ca thi. Mọi thay đổi cần lưu thành đề mới.</p><?php } ?>
-    <?php if ($ma) { ?><button name="thao_tac" value="sao-chep">Lưu thành đề mới</button><?php } ?>
-    <a class="nut cancel" href="?trang=de-thi">Hủy</a>
+    <?php } ?>
+    <?php if (!$chiXem) { ?>
+        <a class="nut cancel" href="?trang=<?= hienThi($taoBanSao ? $duongDanGoc : $trangKho) ?>">Hủy</a>
+    <?php } ?>
 </form>
 <dialog id="picker" aria-labelledby="picker-heading">
     <div class="gv-heading">
@@ -150,6 +263,27 @@ require $thuMucGiaoDien . '/header.php';
     <div id="results" aria-live="polite"></div>
     <div id="result-pages" class="actions"></div>
 </dialog>
+<?php if (!$chiXem) { ?>
+<dialog id="test-preview" aria-labelledby="preview-heading">
+    <div class="gv-heading">
+        <h2 id="preview-heading">Xem trước cấu trúc đề</h2>
+        <button type="button" class="cancel" id="close-preview">Đóng</button>
+    </div>
+    <div id="preview-content"></div>
+</dialog>
+<dialog id="candidate-preview" aria-labelledby="candidate-preview-heading">
+    <div class="gv-heading">
+        <h2 id="candidate-preview-heading">Xem như thí sinh</h2>
+        <button type="button" class="cancel" id="close-candidate-preview">Đóng</button>
+    </div>
+    <div class="actions">
+        <button type="button" class="cancel" id="preview-previous">Trước</button>
+        <p id="preview-position" role="status"></p>
+        <button type="button" class="cancel" id="preview-next">Sau</button>
+    </div>
+    <iframe id="preview-page" title="Câu hỏi trong phòng thi"></iframe>
+</dialog>
+<?php } ?>
 <dialog id="rubrics" aria-labelledby="rubrics-heading">
     <div class="gv-heading">
         <h2 id="rubrics-heading">Gán bộ tiêu chí cho câu hỏi</h2>
@@ -165,5 +299,5 @@ require $thuMucGiaoDien . '/header.php';
     </div>
     <p role="status" id="rubrics-status" hidden></p>
 </dialog>
-<script type="application/json" id="test-data"><?= json_encode([$cauDaChon, $cacBo, array_column($cacKyNang, 'skill_name', 'id'), $cacPhan], JSON_HEX_TAG) ?></script>
+<script type="application/json" id="test-data"><?= json_encode([$cauDaChon, $cacBo, array_column($cacKyNang, 'skill_name', 'id'), $cacPhan, cauTrucMauDe(), kyNangTheoMau(), $ma > 0 && !$taoBanSao, $chiXem], JSON_HEX_TAG) ?></script>
 <script src="templates/assets/js/soan-de.js" defer></script>

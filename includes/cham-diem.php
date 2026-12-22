@@ -1,10 +1,71 @@
 <?php
+function tuKhoaCham()
+{
+    return mb_substr(docChu($_GET, 'q'), 0, 150);
+}
+
+function cacTrangThaiCham()
+{
+    return [
+        'cho-cham' => 'Cần chấm',
+        'cho-cong-bo' => 'Chờ công bố',
+        'da-cong-bo' => 'Đã công bố'
+    ];
+}
+
+function locTrangThaiCham()
+{
+    $trangThai = docChu($_GET, 'trang_thai');
+    if (isset(cacTrangThaiCham()[$trangThai])) {
+        return $trangThai;
+    }
+    return '';
+}
+
+function trangThaiDiem($diem)
+{
+    if ($diem['status'] !== 'final') {
+        return 'cho-cham';
+    }
+    if (!$diem['published_at']) {
+        return 'cho-cong-bo';
+    }
+    return 'da-cong-bo';
+}
+
 // Giữ lịch sử. Chỉ lấy lần chấm mới nhất để tổng hợp và hiển thị.
 function phieuMoiNhat($maCau)
 {
     return motDong('SELECT attempt_item_grades.*, full_name FROM attempt_item_grades
         JOIN users ON users.id = grader_id WHERE submission_item_id = ?
         ORDER BY graded_at DESC, attempt_item_grades.id DESC LIMIT 1', [$maCau]);
+}
+
+function cacPhieuCuaBai($maBai)
+{
+    $cacPhieu = danhSach('SELECT p.*, u.full_name FROM attempt_item_grades p
+        JOIN submission_items c ON c.id = p.submission_item_id
+        JOIN users u ON u.id = p.grader_id WHERE c.submission_id = ?
+        ORDER BY p.graded_at DESC, p.id DESC', [$maBai]);
+    $theoCau = [];
+    foreach ($cacPhieu as $phieu) {
+        $theoCau[$phieu['submission_item_id']][] = $phieu;
+    }
+    return $theoCau;
+}
+
+function chiTietPhieuCuaBai($maBai)
+{
+    $cacMuc = danhSach('SELECT d.*, c.name, c.max_score FROM grade_details d
+        JOIN criteria c ON c.id = d.criterion_id
+        JOIN attempt_item_grades p ON p.id = d.item_grade_id
+        JOIN submission_items i ON i.id = p.submission_item_id
+        WHERE i.submission_id = ? ORDER BY c.position', [$maBai]);
+    $theoPhieu = [];
+    foreach ($cacMuc as $muc) {
+        $theoPhieu[$muc['item_grade_id']][$muc['criterion_id']] = $muc;
+    }
+    return $theoPhieu;
 }
 
 function daTraLoi($cau)
