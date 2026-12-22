@@ -15,7 +15,7 @@ $trangChu = true;
 </head>
 <body class="workspace">
 <!-- Thanh điều hướng dùng chung -->
-<?php require __DIR__ . '/menu.php'; ?>
+<?php require __DIR__ . '/templates/layouts/menu.php'; ?>
 
 <main class="content home">
     <!-- Giới thiệu hệ thống -->

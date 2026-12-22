@@ -17,7 +17,7 @@ require $thuMucGiaoDien . '/header.php';
 <tr><th>Ca thi</th><th>Kỳ thi</th><th>Thời gian</th><th>Tổng</th><th>Đã nộp</th><th>Chờ chấm</th><th>Đã chấm</th></tr>
 <?php foreach ($cacCa as $ca) { ?>
 <tr>
-    <td><a href="?trang=theo-doi&id=<?= $ca['id'] ?>"><?= hienThi($ca['name']) ?></a><small><?= hienThi($ca['room']) ?></small></td>
+    <td><?= hienThi($ca['name']) ?><small><?= hienThi($ca['room']) ?></small></td>
     <td><?= hienThi($ca['title']) ?><?= $ca['grader_id'] ? '<small>Được giao chấm</small>' : '' ?></td>
     <td><?= gioVietNam($ca['start_join_time'], 'H:i d/m/Y') ?><br>→ <?= gioVietNam($ca['end_join_time'], 'H:i d/m/Y') ?></td>
     <td><?= (int)$ca['tong'] ?></td><td><?= (int)$ca['nop'] ?></td><td><?= (int)$ca['cho_cham'] ?></td><td><?= $ca['nop'] - $ca['cho_cham'] ?></td>

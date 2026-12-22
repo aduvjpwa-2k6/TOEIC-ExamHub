@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/functions.php';
-require_once __DIR__ . '/../tai_khoan.php';
+require_once __DIR__ . '/vai-tro.php';
 if (!session_start()) {
     exit('Không mở được phiên. Kiểm tra session.save_path trong php.ini.');
 }

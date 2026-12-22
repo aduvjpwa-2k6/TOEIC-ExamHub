@@ -30,7 +30,6 @@ $iconAdmin = !empty($laAdmin) ? [
                     'tieu-chi' => ['Tiêu chí chấm', 'M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13']
                 ],
                 'Kết quả' => [
-                    'bai-thi' => ['Bài thi', 'M8 4H4v18h16V4h-4M8 2h8v5H8zM8 12h8m-8 5h8'],
                     'cham-bai' => ['Chấm bài', 'M3 3h18v18H3zM7 12l4 4 6-8']
                 ]
             ];
@@ -38,7 +37,7 @@ $iconAdmin = !empty($laAdmin) ? [
                 <strong class="caption"><?= $nhan ?></strong>
                 <?php foreach ($cacMuc as $muc => [$tenMuc, $icon]) { ?>
                     <a href="dashboard.php?trang=<?= $muc ?>" title="<?= $tenMuc ?>" aria-label="<?= $tenMuc ?>"
-                        <?= ($trang === $muc || ($trang === 'theo-doi' && $muc === 'bai-thi')) ? 'aria-current="page"' : '' ?>>
+                        <?= $trang === $muc ? 'aria-current="page"' : '' ?>>
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="<?= $icon ?>"/></svg>
                         <span class="caption"><?= $tenMuc ?></span>
                     </a>

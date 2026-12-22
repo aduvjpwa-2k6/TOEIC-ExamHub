@@ -19,7 +19,7 @@ $tieuDeTrang = $tieuDeTrang ?? $tenTrang[$trang];
     <?php } ?>
 </head>
 <body class="workspace">
-<?php require __DIR__ . '/../../menu.php'; ?>
+<?php require __DIR__ . '/menu.php'; ?>
 <main class="content quan-ly<?php if ($trang === 'ky-thi-cua-toi') { echo ' exam-list'; } if ($trang === 'ket-qua') { echo ' ket-qua-thi'; } ?>">
 <?php if ($laGiangVien) { ?>
 <div class="gv-heading">
