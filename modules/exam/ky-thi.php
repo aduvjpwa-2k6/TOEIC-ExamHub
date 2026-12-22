@@ -20,43 +20,43 @@ if ($guiBieuMau) {
     }
     daLuu($trang, 'Đã cập nhật kỳ thi.');
 }
-$cacKy = danhSach('SELECT * FROM exams WHERE created_by = ? ORDER BY id DESC', [$maNguoiDung]);
-$phanCong = danhSach('SELECT exam_sessions.*, exams.title FROM exam_session_grader
-    JOIN exam_sessions ON exam_session_id = exam_sessions.id JOIN exams ON exams.id = exam_id
-    WHERE grader_id = ? ORDER BY start_join_time DESC', [$maNguoiDung]);
+if (!$ma && !$themMoi) {
+    $nutThem = 'Thêm kỳ thi';
+    $cacKy = danhSach("SELECT e.*, (SELECT COUNT(*) FROM exam_sessions WHERE exam_id=e.id) so_ca,
+        EXISTS(SELECT 1 FROM exam_sessions WHERE exam_id=e.id AND published_at IS NOT NULL) cong_bo,
+        (SELECT GROUP_CONCAT(DISTINCT CONCAT(k.skill_name, ' ', ROUND(ts.limit_time/60, 2)+0) ORDER BY k.id SEPARATOR ' · ')
+         FROM exam_sessions c JOIN session_tests st ON st.session_id=c.id
+         JOIN test_skills ts ON ts.test_id=st.test_id JOIN skills k ON k.id=ts.skill_id
+         WHERE c.exam_id=e.id) thoi_luong
+        FROM exams e WHERE created_by=? ORDER BY id DESC", [$maNguoiDung]);
+    require $thuMucGiaoDien . '/header.php';
+    ?>
+    <div class="sheet"><table>
+        <tr><th>Tên kỳ thi</th><th>Thời lượng theo đề (phút)</th><th>Số ca</th><th>Trạng thái</th><th></th></tr>
+        <?php foreach ($cacKy as $dong) { ?>
+        <tr>
+            <td><b><?= hienThi($dong['title']) ?></b><small><?= hienThi($dong['description']) ?></small></td>
+            <td><?= hienThi($dong['thoi_luong'] ?? 'Chưa gắn đề') ?></td>
+            <td><?= $dong['so_ca'] ?></td>
+            <td><?= $dong['cong_bo'] ? 'Đã có ca công bố' : ($dong['so_ca'] ? 'Nháp' : 'Chưa có ca') ?></td>
+            <td><div class="actions"><a href="?trang=quan-ly-ky-thi&id=<?= $dong['id'] ?>">Sửa</a>
+            <a href="?trang=ca-thi&ky=<?= $dong['id'] ?>">Thêm ca</a></div></td>
+        </tr>
+        <?php } ?>
+    </table></div>
+    <?php if (!$cacKy) { ?><p>Bạn chưa tạo kỳ thi nào.</p><?php }
+    return;
+}
+$tieuDeTrang = $ma ? 'Sửa kỳ thi' : 'Thêm kỳ thi';
 require $thuMucGiaoDien . '/header.php';
 ?>
-<p>Chuẩn bị <a href="?trang=cau-hoi">câu hỏi</a>, <a href="?trang=tieu-chi">tiêu chí</a> và <a href="?trang=de-thi">đề thi</a> trước khi thêm ca.</p>
-<article>
+<article class="editor">
     <form method="post">
         <?php maBaoVe(); ?>
-        <label>Tên kỳ thi<input name="ten" value="<?php echo hienThi($ky['title']); ?>" maxlength="200" required></label>
-        <label>Mô tả<textarea name="mo_ta"><?php echo hienThi($ky['description']); ?></textarea></label>
-        <?php if ($ma) { ?>
-            <button>Lưu thay đổi</button><?php nutXoa(); ?><a href="?trang=quan-ly-ky-thi">Hủy</a>
-        <?php } else { ?><button>Tạo kỳ thi</button><?php } ?>
+        <label>Tên kỳ thi<input name="ten" value="<?= hienThi($ky['title']) ?>" maxlength="200" required></label>
+        <label>Mô tả<textarea name="mo_ta"><?= hienThi($ky['description']) ?></textarea></label>
+        <p>Thời lượng từng kỹ năng được thiết lập trong <a href="?trang=de-thi">ngân hàng đề thi</a>.</p>
+        <button>Lưu</button> <a class="nut cancel" href="?trang=quan-ly-ky-thi">Hủy</a>
+        <?php if ($ma) { nutXoa(); } ?>
     </form>
 </article>
-<h2>Kỳ thi của tôi</h2>
-<?php if (!$cacKy) { echo '<p>Bạn chưa tạo kỳ thi nào.</p>'; }
-foreach ($cacKy as $ky) {
-    $cacCa = danhSach('SELECT * FROM exam_sessions WHERE exam_id = ? ORDER BY start_join_time', [$ky['id']]); ?>
-    <article>
-        <h2><?php echo hienThi($ky['title']); ?></h2>
-        <p><?php echo hienThi($ky['description']); ?></p>
-        <a class="nut" href="?trang=ca-thi&ky=<?php echo $ky['id']; ?>">Thêm ca thi</a>
-        <a href="?trang=quan-ly-ky-thi&id=<?php echo $ky['id']; ?>">Sửa kỳ thi</a>
-        <?php foreach ($cacCa as $ca) { ?>
-            <p><b><?php echo hienThi($ca['name']); ?></b> · <?php echo gioVietNam($ca['start_join_time']); ?> ·
-                <?php if ($ca['published_at']) { echo 'Đã công bố'; } else { echo 'Bản nháp'; } ?>
-                · <a href="?trang=ca-thi&id=<?php echo $ca['id']; ?>">Cấu hình</a>
-                · <a href="?trang=theo-doi&id=<?php echo $ca['id']; ?>">Theo dõi</a>
-            </p>
-        <?php } ?>
-    </article>
-<?php } ?>
-<h2>Ca được giao chấm</h2>
-<?php if (!$phanCong) { echo '<p>Chưa có ca được giao chấm.</p>'; }
-foreach ($phanCong as $ca) { ?>
-    <p><a href="?trang=theo-doi&id=<?php echo $ca['id']; ?>"><?php echo hienThi($ca['title']); ?> · <?php echo hienThi($ca['name']); ?></a> · <?php echo gioVietNam($ca['start_join_time']); ?></p>
-<?php } ?>

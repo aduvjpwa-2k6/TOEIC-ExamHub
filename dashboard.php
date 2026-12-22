@@ -17,6 +17,8 @@ if (!in_array($trang, $trangChoPhep, true)) {
 }
 
 $tepTrang = [
+    'tong-quan' => 'exam/tong-quan.php',
+    'bai-thi' => 'exam/bai-thi.php',
     'quan-ly-tai-khoan' => 'auth/tai-khoan.php',
     'ho-so' => 'auth/ho-so.php',
     'cau-hoi' => 'question/cau-hoi.php',
@@ -27,10 +29,11 @@ $tepTrang = [
     'theo-doi' => 'exam/theo-doi.php',
     'ky-thi-cua-toi' => 'submissions/lich-thi.php',
     'lam-bai' => 'submissions/lam-bai.php',
-    'cham-bai' => 'submissions/cham-bai.php',
+    'cham-bai' => $ma ? 'submissions/cham-bai.php' : 'exam/bai-thi.php',
     'ket-qua' => 'submissions/ket-qua.php'
 ];
 
+$themMoi = docChu($_GET, 'che_do') === 'them';
 $thaoTac = docChu($_POST, 'thao_tac');
 $thuMucGiaoDien = __DIR__ . '/templates/layouts';
 $daMoTrang = false;

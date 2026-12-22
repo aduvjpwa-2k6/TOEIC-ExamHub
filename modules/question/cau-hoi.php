@@ -100,21 +100,13 @@ if ($guiBieuMau) {
 }
 
 $cacPhan = danhSach('SELECT parts.*, skill_name FROM parts JOIN skills ON skills.id = skill_id ORDER BY skill_id, part_number');
-$cacNhom = danhSach('SELECT question_groups.*, skill_name, part_number FROM question_groups
+if ($ma || $themMoi) {
+    $tieuDeTrang = $ma ? 'Chi tiết câu hỏi' : 'Soạn câu hỏi';
+    $cacNhom = danhSach('SELECT question_groups.*, skill_name, part_number FROM question_groups
                      JOIN parts ON parts.id = part_id JOIN skills ON skills.id = skill_id ORDER BY question_groups.id DESC');
-$tuKhoa = docChu($_GET, 'tu_khoa');
-$locPhan = (int) docChu($_GET, 'phan');
-$locKyNang = (int) docChu($_GET, 'ky_nang');
-$soTrang = max(1, (int) docChu($_GET, 'so_trang'));
-$mau = '%' . $tuKhoa . '%';
-$danhSachCau = danhSach($loaiCau . ' WHERE (? = 0 OR part_id = ?) AND (? = 0 OR skill_id = ?)
-    AND (? = "" OR question_text LIKE ? OR passage_text LIKE ?) ORDER BY questions.id DESC LIMIT 11 OFFSET ?',
-    [$locPhan, $locPhan, $locKyNang, $locKyNang, $tuKhoa, $mau, $mau, ($soTrang - 1) * 10]);
-require $thuMucGiaoDien . '/header.php';
+    require $thuMucGiaoDien . '/header.php';
 ?>
-<article>
-<details <?php if ($ma) { echo 'open'; } ?>>
-    <summary>Soạn câu hỏi</summary>
+<article class="editor wide">
     <form method="post" enctype="multipart/form-data">
         <?php maBaoVe(); ?>
         <label>Nhóm ngữ liệu
@@ -163,13 +155,27 @@ require $thuMucGiaoDien . '/header.php';
             <button name="thao_tac" value="luu">Lưu câu hỏi</button>
             <?php if ($ma) { nutXoa(); } ?>
         <?php } else { ?><p>Câu đã có trong đề. Bạn có thể tạo một câu thay thế.</p><?php } ?>
-        <?php if ($ma) { ?><button name="thao_tac" value="sao-chep">Lưu thành câu mới</button><a href="?trang=cau-hoi">Hủy</a><?php } ?>
+        <?php if ($ma) { ?><button name="thao_tac" value="sao-chep">Lưu thành câu mới</button><?php } ?>
+        <a class="nut cancel" href="?trang=cau-hoi">Hủy</a>
     </form>
-</details>
 </article>
-<form method="get">
+<?php
+    return;
+}
+$nutThem = 'Soạn câu hỏi';
+$tuKhoa = docChu($_GET, 'tu_khoa');
+$locPhan = (int) docChu($_GET, 'phan');
+$locKyNang = (int) docChu($_GET, 'ky_nang');
+$soTrang = max(1, (int) docChu($_GET, 'so_trang'));
+$mau = '%' . $tuKhoa . '%';
+$danhSachCau = danhSach($loaiCau . ' WHERE (? = 0 OR part_id = ?) AND (? = 0 OR skill_id = ?)
+    AND (? = "" OR question_text LIKE ? OR passage_text LIKE ?) ORDER BY questions.id DESC LIMIT 11 OFFSET ?',
+    [$locPhan, $locPhan, $locKyNang, $locKyNang, $tuKhoa, $mau, $mau, ($soTrang - 1) * 10]);
+require $thuMucGiaoDien . '/header.php';
+?>
+<form method="get" class="filters">
     <input type="hidden" name="trang" value="cau-hoi">
-    <div class="columns">
+
         <label>Từ khóa<input name="tu_khoa" value="<?php echo hienThi($tuKhoa); ?>"></label>
         <label>Kỹ năng<select name="ky_nang"><option value="0">Tất cả</option>
         <?php foreach (danhSach('SELECT * FROM skills') as $kyNang) { ?>
@@ -183,18 +189,22 @@ require $thuMucGiaoDien . '/header.php';
             </option>
         <?php } ?>
         </select></label>
-    </div>
-    <button>Tìm câu hỏi</button>
+    <button>Tìm kiếm</button><a href="?trang=cau-hoi">Đặt lại</a>
 </form>
 <?php
 if (!$danhSachCau) {
     echo '<p>Không tìm thấy câu hỏi.</p>';
 }
-foreach (array_slice($danhSachCau, 0, 10) as $cau) { ?>
-    <article>
-        <b><?php echo $cau['skill_name']; ?> phần <?php echo $cau['part_number']; ?> · Nhóm <?php echo $cau['question_group_id']; ?> · Câu <?php echo $cau['id']; ?></b>
+?>
+<div class="sheet"><table>
+<tr><th>Mã</th><th>Kỹ năng / Phần</th><th>Câu hỏi</th><th></th></tr>
+<?php foreach (array_slice($danhSachCau, 0, 10) as $cau) { ?>
+    <tr>
+        <td>#<?= $cau['id'] ?></td>
+        <td><?= hienThi($cau['skill_name']) ?> · Phần <?= $cau['part_number'] ?><small>Nhóm <?= $cau['question_group_id'] ?></small></td>
+        <td><details><summary><?= hienThi(mb_strimwidth($cau['question_text'] ?: 'Nghe đoạn ghi âm', 0, 110, '…')) ?></summary>
         <?php hienNguLieu($cau); ?>
-        <h3><?php echo hienThi($cau['question_text']); ?></h3>
+        <p><?= hienThi($cau['question_text']) ?></p>
         <?php if (tracNghiem($cau['skill_code'])) {
             $phuongAn = layPhuongAn($cau['id']);
             foreach ($phuongAn['lua_chon'] as $chu => $noiDung) {
@@ -204,11 +214,17 @@ foreach (array_slice($danhSachCau, 0, 10) as $cau) { ?>
             }
         } ?>
         <p><?php echo hienThi($cau['explanation']); ?></p>
-        <?php if ($cau['created_by'] == $maNguoiDung) { ?>
-            <a href="?trang=cau-hoi&id=<?php echo $cau['id']; ?>">Sửa hoặc tạo câu thay thế</a>
+        </details></td>
+        <td><?php if ($cau['created_by'] == $maNguoiDung) { ?>
+            <a href="?trang=cau-hoi&id=<?php echo $cau['id']; ?>">Chi tiết</a>
         <?php } ?>
-    </article>
-<?php }
+        </td>
+    </tr>
+<?php } ?>
+</table></div>
+<div class="actions"><span>Trang <?= $soTrang ?></span>
+<?php
 $duongDan = '?trang=cau-hoi&phan=' . $locPhan . '&ky_nang=' . $locKyNang . '&tu_khoa=' . urlencode($tuKhoa) . '&so_trang=';
 if ($soTrang > 1) { ?><a href="<?php echo $duongDan . ($soTrang - 1); ?>">Trang trước</a><?php }
 if (count($danhSachCau) > 10) { ?><a href="<?php echo $duongDan . ($soTrang + 1); ?>">Trang sau</a><?php } ?>
+</div>

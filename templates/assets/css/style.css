@@ -215,7 +215,15 @@ article ol { padding-left: 24px; line-height: 1.9; }
 }
 .account { margin-top: auto; border-top: 1px solid #2c3e5d; padding: 10px; }
 .account small { display: block; color: #b5caea; }
-.account div { padding: 0 14px 14px; }
+.account .profile-link {
+    background: transparent;
+    margin-bottom: 8px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+.account .profile-link[aria-current] { background: #233a64; }
+.account .profile-link svg { display: none; }
+.menu-collapsed .profile-link svg { display: block; }
 .account button, .account a { background: #263b61; }
 .rail nav a:hover, .account a:hover, .account button:hover, #menu-toggle:hover { background: #2b426b; }
 .rail nav a[aria-current] { position: relative; background: #233a64; }
@@ -260,7 +268,7 @@ tbody tr:last-child td { border: 0; }
     .rail nav strong { display: none; }
     .rail nav a { padding: 8px 12px; gap: 8px; }
     .account { display: flex; align-items: center; padding: 8px; }
-    .account div { padding-bottom: 0; }
+    .account .profile-link { max-width: 55%; margin-bottom: 0; }
     .account form { margin-left: auto; }
     .menu-collapsed .rail { flex-direction: row; flex-wrap: wrap; align-items: center; }
     .menu-collapsed .rail-header, .menu-collapsed .account { padding: 4px; border: 0; }
@@ -447,6 +455,98 @@ tbody tr:last-child td { border: 0; }
     .rail nav, .rail .account { display: flex; flex-direction: row; flex-wrap: wrap; padding: 4px 10px; align-items: center; }
     .workspace.menu-collapsed nav, .workspace.menu-collapsed .account { display: none; }
     .rail .brand .caption { display: inline; }
-    .account div { padding-bottom: 0; }
     .quan-ly article { padding: 16px; }
 }
+
+/* Kỳ thi của tôi */
+.exam-list {
+    max-width: 1580px;
+    padding: 34px clamp(18px, 5vw, 100px) 60px;
+    font: 16px/1.55 "Segoe UI", sans-serif;
+}
+.exam-list h1 { font-size: clamp(25px, 2vw, 30px); letter-spacing: -.015em; }
+.exam-list .exam-card {
+    container-type: inline-size;
+    margin: 0 0 18px;
+    padding: 32px 22px;
+    border-color: #dce4f3;
+    box-shadow: 0 1px 3px #17254308;
+}
+.exam-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px 18px;
+    flex-wrap: wrap;
+}
+.exam-card .exam-heading h2 { margin: 0; font-size: 22px; line-height: 1.35; }
+.exam-status {
+    border-radius: 20px;
+    padding: 3px 11px;
+    font-size: 14px;
+    font-weight: 600;
+    background: #e8efff;
+    color: #254aa2;
+}
+.exam-status.finished { color: #925100; background: #fff1d6; }
+.exam-status.open, .exam-status.doing { color: #096342; background: #ddf7ec; }
+.exam-status.closed { color: #52617a; background: #edf0f6; }
+.exam-card .exam-description { color: #607393; margin: 24px 0 0; }
+.exam-info {
+    display: grid;
+    grid-template-columns: 10% 22% max-content minmax(0, 1fr);
+    gap: 10px 2%;
+    margin: 22px 0 10px;
+}
+.exam-info dt { color: #60708b; font-weight: 600; }
+.exam-info dd { margin: 0; }
+.exam-info code { color: #5926db; font: 700 1em Consolas, monospace; }
+.exam-card .nut, .exam-card button {
+    margin: 12px 0 0;
+    padding: 10px 20px;
+    font-size: 16px;
+    background: #2555dc;
+    font-weight: 600;
+}
+@container (max-width: 880px) {
+    .exam-info { grid-template-columns: minmax(110px, 28%) 1fr; gap: 8px 16px; }
+}
+@container (max-width: 460px) {
+    .exam-card .exam-heading h2 { font-size: 20px; }
+    .exam-info { grid-template-columns: 1fr; gap: 0; margin-top: 16px; }
+    .exam-info dt { font-size: 14px; }
+    .exam-info dd { margin-bottom: 8px; }
+    .exam-card .exam-description { margin-top: 16px; }
+}
+@media (max-width: 760px) {
+    .exam-list { padding: 22px 14px; }
+    .exam-list .exam-card { padding: 20px 16px; }
+}
+
+.quan-ly.ket-qua-thi { font-family: Arial, sans-serif; }
+
+.quan-ly article.profile-card {
+    width: min(100%, 775px);
+    margin: 6px 0 0;
+    border-color: #dce4f3;
+    box-shadow: 0 2px 4px #142d5608;
+}
+.profile-card form { display: grid; gap: 16px; }
+.quan-ly .profile-card label { margin: 0; font-size: 17px; font-weight: 500; }
+.quan-ly .profile-card input {
+    min-height: 52px;
+    background: white;
+    border-color: #c8d3eb;
+    border-radius: 10px;
+    padding: 11px 14px;
+}
+.profile-card input[readonly] { color: #52617a; }
+.quan-ly .profile-card button {
+    justify-self: start;
+    margin: 0;
+    background: #2555dc;
+    padding: 12px 22px;
+    font-size: 17px;
+    border-radius: 11px;
+}
+.quan-ly .profile-card button:hover { background: #183fae; }

@@ -1,12 +1,14 @@
 # TOEIC ExamHub
 
+**Bắt đầu tại [HUONG-DAN-PHONG-THI.md](HUONG-DAN-PHONG-THI.md)** để chạy phòng thi mới, xem cách tích hợp vào nhánh hiện tại và đọc ví dụ PHP. Để có đề 219 câu, nhập thêm de-219-cau.sql sau database.sql và du-lieu-mau.sql trong CSDL thử mới.
+
 Ứng dụng thi thử tiếng Anh bốn kỹ năng, viết bằng PHP thuần và MySQL. Mã nguồn dùng tên biến tiếng Việt. JavaScript hỗ trợ đồng hồ đếm ngược, tự lưu, ghi âm, thu gọn trình đơn và hiện mật khẩu.
 
 ## 1. Chạy lần đầu trên Laragon
 
 1. Đặt dự án tại `C:\laragon\www\TOEIC-ExamHub`. Bật Apache và MySQL trong Laragon. Bản đã thử dùng PHP 8.1.10 và MySQL 8.0.30. PHP cần có mysqli, mysqlnd, mbstring và fileinfo.
 2. Mở HeidiSQL hoặc phpMyAdmin. Tạo cơ sở dữ liệu trống tên `toeic_examhub` với bộ ký tự utf8mb4. Chọn đúng cơ sở dữ liệu này trước khi nhập.
-3. Nhập **database.sql** trước để tạo 25 bảng và danh mục phần thi. Sau đó nhập **du-lieu-mau.sql** một lần để có tài khoản, đề và ca mẫu. Dùng cơ sở dữ liệu mới vì tệp mẫu đặt sẵn các mã số.
+3. Nhập **database.sql** trước để tạo 25 bảng và danh mục phần thi. Tiếp theo, nhập **du-lieu-mau.sql** để tạo tài khoản và **de-219-cau.sql** để tạo đề và ca thi mẫu. Mỗi tệp chỉ nhập một lần. Dùng cơ sở dữ liệu mới vì tệp mẫu đặt sẵn các mã số.
 4. Mở **config.local.php** bên cạnh config.php và điền đúng tài khoản MySQL của máy. Nếu chưa có tệp này, tạo tệp với nội dung bên dưới. Mật khẩu MySQL khác với mật khẩu đăng nhập trang web.
 5. Mở [trang chủ](http://localhost/TOEIC-ExamHub/) hoặc [đăng nhập](http://localhost/TOEIC-ExamHub/login.php). Nếu dùng tên thư mục khác, đổi phần tương ứng trong địa chỉ.
 
@@ -21,7 +23,7 @@ $tenCoSoDuLieu = 'toeic_examhub';
 
 Tệp config.local.php ghi đè thiết lập mặc định trong config.php và được loại khỏi Git. Nếu báo chưa kết nối, kiểm tra tên cơ sở dữ liệu, cổng và mật khẩu. Nếu báo thiếu bảng users, kiểm tra bạn đã nhập database.sql vào đúng cơ sở dữ liệu chưa.
 
-## 2. Thử nhanh với đề 5 câu
+## 2. Thử TOEIC · Practice Test 01 (219 câu)
 
 Ba tài khoản mẫu dùng chung mật khẩu `Toeic123!`. Chỉ dùng các tài khoản này để học trên máy cá nhân. Đổi mật khẩu hoặc bỏ dữ liệu mẫu trước khi cho người khác truy cập.
 
@@ -31,10 +33,10 @@ Ba tài khoản mẫu dùng chung mật khẩu `Toeic123!`. Chỉ dùng các tà
 | giangvien | Giảng viên | Vào Quản lý kỳ thi, chọn Theo dõi để chấm |
 | admin | Quản trị viên | Tạo tài khoản, đặt lại mật khẩu, khóa hoặc mở khóa |
 
-1. Đăng nhập bằng `thisinh`. Ca mẫu nhận lượt mới trong 7 ngày kể từ khi nhập dữ liệu. Mỗi thí sinh được bắt đầu một lần trong mỗi ca.
-2. Làm Nghe, Đọc, Viết, Nói. Chọn **Kết thúc kỹ năng** để chuyển phần. Nút **Nộp toàn bài** đóng cả các phần chưa làm. Bấm tải lại khi đang làm để kiểm tra đáp án đã lưu và thời gian còn lại.
-3. Ở phần Nói, dùng Chrome hoặc Edge trên localhost hoặc HTTPS. Cho phép micro, bấm bắt đầu ghi, dừng và đợi thông báo đã lưu. Bản ghi WebM tối đa 2 MB. Nếu bỏ trống câu, giảng viên vẫn cần lưu phiếu 0 điểm.
-4. Đăng xuất rồi vào `giangvien`. Chọn **Theo dõi → Xem bài và chấm**. Chấm câu Viết theo hai tiêu chí và câu Nói theo điểm chung. Lưu phiếu từng câu, ghi nhận xét rồi công bố từng kỹ năng.
+1. Đăng nhập bằng `thisinh`. Ca mẫu nhận lượt mới trong 30 ngày kể từ khi nhập dữ liệu. Mỗi thí sinh được bắt đầu một lần trong mỗi ca.
+2. Làm Nghe, Đọc, Nói, Viết. Chọn **Finish** kèm tên kỹ năng để chuyển phần. **Submit test** nộp bài ở phần cuối. **End the entire test early** cho phép nộp toàn bài sớm. Bấm tải lại khi đang làm để kiểm tra đáp án đã lưu và thời gian còn lại.
+3. Ở phần Nói, dùng Chrome hoặc Edge trên localhost hoặc HTTPS. Cho phép micro, bấm Start task, chờ đếm ngược, nói rồi bấm Stop and save hoặc chờ tự dừng. Đợi thông báo đã lưu. Bản ghi WebM tối đa 2 MB. Nếu bỏ trống câu, giảng viên vẫn cần lưu phiếu 0 điểm.
+4. Đăng xuất rồi vào `giangvien`. Chọn **Theo dõi → Xem bài và chấm**. Chấm từng câu Nói và Viết theo thang điểm của câu. Lưu phiếu từng câu, ghi nhận xét rồi công bố từng kỹ năng.
 5. Quay lại `thisinh` để mở kết quả và nghe lại bài Nói. Trước khi công bố, điểm và nhận xét Viết, Nói được ẩn. Muốn thử lại, tạo một ca mới và phân công lại thí sinh.
 
 ## 3. Tạo một ca từ đầu
@@ -81,6 +83,6 @@ Khi gửi biểu mẫu, dashboard.php bắt đầu một giao dịch. Ví dụ, 
 - Mã A, B, C, D được ghi ở đầu question_options.option_text, ví dụ `B. Four`. answers.chosen_option chỉ lưu chữ B. Hãy giữ quy ước này khi thêm câu bằng SQL.
 - answers.audio_asset_id là mã số trong tên tệp `<mã>.webm`. Ứng dụng tạo thư mục riêng `C:\laragon\toeic-ghi-am` theo cấu trúc Laragon mặc định. PHP cần quyền ghi thư mục này. Có thể đặt lại biến `$thuMucGhiAm` trong config.local.php. Luôn để thư mục bên ngoài thư mục web và sao lưu cùng cơ sở dữ liệu.
 - Mỗi lượt có một kết quả hiện hành cho mỗi kỹ năng. Trước công bố, hệ thống lấy phiếu mới nhất cho từng câu và giữ các phiếu cũ. Sau công bố, điểm bị khóa.
-- Nghe và Đọc hiện số câu đúng ngay khi chốt bài. Đáp án và lời giải chỉ mở khi ca ngừng nhận lượt mới và mọi lượt đã chốt. Trong ca mẫu, thời điểm này sớm nhất là 7 ngày sau khi nhập. Để thử nhanh, tạo ca mới có khoảng nhận lượt ngắn.
+- Nghe và Đọc hiện số câu đúng ngay khi chốt bài. Đáp án và lời giải chỉ mở khi ca ngừng nhận lượt mới và mọi lượt đã chốt. Trong ca mẫu, thời điểm này sớm nhất là 30 ngày sau khi nhập. Để thử nhanh, tạo ca mới có khoảng nhận lượt ngắn.
 - Chưa có bảng quy đổi chính thức. Hệ thống hiển thị điểm thô từng kỹ năng. Đây là ứng dụng thi theo ca, chưa có luyện tập độc lập theo phần.
 - Nếu ngân hàng câu hỏi lớn và biểu mẫu vượt giới hạn, tăng max_input_vars trong php.ini rồi khởi động lại Apache. Ví dụ một đề 200 câu có thể dùng thiết lập mặc định khi ngân hàng chỉ chứa các câu của đề đó.
