@@ -1,18 +1,24 @@
 <?php
-// Tên đăng nhập là khóa của mảng. Mỗi tài khoản có một vai trò và trạng thái khóa.
-$taiKhoan = [
-    'admin' => ['vai_tro' => 'admin', 'bi_khoa' => false],
-    'giangvien' => ['vai_tro' => 'giangvien', 'bi_khoa' => false],
-    'thisinh' => ['vai_tro' => 'thisinh', 'bi_khoa' => false],
+$tenVaiTro = ['admin' => 'Quản trị viên', 'lecturer' => 'Giảng viên', 'candidate' => 'Thí sinh'];
+
+// Chỉ cho mở những trang có trong danh sách của vai trò hiện tại.
+$trangTheoVaiTro = [
+    'admin' => ['quan-ly-tai-khoan'],
+    'lecturer' => ['quan-ly-ky-thi', 'ca-thi', 'cau-hoi', 'tieu-chi', 'de-thi', 'theo-doi', 'cham-bai'],
+    'candidate' => ['ky-thi-cua-toi', 'lam-bai', 'ket-qua']
 ];
 
-// Các tài khoản minh họa cùng dùng mật khẩu Toeic123!, lưu dưới dạng băm.
-foreach ($taiKhoan as $ten => $thongTin) {
-    $taiKhoan[$ten]['mat_khau'] = '$2y$10$lTs9tHeGdNyVEMHac0vKdeK1reU0FO/t6unAAp0tsyF1V/fR9HLia';
-}
-
-$trangTheoVaiTro = [
-    'admin' => 'quan-ly-tai-khoan',
-    'giangvien' => 'quan-ly-ky-thi',
-    'thisinh' => 'ky-thi-cua-toi',
+$tenTrang = [
+    'quan-ly-tai-khoan' => 'Quản lý tài khoản',
+    'quan-ly-ky-thi' => 'Quản lý kỳ thi',
+    'ca-thi' => 'Cấu hình ca thi',
+    'cau-hoi' => 'Ngân hàng câu hỏi',
+    'tieu-chi' => 'Bộ tiêu chí chấm',
+    'de-thi' => 'Soạn đề thi',
+    'theo-doi' => 'Theo dõi ca thi',
+    'cham-bai' => 'Chấm bài',
+    'ky-thi-cua-toi' => 'Kỳ thi của tôi',
+    'lam-bai' => 'Phòng thi',
+    'ket-qua' => 'Kết quả thi',
+    'ho-so' => 'Hồ sơ cá nhân'
 ];

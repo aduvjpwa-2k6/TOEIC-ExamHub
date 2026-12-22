@@ -1,5 +1,5 @@
 <?php
-session_start();
+require __DIR__ . '/includes/session.php';
 $trangChu = true;
 ?>
 <!DOCTYPE html>
@@ -8,7 +8,7 @@ $trangChu = true;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>TOEIC 4 kỹ năng | TOEIC ExamHub</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="templates/assets/css/style.css">
 </head>
 <body class="workspace">
 <!-- Thanh điều hướng dùng chung -->
@@ -20,7 +20,7 @@ $trangChu = true;
         <div>
             <h1>Thi TOEIC 4 kỹ năng <span aria-hidden="true">✨</span></h1>
             <p>ExamHub giúp giảng viên quản lý kỳ thi và thí sinh theo dõi lịch thi cá nhân. Bạn có thể xem thời lượng, dạng câu hỏi và cách chấm điểm từng kỹ năng.</p>
-            <?php if (isset($_SESSION['vai_tro'])): ?>
+            <?php if ($nguoiDung): ?>
                 <a class="action" href="dashboard.php">Trang của tôi →</a>
             <?php else: ?>
                 <a class="action" href="login.php">Đăng nhập →</a>
@@ -120,13 +120,13 @@ $trangChu = true;
                 <tbody>
                     <tr><td>Khách thăm</td><td>Giới thiệu hệ thống và cấu trúc bài thi</td></tr>
                     <tr><td>Thí sinh</td><td>Danh sách kỳ thi cá nhân</td></tr>
-                    <tr><td>Giảng viên</td><td>Kỳ thi được phân công quản lý</td></tr>
+                    <tr><td>Giảng viên</td><td>Tạo đề, tổ chức kỳ thi và chấm bài được phân công</td></tr>
                     <tr><td>Quản trị viên</td><td>Danh sách và trạng thái tài khoản</td></tr>
                 </tbody>
             </table>
         </div>
     </section>
 </main>
-<script src="scripts/menu.js" defer></script>
+<script src="templates/assets/js/menu.js" defer></script>
 </body>
 </html>

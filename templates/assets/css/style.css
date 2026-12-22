@@ -158,7 +158,7 @@ article ol { padding-left: 24px; line-height: 1.9; }
 .login-intro div { padding-inline: clamp(24px, 3.3vw, 48px); }
 .login-intro h2 { color: #fff2cb; font-size: clamp(42px, 4.4vw, 64px); line-height: 1.06; letter-spacing: -.04em; text-shadow: 0 3px #654692, 0 4px 8px #3e347b; }
 .login-intro a { display: inline-block; margin-top: 16px; color: white; font-weight: 700; text-underline-offset: 4px; }
-.login-intro::after { content: ""; align-self: center; width: 88%; aspect-ratio: 1.88; background: url("exam-art.png") top center / 100% auto no-repeat; }
+.login-intro::after { content: ""; align-self: center; width: 88%; aspect-ratio: 1.88; background: url("../image/exam-art.png") top center / 100% auto no-repeat; }
 .login-page .panel { width: 100%; max-width: none; margin: 0; align-content: center; padding: clamp(28px, 3.5vw, 54px); border: 0; border-radius: 0; }
 .login-page h1 { font: 740 clamp(24px, 2vw, 30px)/1.25 "Segoe UI", sans-serif; letter-spacing: -.035em; }
 .login-subtitle { margin: 6px 0 22px; color: #55627a; }
@@ -294,7 +294,7 @@ tbody tr:last-child td { border: 0; }
     width: 32%;
     left: 42%;
     aspect-ratio: 1.88;
-    background: url("exam-art.png") top center / 100% auto no-repeat;
+    background: url("../image/exam-art.png") top center / 100% auto no-repeat;
 }
 .intro > div { position: relative; }
 .intro h1 {
@@ -356,7 +356,7 @@ tbody tr:last-child td { border: 0; }
     top: 5px;
     width: min(34%, 76px);
     aspect-ratio: 1;
-    background: url("exam-art.png") var(--offset) 82.5% / 400% auto no-repeat;
+    background: url("../image/exam-art.png") var(--offset) 82.5% / 400% auto no-repeat;
 }
 .speaking::before { clip-path: inset(0 0 0 5%); }
 .skills h3 { display: flex; align-items: center; gap: 12px; color: var(--tone); }
@@ -399,4 +399,54 @@ tbody tr:last-child td { border: 0; }
 @media (max-width: 540px) {
     .skills { grid-template-columns: 1fr; }
     .intro a { padding-inline: 10px; font-size: 14px; }
+}
+
+/* Biểu mẫu, bảng và nội dung của các trang sau khi đăng nhập */
+.quan-ly { color: #172543; line-height: 1.55; overflow-wrap: anywhere; }
+.quan-ly h1 { font: 750 clamp(24px, 3vw, 34px)/1.25 "Segoe UI", sans-serif; letter-spacing: -.03em; margin-bottom: 22px; }
+.quan-ly h2 { margin: 16px 0 8px; }
+.quan-ly article, .quan-ly .sheet { margin: 16px 0; box-shadow: 0 4px 16px #28387b08; border-color: #dce4f0; }
+.quan-ly article h2:first-child { margin-top: 0; }
+.quan-ly p { margin: 10px 0; color: #465575; }
+.quan-ly a, .quan-ly summary { color: #2549a1; cursor: pointer; font-weight: 600; }
+.quan-ly summary { padding: 8px 0; }
+.quan-ly button, .quan-ly .nut {
+    background: #294fac; width: auto; padding: 10px 16px; margin: 10px 6px 4px 0;
+    color: white; border-radius: 9px; font-size: 15px; display: inline-block; text-decoration: none;
+}
+.quan-ly button:hover, .quan-ly .nut:hover { background: #183375; }
+.quan-ly button:disabled { background: #687895; cursor: wait; }
+.quan-ly .xoa { background: #fff0ee; color: #a92520; }
+.quan-ly .xoa:hover { color: white; background: #ac2520; }
+.quan-ly .columns { column-gap: 16px; row-gap: 0; }
+.quan-ly label { font-size: 15px; margin: 12px 0; }
+.quan-ly input, .quan-ly select, .quan-ly textarea {
+    display: block; font: inherit; font-weight: 400; border: 1px solid #bdc9de; border-radius: 8px;
+    width: 100%; margin-top: 5px; padding: 10px 12px; background: #f9fbff; color: #172543;
+}
+.quan-ly textarea { resize: vertical; min-height: 95px; }
+.quan-ly input[type=checkbox], .quan-ly input[type=radio] { width: 18px; height: 18px; display: inline; vertical-align: middle; margin: 0 6px 0 0; accent-color: #294fac; }
+.quan-ly input[type=number] { min-width: 76px; }
+.quan-ly td { vertical-align: top; min-width: 100px; }
+.quan-ly th { background: #ecf1fa; }
+.quan-ly .thong-bao, .quan-ly .error { border-radius: 10px; padding: 14px; color: #126044; background: #dbf7ec; }
+.quan-ly .error { color: #962f29; background: #fff0ee; }
+.quan-ly fieldset { margin: 16px 0; padding: 12px 18px; border: 1px solid #d6dfee; border-radius: 9px; min-width: 0; }
+.quan-ly legend { font-weight: 700; }
+.quan-ly img, .quan-ly audio { max-width: 100%; display: block; margin: 14px 0; }
+.quan-ly img { max-height: 390px; }
+.quan-ly .dong-ho { background: #172d56; color: white; position: sticky; top: 6px; z-index: 1; border-radius: 12px; padding: 14px 20px; }
+.dong-ho strong { font-size: 19px; font-variant-numeric: tabular-nums; }
+.quan-ly .lua-chon { border: 1px solid #dbe3ef; border-radius: 10px; font-weight: 400; padding: 11px 15px; cursor: pointer; }
+.lua-chon:has(input:checked) { background: #e5efff; outline: 1px solid #4e6ec1; }
+.quan-ly .van-ban { white-space: pre-wrap; }
+@media (max-width: 760px) {
+    .workspace, .workspace.menu-collapsed { display: block; }
+    .workspace .rail { width: 100%; height: auto; position: static; }
+    .rail .rail-header { padding: 12px 18px; }
+    .rail nav, .rail .account { display: flex; flex-direction: row; flex-wrap: wrap; padding: 4px 10px; align-items: center; }
+    .workspace.menu-collapsed nav, .workspace.menu-collapsed .account { display: none; }
+    .rail .brand .caption { display: inline; }
+    .account div { padding-bottom: 0; }
+    .quan-ly article { padding: 16px; }
 }
