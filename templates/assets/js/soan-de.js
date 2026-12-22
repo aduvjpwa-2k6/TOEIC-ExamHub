@@ -1,11 +1,9 @@
 (() => {
     const byId = id => document.getElementById(id);
-    const [chosen, sets, skills, parts] = JSON.parse(byId('test-data').textContent);
+    const [chosen, sets, skills, parts, outline, templates, deDaCo, chiXem] = JSON.parse(byId('test-data').textContent);
     const dialog = byId('picker');
     const rubrics = byId('rubrics');
     const search = byId('search');
-    const size = 10;
-    let current = 1;
     let request = 0;
     let filters;
     let rubricQuestions = [];
@@ -37,10 +35,15 @@
     function description(q) {
         const box = element('div', q.question_text || 'Nghe đoạn ghi âm');
         box.prepend(element('small', '#' + q.question_id + ' · ' + q.skill_name +
-            ' · Phần ' + q.part_number + ' · Nhóm ' + q.question_group_id));
+            ' · Phần ' + q.part_number + (q.la_nhom ? ' · Nhóm ' + q.question_group_id : '')));
+        appendMedia(box, q, true);
+        return box;
+    }
+
+    function appendMedia(box, q, collapsed) {
         if (q.passage || q.image_url || q.audio_url) {
-            const preview = element('details');
-            preview.append(element('summary', 'Xem ngữ liệu'));
+            const preview = collapsed ? element('details') : element('div');
+            if (collapsed) preview.append(element('summary', 'Xem ngữ liệu'));
             if (q.passage) preview.append(element('p', q.passage));
             if (q.image_url) {
                 const image = element('img');
@@ -58,7 +61,6 @@
             }
             box.append(preview);
         }
-        return box;
     }
 
     function manual(q) {
@@ -69,52 +71,367 @@
         return sets.find(set => String(set.id) === String(id));
     }
 
-    function render(page) {
-        current = Math.max(1, Math.min(page, Math.ceil(chosen.length / size)));
-        const start = (current - 1) * size;
-        const list = byId('chosen');
-        list.replaceChildren();
-        byId('chosen-count').textContent = 'Đã chọn ' + chosen.length + ' câu';
-        const pending = chosen.filter(q => manual(q) && !q.criteria_set_id).length;
-        byId('open-rubrics').hidden = !chosen.some(manual);
-        byId('open-rubrics').textContent = pending ? 'Gán bộ tiêu chí (' + pending + ' câu chưa gán)' : 'Gán bộ tiêu chí';
-        chosen.slice(start, start + size).forEach((q, i) => {
-            const index = start + i;
+    function groupBy(items, key) {
+        const groups = new Map();
+        for (const item of items) {
+            const id = String(item[key]);
+            if (!groups.has(id)) groups.set(id, []);
+            groups.get(id).push(item);
+        }
+        return [...groups.values()];
+    }
+
+    function structure() {
+        return groupBy(chosen, 'skill_code').map(questions =>
+            groupBy(questions, 'part_number').map(part => groupBy(part, 'question_group_id'))
+        );
+    }
+
+    const partNames = {
+        listening: ['Mô tả ảnh', 'Hỏi đáp', 'Hội thoại', 'Bài nói ngắn'],
+        reading: ['Hoàn thành câu', 'Điền vào đoạn văn', 'Đọc hiểu'],
+        speaking: ['Đọc thành tiếng', 'Mô tả ảnh', 'Trả lời câu hỏi', 'Trả lời dựa trên thông tin', 'Trình bày quan điểm'],
+        writing: ['Viết câu theo ảnh', 'Phản hồi yêu cầu', 'Viết bài luận']
+    };
+
+    function partLabel(code, number) {
+        const name = partNames[code]?.[number - (code === 'reading' ? 5 : 1)];
+        return 'Part ' + number + (name ? ' · ' + name : '');
+    }
+
+    function moveControls(node, siblings, index, tree, label) {
+        for (const [step, text] of [[-1, 'Lên'], [1, 'Xuống']]) {
+            const mover = button(text, () => {
+                const next = index + step;
+                [siblings[index], siblings[next]] = [siblings[next], siblings[index]];
+                chosen.splice(0, chosen.length, ...tree.flat(3));
+                render();
+                const moved = document.getElementById(node.id);
+                const same = moved?.querySelector('[data-step="' + step + '"]');
+                const other = moved?.querySelector('[data-step="' + -step + '"]');
+                (same?.disabled ? other : same)?.focus();
+            });
+            mover.dataset.step = step;
+            mover.disabled = index + step < 0 || index + step >= siblings.length;
+            mover.setAttribute('aria-label', 'Chuyển ' + label + ' ' + text.toLowerCase());
+            node.append(mover);
+        }
+    }
+
+    const mauDe = byId('mau-de');
+    const statusDe = byId('trang-thai-de');
+    let mauDangSoan = mauDe.value;
+    let dangBoc = false;
+    let nhomCanThay = null;
+
+    function deTheoMau() {
+        return Boolean(mauDangSoan) || !deDaCo;
+    }
+
+    function hienMau() {
+        const overview = byId('cau-truc-mau');
+        overview.replaceChildren();
+        const codes = templates[mauDe.value] || [];
+        for (const item of document.querySelectorAll('[data-time-skill]')) {
+            const active = codes.includes(item.dataset.timeSkill);
+            item.hidden = codes.length > 0 && !active;
+            item.style.order = active ? codes.indexOf(item.dataset.timeSkill) : 0;
+            item.querySelector('[data-pick-skill]').hidden = chiXem || deTheoMau();
+        }
+        for (const code of codes) {
+            const first = parts.find(part => part.skill_code === code);
+            const section = element('section');
+            section.className = 'test-overview-skill';
+            section.append(element('h3', skills[first.skill_id]));
+            for (const [number, [total]] of Object.entries(outline[code])) {
+                const count = chosen.filter(q => q.skill_code === code && String(q.part_number) === number).length;
+                const status = element('span', partLabel(code, Number(number)) + ' · ' + count + '/' + total);
+                if (count === total) status.className = 'test-part-ready';
+                section.append(status);
+            }
+            overview.append(section);
+        }
+        byId('boc-de').disabled = dangBoc || !mauDe.value;
+    }
+
+    function yeuCauBoc(them = {}) {
+        return new URLSearchParams({trang: 'de-thi', boc_de: '1', mau: mauDe.value, ...them});
+    }
+
+    async function bocDe(code = '', part = '') {
+        if (dangBoc || !mauDe.value) return;
+        const template = mauDe.value;
+        const params = yeuCauBoc({ma_ky_nang: code, so_part: part});
+        dangBoc = true;
+        hienMau();
+        statusDe.textContent = 'Đang kiểm tra ngân hàng câu hỏi…';
+        try {
+            const response = await fetch('?' + params);
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.loi || 'Không tạo được đề.');
+            if (mauDe.value !== template) {
+                statusDe.textContent = 'Bạn đã đổi mẫu đề. Bấm Tạo đề ngẫu nhiên để tiếp tục.';
+                return;
+            }
+            if (code) {
+                const group = chosen.filter(q => q.skill_code === code && q.part_number === part);
+                if (!group.length) return;
+                chosen.splice(chosen.indexOf(group[0]), group.length, ...data.items);
+            } else {
+                chosen.splice(0, chosen.length, ...data.items);
+                closedParts.clear();
+                if (data.items.length > 50) {
+                    for (const q of data.items) closedParts.add(q.skill_code + '-' + q.part_number);
+                }
+            }
+            mauDangSoan = template;
+            statusDe.textContent = code ? 'Đã bốc lại Part.' : 'Đã tạo đủ ' + chosen.length + ' câu theo mẫu.';
+            render();
+        } catch (error) {
+            statusDe.textContent = error.message;
+        } finally {
+            dangBoc = false;
+            hienMau();
+        }
+    }
+
+    function moThayNhom(group) {
+        nhomCanThay = group;
+        const first = group[0];
+        search.reset();
+        search.elements.skill.value = '';
+        search.elements.part.replaceChildren();
+        search.elements.part.closest('label').hidden = true;
+        byId('picker-heading').textContent =
+            (first.la_nhom ? 'Thay nhóm · ' : 'Thay câu · ') + partLabel(first.skill_code, first.part_number);
+        byId('picker-count').textContent = group.length + ' câu tại vị trí này';
+        dialog.showModal();
+        search.requestSubmit();
+    }
+
+    async function taiNhomThay(page, token) {
+        const replacement = nhomCanThay;
+        const first = replacement[0];
+        const results = byId('results');
+        const part7 = first.skill_code === 'reading' && first.part_number === 7;
+        const segments = part7 ? (first.passage || '').replaceAll('\r', '').split('\n---\n').length : 0;
+        const response = await fetch('?' + yeuCauBoc({
+            cong_viec: 'thay', page, q: search.elements.q.value, ma_ky_nang: first.skill_code,
+            so_part: first.part_number, so_cau: replacement.length, so_doan: segments
+        }));
+        const data = await response.json();
+        if (token !== request) return;
+        if (!response.ok) throw new Error();
+        results.replaceChildren();
+        for (const group of data.nhom) {
+            const current = group[0];
+            const daChon = chosen.some(q => q.question_group_id === current.question_group_id);
             const row = element('div');
             row.className = 'question-row';
-            const order = element('input');
-            order.type = 'number';
-            order.min = 1;
-            order.max = chosen.length;
-            order.value = index + 1;
-            order.setAttribute('aria-label', 'Thứ tự câu ' + q.question_id);
-            order.onchange = () => {
-                if (!order.value || !order.validity.valid) {
-                    order.value = index + 1;
-                    return;
-                }
-                chosen.splice(index, 1);
-                chosen.splice(order.value - 1, 0, q);
-                render(Math.ceil(order.value / size));
-            };
-            row.append(order, description(q));
-            if (manual(q)) {
-                const set = rubricFor(q.criteria_set_id);
-                const controls = element('div');
-                controls.append(element('small', set ? set.name + ' · ' + set.max_raw + ' điểm' : 'Chưa gán bộ tiêu chí'));
-                const action = set ? 'Thay đổi bộ tiêu chí' : 'Gán bộ tiêu chí';
-                const change = button(action, () => openRubrics(q));
-                change.setAttribute('aria-label', action + ' cho câu #' + q.question_id);
-                controls.append(change);
-                row.append(controls);
-            }
-            row.append(button('Bỏ', () => {
-                chosen.splice(index, 1);
-                render(current);
-            }));
-            list.append(row);
+            const body = description(current);
+            for (const question of group.slice(1)) body.append(element('p', question.question_text));
+            row.append(body);
+            const use = button(daChon ? 'Đã có trong đề' : 'Chọn để thay', () => {
+                const index = chosen.indexOf(replacement[0]);
+                if (index < 0) return;
+                for (const q of group) q.la_nhom = first.la_nhom;
+                chosen.splice(index, replacement.length, ...group);
+                statusDe.textContent = 'Đã thay nội dung, số câu của Part được giữ nguyên.';
+                dialog.close();
+            });
+            use.disabled = daChon;
+            row.append(use);
+            results.append(row);
+        }
+        if (!data.nhom.length) results.textContent = 'Không có nội dung cùng cấu trúc.';
+        pages('result-pages', page, data.more, load);
+    }
+
+    mauDe.onchange = () => {
+        statusDe.textContent = mauDe.value === mauDangSoan ? '' : 'Bấm Tạo đề ngẫu nhiên để áp dụng mẫu đã chọn.';
+        hienMau();
+    };
+    byId('boc-de').onclick = () => {
+        if (chosen.length && !confirm('Tạo lại nội dung theo mẫu đang chọn?')) return;
+        bocDe();
+    };
+
+    const previewDialog = byId('candidate-preview');
+    let previewPages = [];
+    let previewIndex = 0;
+
+    function hienTrangXemTruoc() {
+        const page = previewPages[previewIndex];
+        const q = page.group[0];
+        const section = partLabel(q.skill_code, q.part_number);
+        byId('preview-position').textContent = q.skill_name + ' · ' + section +
+            ' · ' + (previewIndex + 1) + '/' + previewPages.length;
+        byId('preview-previous').disabled = previewIndex === 0;
+        byId('preview-next').disabled = previewIndex === previewPages.length - 1;
+        const query = new URLSearchParams({
+            trang: 'cau-hoi', che_do: 'xem-truoc', nhung: '1', id: q.question_id,
+            ds_cau: page.group.map(item => item.question_id).join(','),
+            bat_dau: page.start, trong_part: page.partStart
         });
-        pages('chosen-pages', current, start + size < chosen.length, render);
+        byId('preview-page').src = '?' + query;
+    }
+
+    if (previewDialog) {
+        byId('open-candidate-preview').onclick = () => {
+            let start = 1;
+            previewPages = [];
+            for (const skill of structure()) {
+                for (const part of skill) {
+                    let partStart = 1;
+                    const first = part[0][0];
+                    const setting = parts.find(item => item.skill_code === first.skill_code &&
+                        Number(item.part_number) === Number(first.part_number));
+                    for (const group of part) {
+                        const pages = setting?.ghep_trang ? [group] : group.map(q => [q]);
+                        for (const page of pages) {
+                            previewPages.push({group: page, start, partStart});
+                            start += page.length;
+                            partStart += page.length;
+                        }
+                    }
+                }
+            }
+            if (!previewPages.length) return;
+            previewIndex = 0;
+            hienTrangXemTruoc();
+            previewDialog.showModal();
+        };
+        byId('close-candidate-preview').onclick = () => previewDialog.close();
+        byId('preview-previous').onclick = () => {
+            previewIndex--;
+            hienTrangXemTruoc();
+        };
+        byId('preview-next').onclick = () => {
+            previewIndex++;
+            hienTrangXemTruoc();
+        };
+        previewDialog.onclose = () => byId('preview-page').removeAttribute('src');
+    }
+
+    function renderTree(target, preview) {
+        const tree = structure();
+        let ordinal = 0;
+        target.replaceChildren();
+        tree.forEach((skill, skillIndex) => {
+            const first = skill[0][0][0];
+            const skillId = Object.keys(skills).find(id => skills[id] === first.skill_name);
+            const section = element('section');
+            section.className = 'test-skill';
+            const heading = element('div');
+            heading.id = target.id + '-skill-' + first.skill_code;
+            heading.className = 'actions';
+            const seconds = byId('time-' + skillId)?.value;
+            heading.append(element('h3', first.skill_name + ' · ' + skill.flat(2).length + ' câu' +
+                (preview && seconds ? ' · ' + seconds + ' giây' : '')));
+            if (!preview && !chiXem && !deTheoMau()) moveControls(heading, tree, skillIndex, tree, first.skill_name);
+            section.append(heading);
+            skill.forEach((part, partIndex) => {
+                const item = part[0][0];
+                const title = partLabel(item.skill_code, item.part_number);
+                const block = element('details');
+                block.className = 'test-part';
+                block.open = preview || !closedParts.has(item.skill_code + '-' + item.part_number);
+                block.ontoggle = () => {
+                    const key = item.skill_code + '-' + item.part_number;
+                    if (!preview) block.open ? closedParts.delete(key) : closedParts.add(key);
+                };
+                const targetCount = outline[item.skill_code]?.[item.part_number];
+                let countLabel = part.flat().length + ' câu';
+                if (deTheoMau() && targetCount) {
+                    countLabel = part.flat().length + '/' + targetCount[0] + ' câu';
+                    if (item.la_nhom) countLabel = part.length + '/' + targetCount[1] + ' nhóm · ' + countLabel;
+                }
+                block.append(element('summary', title + ' · ' + countLabel));
+                if (!preview && !chiXem) {
+                    const tools = element('div');
+                    tools.className = 'actions';
+                    tools.id = heading.id + '-part-' + item.part_number;
+                    if (deTheoMau()) {
+                        tools.append(button('Bốc lại Part', () => {
+                            if (mauDe.value === mauDangSoan && confirm('Bốc lại toàn bộ câu trong Part này?')) {
+                                bocDe(item.skill_code, item.part_number);
+                            }
+                        }));
+                    } else {
+                        moveControls(tools, skill, partIndex, tree, title);
+                        tools.append(button('Thêm câu vào Part', () => openPicker(skillId, item.part_number)));
+                    }
+                    block.append(tools);
+                }
+                part.forEach((group, groupIndex) => {
+                    const source = group[0];
+                    const panel = element('div');
+                    panel.className = 'test-group';
+                    const groupHeading = element('div');
+                    groupHeading.className = 'actions';
+                    groupHeading.id = target.id + '-group-' + source.question_group_id;
+                    const groupLabel = 'cụm ' + (groupIndex + 1);
+                    if (source.la_nhom || group.length > 1) {
+                        groupHeading.append(element('strong', 'Nhóm ' + (groupIndex + 1) + ' · ' + group.length + ' câu'));
+                    }
+                    if (!preview && !chiXem && part.length > 1) moveControls(groupHeading, part, groupIndex, tree, groupLabel);
+                    if (!preview && !chiXem && deTheoMau()) {
+                        groupHeading.append(button(source.la_nhom ? 'Thay nhóm' : 'Thay câu', () => moThayNhom(group)));
+                    }
+                    panel.append(groupHeading);
+                    appendMedia(panel, source, !preview);
+                    group.forEach((q, index) => {
+                        const row = element('div');
+                        row.className = 'question-row';
+                        row.id = target.id + '-question-' + q.question_id;
+                        const summary = element('div', q.question_text || 'Nghe đoạn ghi âm');
+                        summary.prepend(element('strong', 'Câu ' + ++ordinal));
+                        row.append(summary);
+                        if (!preview && !chiXem) {
+                            if (group.length > 1 && !deTheoMau()) moveControls(row, group, index, tree, 'câu ' + ordinal);
+                            if (manual(q)) {
+                                const set = rubricFor(q.criteria_set_id);
+                                row.append(button(set ? set.name + ' · ' + set.max_raw + ' điểm' : 'Gán bộ tiêu chí',
+                                    () => openRubrics(q)));
+                            }
+                            if (!deTheoMau()) row.append(button('Bỏ câu', () => {
+                                chosen.splice(chosen.indexOf(q), 1);
+                                render();
+                            }));
+                        }
+                        panel.append(row);
+                    });
+                    block.append(panel);
+                });
+                section.append(block);
+            });
+            target.append(section);
+        });
+    }
+
+    const closedParts = new Set();
+
+    function render() {
+        byId('chosen-count').textContent = 'Đã chọn ' + chosen.length + ' câu';
+        const pending = chosen.filter(q => manual(q) && !q.criteria_set_id).length;
+        if (!chiXem) {
+            byId('open-rubrics').hidden = !chosen.some(manual);
+            byId('open-rubrics').textContent = pending ? 'Gán bộ tiêu chí (' + pending + ' câu chưa gán)' : 'Gán bộ tiêu chí';
+            byId('open-preview').disabled = !chosen.length;
+            byId('open-candidate-preview').disabled = !chosen.length;
+        }
+        renderTree(byId('chosen'), false);
+        if (!chosen.length) byId('chosen').textContent = 'Chọn mẫu đề và bấm Tạo đề ngẫu nhiên.';
+        hienMau();
+    }
+
+    const structureDialog = byId('test-preview');
+    if (structureDialog) {
+        byId('open-preview').onclick = () => {
+            renderTree(byId('preview-content'), true);
+            structureDialog.showModal();
+        };
+        byId('close-preview').onclick = () => structureDialog.close();
     }
 
     async function load(page) {
@@ -123,6 +440,10 @@
         results.textContent = 'Đang tải…';
         byId('result-pages').replaceChildren();
         try {
+            if (nhomCanThay) {
+                await taiNhomThay(page, token);
+                return;
+            }
             const response = await fetch('?trang=de-thi&tim_cau=1&page=' + page + '&' + filters);
             const data = await response.json();
             if (token !== request) return;
@@ -132,9 +453,10 @@
                 row.className = 'question-row';
                 const check = element('input');
                 check.type = 'checkbox';
+                check.value = q.question_id;
                 check.setAttribute('aria-label', 'Chọn câu ' + q.question_id);
                 row.onclick = event => {
-                    if (!event.target.closest('input, details')) check.click();
+                    if (!event.target.closest('input, button, details')) check.click();
                 };
                 check.checked = chosen.some(item => item.question_id === q.question_id);
                 check.onchange = () => {
@@ -143,6 +465,35 @@
                     updateCount();
                 };
                 row.append(check, description(q));
+                if (q.la_nhom && ![...results.children].some(item => item.dataset.group === String(q.question_group_id))) {
+                    row.dataset.group = q.question_group_id;
+                    const add = button('Thêm cả cụm', async () => {
+                        add.disabled = true;
+                        try {
+                            const params = new URLSearchParams({
+                                trang: 'de-thi', tim_cau: '1', nhom: q.question_group_id,
+                                skill: search.elements.skill.value, part: q.part_number
+                            });
+                            const response = await fetch('?' + params);
+                            if (!response.ok) throw new Error();
+                            const data = await response.json();
+                            if (token !== request) return;
+                            for (const item of data.items) {
+                                if (!chosen.some(selected => selected.question_id === item.question_id)) chosen.push(item);
+                            }
+                            updateCount();
+                            results.querySelectorAll('input[type=checkbox]').forEach(input => {
+                                input.checked = chosen.some(selected => String(selected.question_id) === input.value);
+                            });
+                            add.textContent = 'Đã thêm cụm';
+                        } catch {
+                            add.textContent = 'Thử thêm cụm lại';
+                        } finally {
+                            add.disabled = false;
+                        }
+                    });
+                    row.append(add);
+                }
                 results.append(row);
             }
             pages('result-pages', page, data.more, load);
@@ -161,26 +512,30 @@
         filters = new URLSearchParams(new FormData(search));
         load(1);
     };
+    function openPicker(skill, partNumber = '') {
+        nhomCanThay = null;
+        search.reset();
+        search.elements.part.closest('label').hidden = false;
+        search.elements.skill.value = skill;
+        search.elements.part.replaceChildren(new Option('Tất cả', ''));
+        for (const part of parts.filter(item => String(item.skill_id) === String(skill))) {
+            search.elements.part.add(new Option(partLabel(part.skill_code, part.part_number), part.part_number));
+        }
+        search.elements.part.value = partNumber;
+        byId('picker-heading').textContent = 'Chọn câu ' + skills[skill];
+        updateCount();
+        dialog.showModal();
+        search.requestSubmit();
+    }
     for (const trigger of document.querySelectorAll('[data-pick-skill]')) {
-        trigger.onclick = () => {
-            const skill = trigger.dataset.pickSkill;
-            search.reset();
-            search.elements.skill.value = skill;
-            search.elements.part.replaceChildren(new Option('Tất cả', ''));
-            for (const part of parts.filter(item => String(item.skill_id) === skill)) {
-                search.elements.part.add(new Option('Part ' + part.part_number, part.part_number));
-            }
-            byId('picker-heading').textContent = 'Chọn câu ' + skills[skill];
-            updateCount();
-            dialog.showModal();
-            search.requestSubmit();
-        };
+        trigger.onclick = () => openPicker(trigger.dataset.pickSkill);
     }
     byId('close-picker').onclick = () => dialog.close();
     dialog.onclose = () => {
         request++;
         byId('results').replaceChildren();
-        render(current);
+        nhomCanThay = null;
+        render();
     };
 
     function updateRubricSummary() {
@@ -228,13 +583,13 @@
         if (question && sets.length) byId('rubric-' + question.question_id).focus();
     }
 
-    byId('open-rubrics').onclick = () => openRubrics();
+    if (!chiXem) byId('open-rubrics').onclick = () => openRubrics();
     byId('close-rubrics').onclick = () => rubrics.close();
     byId('apply-rubrics').onclick = () => {
         for (const q of rubricQuestions) q.criteria_set_id = rubricDraft.get(q);
         rubrics.close();
     };
-    rubrics.onclose = () => render(current);
+    rubrics.onclose = () => render();
     byId('reload-rubrics').onclick = async event => {
         const trigger = event.currentTarget;
         const status = byId('rubrics-status');
@@ -253,7 +608,7 @@
                 if (!rubricFor(rubricDraft.get(q))) rubricDraft.set(q, '');
             }
             renderRubrics();
-            render(current);
+            render();
             status.textContent = 'Đã tải lại bộ tiêu chí.';
         } catch {
             status.textContent = 'Không tải được bộ tiêu chí. Hãy thử lại.';
@@ -263,7 +618,18 @@
     };
 
     byId('test-editor').onsubmit = event => {
+        if (chiXem) {
+            event.preventDefault();
+            return;
+        }
         if (event.submitter?.value === 'xoa') return;
+        if ((deTheoMau() || mauDe.value || event.submitter?.value === 'sao-chep')
+            && (!mauDangSoan || mauDe.value !== mauDangSoan)) {
+            event.preventDefault();
+            statusDe.textContent = 'Chọn mẫu rồi tạo đề ngẫu nhiên trước khi lưu.';
+            mauDe.focus();
+            return;
+        }
         const missing = chosen.findIndex(q => manual(q) && !q.criteria_set_id);
         if (!chosen.length || missing !== -1) {
             event.preventDefault();
@@ -280,11 +646,11 @@
             input.value = value;
             fields.append(input);
         }
-        chosen.forEach((q, i) => {
+        structure().flat(3).forEach((q, i) => {
             field('cau[' + q.question_id + ']', i + 1);
             if (manual(q)) field('bo[' + q.question_id + ']', q.criteria_set_id);
         });
         field('du_bieu_mau', 1);
     };
-    render(1);
+    render();
 })();

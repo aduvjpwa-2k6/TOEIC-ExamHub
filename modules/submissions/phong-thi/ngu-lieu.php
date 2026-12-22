@@ -1,10 +1,12 @@
 <div class="the ben-trai">
     <div class="hang dau-the">
         <strong><?php echo $phamVi; ?></strong>
+        <?php if (empty($xemTruocCauHoi)) { ?>
         <div>
             <button type="button" class="giam" aria-label="Smaller text">−</button>
             <button type="button" class="tang" aria-label="Larger text">+</button>
         </div>
+        <?php } ?>
     </div>
     <div class="cuon tai-lieu">
         <?php if ($chiaGioViet && $part == 1) { ?>
@@ -19,7 +21,9 @@
                 <img loading="lazy" src="<?= hienThi($dau['image_url']) ?>" alt="<?= $part >= 3 && $kyNang === 'listening' ? 'Graphic for this listening set' : 'Question photograph' ?>">
             <?php } ?>
         <?php } ?>
-        <?php if ($dau['audio_url']) { ?>
+        <?php if ($dau['audio_url'] && !empty($xemTruocCauHoi)) { ?>
+            <audio controls preload="none" src="<?= hienThi($dau['audio_url']) ?>"></audio>
+        <?php } elseif ($dau['audio_url']) { ?>
             <div class="am-thanh">
                 <button type="button" class="phat" aria-label="Play audio"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l12-8z"/></svg></button>
                 <div><strong>Play recording</strong><progress value="0" max="1" aria-label="Playback"></progress></div>

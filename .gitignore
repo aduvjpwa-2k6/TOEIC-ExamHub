@@ -5,3 +5,4 @@
 /tests/local*
 !/templates/uploads/mau/
 !/templates/uploads/mau/*
+/docs/

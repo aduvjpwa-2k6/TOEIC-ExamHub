@@ -6,7 +6,7 @@ if (!$ma) {
 }
 require_once __DIR__ . '/../../includes/cham-diem.php';
 
-$lich = motDong('SELECT session_id, end_join_time, title, name FROM submissions
+$lich = motDong('SELECT session_id, exam_id, end_join_time, title, name FROM submissions
     JOIN session_candidates ON session_candidate_id = session_candidates.id
     JOIN exam_sessions ON session_id = exam_sessions.id JOIN exams ON exam_id = exams.id
     WHERE submissions.id = ? AND candidate_id = ?', [$ma, $maNguoiDung]);
@@ -29,7 +29,10 @@ require $thuMucGiaoDien . '/header.php';
     <p><?= hienThi($lich['name']) ?> · <?= $bai['status'] === 'expired' ? 'Hết giờ' : 'Đã nộp' ?>
         <?php if ($bai['submitted_at']) { ?> · <time datetime="<?= gioVietNam($bai['submitted_at'], 'c') ?>"><?= gioVietNam($bai['submitted_at'], 'H:i · d/m/Y') ?></time><?php } ?>
     </p>
-    <a href="?trang=ket-qua">← Kết quả bài thi của tôi</a>
+    <div class="actions">
+        <a href="?trang=ket-qua">← Kết quả bài thi của tôi</a>
+        <a href="?trang=ky-thi-cua-toi&amp;ky=<?= $lich['exam_id'] ?>&amp;ca=<?= $lich['session_id'] ?>">Xem ca thi</a>
+    </div>
 </div>
 
 <section class="result-section" aria-labelledby="diem-ky-nang">

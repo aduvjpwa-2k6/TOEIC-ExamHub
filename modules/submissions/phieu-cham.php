@@ -1,59 +1,93 @@
 <?php
-$bo = $cau['criteria_set_id'] ? motDong('SELECT name, max_raw FROM criteria_sets WHERE id = ?', [$cau['criteria_set_id']]) : null;
-if (!$bo || !$diem) { ?>
-    <div class="grading-panel grading-rubric">
-        <h3>Phiếu chấm</h3>
-        <p><?= !$bo ? 'Câu hỏi chưa có bộ tiêu chí chấm.' : 'Kỹ năng chưa có dữ liệu chấm.' ?></p>
-    </div>
-    <?php return;
+$cacPhieu = $phieuTheoCau[$cau['id']] ?? [];
+$phieu = $cacPhieu[0] ?? null;
+$bo = motDong('SELECT * FROM criteria_sets WHERE id = ?', [$cau['criteria_set_id']]);
+$cacMuc = [];
+if ($bo && !$daCongBo) {
+    $cacMuc = danhSach('SELECT * FROM criteria WHERE set_id = ? ORDER BY position', [$bo['id']]);
 }
-$cacMuc = danhSach('SELECT * FROM criteria WHERE set_id = ? ORDER BY position', [$cau['criteria_set_id']]);
-$chiTietPhieu = $phieu ? array_column(danhSach('SELECT criterion_id, score, comment FROM grade_details WHERE item_grade_id = ?',
-    [$phieu['id']]), null, 'criterion_id') : [];
+$diemCu = $phieu['raw_score'] ?? '';
+$nhanXetCu = $phieu['comment'] ?? '';
+$chiTietCu = [];
+if ($phieu && $cacMuc) {
+    $chiTietCu = $chiTietTheoPhieu[$phieu['id']] ?? [];
+}
+$giuDuLieu = !$daCongBo && $loiLuu !== '' && $maKyNangGui == $maKyNang && $maCauGui == $cau['id'];
+if ($giuDuLieu) {
+    $diemCu = docChu($_POST, 'diem_chung');
+    $nhanXetCu = docChu($_POST, 'nhan_xet_cau');
+    $diemDaNhap = docMang($_POST, 'diem');
+    $nhanXetDaNhap = docMang($_POST, 'nhan_xet');
+}
 ?>
-<form class="grading-panel grading-rubric" method="post">
-    <?php maBaoVe(); ?>
-    <input type="hidden" name="ky_nang" value="<?= $maKyNang ?>">
-    <input type="hidden" name="cau" value="<?= $cau['id'] ?>">
-    <div class="grading-rubric-heading">
-        <h3>Phiếu chấm</h3>
-        <?php if ($phieu) { ?>
-            <span class="grading-badge is-published"><?= $dinhDangDiem($phieu['raw_score']) ?> / <?= $dinhDangDiem($bo['max_raw']) ?> điểm</span>
-        <?php } ?>
-    </div>
-    <fieldset <?= $daCongBo ? 'disabled' : '' ?>>
-        <legend><?= hienThi($bo['name']) ?></legend>
-        <?php if (!daTraLoi($cau)) { ?>
-            <p class="grading-meta">Câu bỏ trống được ghi 0 điểm khi lưu phiếu.</p>
-        <?php } elseif (!$cacMuc) { ?>
-            <label class="grading-score-field">Điểm / <?= $dinhDangDiem($bo['max_raw']) ?>
-                <input type="number" name="diem_chung" min="0" max="<?= $bo['max_raw'] ?>"
-                    step="0.01" value="<?= $phieu['raw_score'] ?? '' ?>" required>
-            </label>
-        <?php } else { ?>
-            <?php foreach ($cacMuc as $muc) {
-                $maMuc = $muc['id'];
-                $chiTiet = $chiTietPhieu[$maMuc] ?? null;
-                ?>
-                <div class="grading-criterion">
-                    <h4><?= hienThi($muc['name']) ?></h4>
-                    <?php if ($muc['description']) { ?><p class="grading-meta"><?= hienThi($muc['description']) ?></p><?php } ?>
-                    <div class="grading-criterion-fields">
-                        <label>Điểm / <?= $dinhDangDiem($muc['max_score']) ?>
-                            <input type="number" name="diem[<?= $maMuc ?>]" min="0" max="<?= $muc['max_score'] ?>"
-                                step="0.01" value="<?= $chiTiet['score'] ?? '' ?>" required>
-                        </label>
-                        <label>Nhận xét tiêu chí
-                            <input name="nhan_xet[<?= $maMuc ?>]" value="<?= hienThi($chiTiet['comment'] ?? '') ?>">
-                        </label>
-                    </div>
+<div class="grading-panel grading-rubric">
+    <h3>Phiếu chấm</h3>
+    <?php if ($giuDuLieu) { ?><p class="error"><?= hienThi($loiLuu) ?></p><?php } ?>
+    <?php if ($phieu) { ?>
+        <p><strong><?= hienThi($phieu['raw_score']) ?> điểm</strong> · <?= hienThi($phieu['full_name']) ?>
+            · <?= gioVietNam($phieu['graded_at']) ?></p>
+    <?php } ?>
+    <?php if (!$bo) { ?>
+        <p>Không tìm thấy bộ tiêu chí của câu.</p>
+    <?php } elseif (!$daCongBo) { ?>
+        <form method="post">
+            <?php maBaoVe(); ?>
+            <input type="hidden" name="ky_nang" value="<?= $maKyNang ?>">
+            <input type="hidden" name="cau" value="<?= $cau['id'] ?>">
+            <fieldset>
+                <legend><?= hienThi($bo['name']) ?> · Tối đa <?= $bo['max_raw'] ?> điểm</legend>
+                <?php if (!daTraLoi($cau)) { ?>
+                    <p>Câu bỏ trống được ghi 0 điểm khi lưu phiếu.</p>
+                <?php } elseif (!$cacMuc) { ?>
+                    <label>Điểm câu<input type="number" name="diem_chung" min="0" max="<?= $bo['max_raw'] ?>"
+                        step="0.01" value="<?= hienThi($diemCu) ?>" required></label>
+                <?php } else {
+                    foreach ($cacMuc as $muc) {
+                        $maMuc = $muc['id'];
+                        $diemMuc = $chiTietCu[$maMuc]['score'] ?? '';
+                        $nhanXetMuc = $chiTietCu[$maMuc]['comment'] ?? '';
+                        if ($giuDuLieu) {
+                            $diemMuc = docChu($diemDaNhap, $maMuc);
+                            $nhanXetMuc = docChu($nhanXetDaNhap, $maMuc);
+                        }
+                        ?>
+                        <p><strong><?= hienThi($muc['name']) ?></strong> · <?= hienThi($muc['description']) ?></p>
+                        <div class="grading-criterion-fields">
+                            <label>Điểm trên <?= $muc['max_score'] ?>
+                                <input type="number" name="diem[<?= $maMuc ?>]" min="0" max="<?= $muc['max_score'] ?>"
+                                    step="0.01" value="<?= hienThi($diemMuc) ?>" required>
+                            </label>
+                            <label>Nhận xét tiêu chí<input name="nhan_xet[<?= $maMuc ?>]" value="<?= hienThi($nhanXetMuc) ?>"></label>
+                        </div>
+                    <?php }
+                } ?>
+                <label>Nhận xét câu<textarea name="nhan_xet_cau"><?= hienThi($nhanXetCu) ?></textarea></label>
+                <button class="grading-action" name="thao_tac" value="cham"><?= $phieu ? 'Lưu lần chấm lại' : 'Lưu phiếu chấm' ?></button>
+            </fieldset>
+        </form>
+    <?php } elseif ($phieu && $phieu['comment']) { ?>
+        <p class="van-ban"><?= hienThi($phieu['comment']) ?></p>
+    <?php } ?>
+    <?php if ($cacPhieu) { ?>
+        <details class="grading-history">
+            <summary>Lịch sử chấm (<?= count($cacPhieu) ?>)</summary>
+            <?php foreach ($cacPhieu as $viTriPhieu => $lanCham) { ?>
+                <div>
+                    <p><strong>Lần <?= count($cacPhieu) - $viTriPhieu ?> · <?= hienThi($lanCham['raw_score']) ?> điểm</strong>
+                        · <?= hienThi($lanCham['full_name']) ?> · <?= gioVietNam($lanCham['graded_at']) ?></p>
+                    <?php if ($lanCham['comment']) { ?><p class="van-ban"><?= hienThi($lanCham['comment']) ?></p><?php } ?>
+                    <?php $chiTietLanCham = $chiTietTheoPhieu[$lanCham['id']] ?? [];
+                    if ($chiTietLanCham) { ?>
+                        <ul>
+                            <?php foreach ($chiTietLanCham as $mucCham) { ?>
+                                <li><?= hienThi($mucCham['name']) ?> · <?= hienThi($mucCham['score']) ?>/<?= hienThi($mucCham['max_score']) ?>
+                                    <?php if ($mucCham['comment']) { ?> · <?= hienThi($mucCham['comment']) ?><?php } ?>
+                                </li>
+                            <?php } ?>
+                        </ul>
+                    <?php } ?>
                 </div>
             <?php } ?>
-        <?php } ?>
-        <label>Nhận xét câu<textarea name="nhan_xet_cau" rows="3"><?= hienThi($phieu['comment'] ?? '') ?></textarea></label>
-    </fieldset>
-    <div class="grading-form-footer">
-        <?php if ($phieu) { ?><p class="grading-meta">Chấm bởi <?= hienThi($phieu['full_name']) ?></p><?php } ?>
-        <?php if (!$daCongBo) { ?><button class="grading-action" name="thao_tac" value="cham">Lưu phiếu chấm</button><?php } ?>
-    </div>
-</form>
+        </details>
+    <?php } ?>
+</div>

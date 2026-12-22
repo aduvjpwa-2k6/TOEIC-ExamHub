@@ -27,16 +27,16 @@ if ($guiBieuMau) {
         $cacTrang[] = 'ho-so';
         $dich = $cacTrang[0];
         if (isset($_SESSION['trang_yeu_cau']) && in_array($_SESSION['trang_yeu_cau'], $cacTrang, true)) {
-            $dich = $_SESSION['trang_yeu_cau'] . '&id=' . (int) $_SESSION['ma_yeu_cau'];
-            if (isset($_SESSION['ky_yeu_cau'])) {
-                $dich = $dich . '&ky=' . (int) $_SESSION['ky_yeu_cau'];
-            }
+            $thamSo = ['trang' => $_SESSION['trang_yeu_cau']] + ($_SESSION['tham_so_trang_yeu_cau'] ?? []);
+            $dich = http_build_query($thamSo, '', '&', PHP_QUERY_RFC3986);
+        } else {
+            $dich = http_build_query(['trang' => $dich]);
         }
         session_regenerate_id(true);
         $_SESSION = [];
         $_SESSION['ma_nguoi_dung'] = $taiKhoan['id'];
         $_SESSION['token'] = bin2hex(random_bytes(32));
-        chuyenTrang('dashboard.php?trang=' . $dich);
+        chuyenTrang('dashboard.php?' . $dich);
     }
 }
 ?>

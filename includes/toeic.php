@@ -17,14 +17,19 @@ function tenPart($kyNang, $part)
 
 // Mỗi trang giữ nguyên các câu dùng chung một bài nghe hoặc đoạn đọc.
 // Nói, Viết và Part 5 luôn hiện từng câu để thí sinh tập trung.
+function ghepCauCungTrang($kyNang, $part)
+{
+    return ($kyNang === 'listening' && $part >= 3)
+        || ($kyNang === 'reading' && $part >= 6);
+}
+
 function chiaTrangThi($cacCau, $kyNang)
 {
     $cacTrang = [];
     $nhomTruoc = 0;
     foreach ($cacCau as $cau) {
         $part = $cau['part_number'];
-        $ghepNhom = ($kyNang === 'listening' && $part >= 3)
-                  || ($kyNang === 'reading' && $part >= 6);
+        $ghepNhom = ghepCauCungTrang($kyNang, $part);
         if (!$ghepNhom || $cau['group_id'] != $nhomTruoc) {
             $cacTrang[] = [];
         }

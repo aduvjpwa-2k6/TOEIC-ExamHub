@@ -1,7 +1,7 @@
--- CSDL mới cho môi trường Laragon/MySQL 8.0.16 trở lên.
+-- CSDL cho MySQL 8.0.16 trở lên hoặc MariaDB 10.4 trở lên.
 -- Nhập tệp vào nhom9 chưa có bảng. Không xóa hoặc thay thế CSDL đang sử dụng.
 -- Tài khoản test: admin, giangvien, thisinh. Mật khẩu test: 123456.
-CREATE DATABASE IF NOT EXISTS nhom9 CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE IF NOT EXISTS nhom9 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE nhom9;
 SET NAMES utf8mb4;
 SET time_zone = '+00:00';
@@ -17,7 +17,7 @@ CREATE TABLE `users` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `username` (`username`),
   CONSTRAINT `users_chk_1` CHECK ((`is_active` in (0,1)))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `skills` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -26,7 +26,7 @@ CREATE TABLE `skills` (
   `instruction` text,
   PRIMARY KEY (`id`),
   UNIQUE KEY `skill_code` (`skill_code`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `parts` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -37,7 +37,7 @@ CREATE TABLE `parts` (
   UNIQUE KEY `skill_id` (`skill_id`,`part_number`),
   CONSTRAINT `parts_ibfk_1` FOREIGN KEY (`skill_id`) REFERENCES `skills` (`id`),
   CONSTRAINT `parts_chk_1` CHECK ((`part_number` between 1 and 7))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `question_groups` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
@@ -49,7 +49,7 @@ CREATE TABLE `question_groups` (
   PRIMARY KEY (`id`),
   KEY `part_id` (`part_id`),
   CONSTRAINT `question_groups_ibfk_1` FOREIGN KEY (`part_id`) REFERENCES `parts` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `criteria_sets` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
@@ -59,7 +59,7 @@ CREATE TABLE `criteria_sets` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `set_code` (`set_code`),
   CONSTRAINT `criteria_sets_chk_1` CHECK ((`max_raw` > 0))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `questions` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -78,7 +78,7 @@ CREATE TABLE `questions` (
   CONSTRAINT `questions_ibfk_1` FOREIGN KEY (`question_group_id`) REFERENCES `question_groups` (`id`),
   CONSTRAINT `questions_ibfk_2` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`),
   CONSTRAINT `questions_chk_1` CHECK ((`edited_at` >= `created_at`))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `question_options` (
   `question_id` int NOT NULL,
@@ -89,7 +89,7 @@ CREATE TABLE `question_options` (
   CONSTRAINT `question_options_ibfk_1` FOREIGN KEY (`question_id`) REFERENCES `questions` (`id`),
   CONSTRAINT `question_options_chk_1` CHECK ((`option_code` in (_utf8mb4'A',_utf8mb4'B',_utf8mb4'C',_utf8mb4'D'))),
   CONSTRAINT `question_options_chk_2` CHECK ((`is_correct` in (0,1)))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `criteria` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
@@ -103,7 +103,7 @@ CREATE TABLE `criteria` (
   CONSTRAINT `criteria_ibfk_1` FOREIGN KEY (`set_id`) REFERENCES `criteria_sets` (`id`),
   CONSTRAINT `criteria_chk_1` CHECK ((`position` > 0)),
   CONSTRAINT `criteria_chk_2` CHECK ((`max_score` > 0))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `tests` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -113,7 +113,7 @@ CREATE TABLE `tests` (
   PRIMARY KEY (`id`),
   KEY `created_by` (`created_by`),
   CONSTRAINT `tests_ibfk_1` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `test_skills` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
@@ -129,7 +129,7 @@ CREATE TABLE `test_skills` (
   CONSTRAINT `test_skills_ibfk_2` FOREIGN KEY (`skill_id`) REFERENCES `skills` (`id`),
   CONSTRAINT `test_skills_chk_1` CHECK ((`position` > 0)),
   CONSTRAINT `test_skills_chk_2` CHECK ((`limit_time` > 0))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `test_sections` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
@@ -143,7 +143,7 @@ CREATE TABLE `test_sections` (
   CONSTRAINT `test_sections_ibfk_1` FOREIGN KEY (`test_skill_id`) REFERENCES `test_skills` (`id`),
   CONSTRAINT `test_sections_ibfk_2` FOREIGN KEY (`part_id`) REFERENCES `parts` (`id`),
   CONSTRAINT `test_sections_chk_1` CHECK ((`position` > 0))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `test_groups` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
@@ -156,7 +156,7 @@ CREATE TABLE `test_groups` (
   CONSTRAINT `test_groups_ibfk_1` FOREIGN KEY (`test_section_id`) REFERENCES `test_sections` (`id`),
   CONSTRAINT `test_groups_ibfk_2` FOREIGN KEY (`question_group_id`) REFERENCES `question_groups` (`id`),
   CONSTRAINT `test_groups_chk_1` CHECK ((`position` > 0))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `test_questions` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
@@ -173,7 +173,7 @@ CREATE TABLE `test_questions` (
   CONSTRAINT `test_questions_ibfk_2` FOREIGN KEY (`question_id`) REFERENCES `questions` (`id`),
   CONSTRAINT `test_questions_ibfk_3` FOREIGN KEY (`criteria_set_id`) REFERENCES `criteria_sets` (`id`),
   CONSTRAINT `test_questions_chk_1` CHECK ((`position` > 0))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `exams` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -184,7 +184,7 @@ CREATE TABLE `exams` (
   PRIMARY KEY (`id`),
   KEY `created_by` (`created_by`),
   CONSTRAINT `exams_ibfk_1` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `exam_sessions` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -198,7 +198,7 @@ CREATE TABLE `exam_sessions` (
   KEY `exam_id` (`exam_id`),
   CONSTRAINT `exam_sessions_ibfk_1` FOREIGN KEY (`exam_id`) REFERENCES `exams` (`id`),
   CONSTRAINT `exam_sessions_chk_1` CHECK ((`end_join_time` > `start_join_time`))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `exam_session_grader` (
   `exam_session_id` int NOT NULL,
@@ -207,7 +207,7 @@ CREATE TABLE `exam_session_grader` (
   KEY `grader_id` (`grader_id`),
   CONSTRAINT `exam_session_grader_ibfk_1` FOREIGN KEY (`exam_session_id`) REFERENCES `exam_sessions` (`id`),
   CONSTRAINT `exam_session_grader_ibfk_2` FOREIGN KEY (`grader_id`) REFERENCES `users` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `session_tests` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -218,7 +218,7 @@ CREATE TABLE `session_tests` (
   KEY `test_id` (`test_id`),
   CONSTRAINT `session_tests_ibfk_1` FOREIGN KEY (`session_id`) REFERENCES `exam_sessions` (`id`),
   CONSTRAINT `session_tests_ibfk_2` FOREIGN KEY (`test_id`) REFERENCES `tests` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `session_candidates` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -231,7 +231,7 @@ CREATE TABLE `session_candidates` (
   KEY `candidate_id` (`candidate_id`),
   CONSTRAINT `session_candidates_ibfk_1` FOREIGN KEY (`session_id`) REFERENCES `exam_sessions` (`id`),
   CONSTRAINT `session_candidates_ibfk_2` FOREIGN KEY (`candidate_id`) REFERENCES `users` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `submissions` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -248,7 +248,7 @@ CREATE TABLE `submissions` (
   CONSTRAINT `submissions_ibfk_2` FOREIGN KEY (`session_test_id`) REFERENCES `session_tests` (`id`),
   CONSTRAINT `submissions_chk_1` CHECK ((`deadline_at` >= `started_at`)),
   CONSTRAINT `submissions_chk_2` CHECK ((`submitted_at` >= `started_at`))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `submission_skills` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
@@ -265,7 +265,7 @@ CREATE TABLE `submission_skills` (
   CONSTRAINT `submission_skills_ibfk_2` FOREIGN KEY (`skill_id`) REFERENCES `test_skills` (`id`),
   CONSTRAINT `submission_skills_chk_1` CHECK ((`deadline_at` >= `started_at`)),
   CONSTRAINT `submission_skills_chk_2` CHECK ((`ended_at` >= `started_at`))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `submission_items` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
@@ -279,7 +279,7 @@ CREATE TABLE `submission_items` (
   CONSTRAINT `submission_items_ibfk_1` FOREIGN KEY (`submission_id`) REFERENCES `submissions` (`id`),
   CONSTRAINT `submission_items_ibfk_2` FOREIGN KEY (`test_question_id`) REFERENCES `test_questions` (`id`),
   CONSTRAINT `submission_items_chk_1` CHECK ((`display_position` > 0))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `answers` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -292,7 +292,7 @@ CREATE TABLE `answers` (
   UNIQUE KEY `submission_item_id` (`submission_item_id`),
   CONSTRAINT `answers_ibfk_1` FOREIGN KEY (`submission_item_id`) REFERENCES `submission_items` (`id`),
   CONSTRAINT `answers_chk_1` CHECK ((`chosen_option` in (_utf8mb4'A',_utf8mb4'B',_utf8mb4'C',_utf8mb4'D')))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `attempt_item_grades` (
   `id` bigint unsigned NOT NULL AUTO_INCREMENT,
@@ -310,7 +310,7 @@ CREATE TABLE `attempt_item_grades` (
   CONSTRAINT `attempt_item_grades_ibfk_2` FOREIGN KEY (`criteria_set_id`) REFERENCES `criteria_sets` (`id`),
   CONSTRAINT `attempt_item_grades_ibfk_3` FOREIGN KEY (`grader_id`) REFERENCES `users` (`id`),
   CONSTRAINT `attempt_item_grades_chk_1` CHECK ((`raw_score` >= 0))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `grade_details` (
   `item_grade_id` bigint unsigned NOT NULL,
@@ -322,7 +322,7 @@ CREATE TABLE `grade_details` (
   CONSTRAINT `grade_details_ibfk_1` FOREIGN KEY (`item_grade_id`) REFERENCES `attempt_item_grades` (`id`),
   CONSTRAINT `grade_details_ibfk_2` FOREIGN KEY (`criterion_id`) REFERENCES `criteria` (`id`),
   CONSTRAINT `grade_details_chk_1` CHECK ((`score` >= 0))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `grades` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -349,7 +349,7 @@ CREATE TABLE `grades` (
   CONSTRAINT `grades_chk_3` CHECK (((`raw_score` >= 0) and (`raw_score` <= `max_score`))),
   CONSTRAINT `grades_chk_4` CHECK (((`raw_score_scaled` >= 0) and (`raw_score_scaled` <= `max_score_scaled`))),
   CONSTRAINT `grades_chk_5` CHECK ((`published_at` >= `graded_at`))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO skills (skill_code, skill_name) VALUES
 ('listening','Nghe'), ('reading','Đọc'), ('writing','Viết'), ('speaking','Nói');

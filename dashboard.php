@@ -5,8 +5,11 @@ $trang = docChu($_GET, 'trang');
 $ma = (int) docChu($_GET, 'id');
 if (!$nguoiDung) {
     $_SESSION['trang_yeu_cau'] = $trang;
-    $_SESSION['ma_yeu_cau'] = $ma;
-    $_SESSION['ky_yeu_cau'] = (int) docChu($_GET, 'ky');
+    $thamSoTrang = array_intersect_key($_GET, array_flip([
+        'id', 'ky', 'ca', 'che_do', 'ky_nang', 'phan', 'nhom', 'tu_khoa', 'so_trang',
+        'q', 'trang_thai', 'phan_cham', 'cau'
+    ]));
+    $_SESSION['tham_so_trang_yeu_cau'] = array_filter($thamSoTrang, 'is_string');
     chuyenTrang('login.php');
 }
 
