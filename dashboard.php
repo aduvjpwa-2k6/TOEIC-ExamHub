@@ -18,7 +18,6 @@ if (!in_array($trang, $trangChoPhep, true)) {
 
 $tepTrang = [
     'tong-quan' => 'exam/tong-quan.php',
-    'bai-thi' => 'exam/bai-thi.php',
     'quan-ly-tai-khoan' => 'auth/tai-khoan.php',
     'ho-so' => 'auth/ho-so.php',
     'cau-hoi' => 'question/cau-hoi.php',
@@ -26,10 +25,9 @@ $tepTrang = [
     'de-thi' => 'test/de-thi.php',
     'quan-ly-ky-thi' => 'exam/ky-thi.php',
     'ca-thi' => 'exam/ca-thi.php',
-    'theo-doi' => 'exam/theo-doi.php',
     'ky-thi-cua-toi' => 'submissions/lich-thi.php',
     'lam-bai' => 'submissions/lam-bai.php',
-    'cham-bai' => $ma ? 'submissions/cham-bai.php' : 'exam/bai-thi.php',
+    'cham-bai' => $ma ? 'submissions/cham-bai.php' : 'exam/cho-cham.php',
     'ket-qua' => 'submissions/ket-qua.php'
 ];
 

@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../../includes/luot-thi.php';
 require_once __DIR__ . '/../../includes/cham-diem.php';
 
-$bai = motDong("SELECT session_id, full_name FROM submissions
+$bai = motDong("SELECT full_name FROM submissions
     JOIN session_candidates ON session_candidate_id = session_candidates.id
     JOIN users ON users.id = candidate_id JOIN exam_session_grader ON exam_session_id = session_id
     WHERE submissions.id = ? AND grader_id = ? AND submissions.status IN ('submitted','expired') FOR UPDATE",
@@ -43,7 +43,7 @@ if ($guiBieuMau) {
 }
 require $thuMucGiaoDien . '/header.php';
 ?>
-<a href="?trang=theo-doi&id=<?php echo $bai['session_id']; ?>">← Theo dõi ca</a>
+<a href="?trang=cham-bai">← Danh sách chấm bài</a>
 <h2><?php echo hienThi($bai['full_name']); ?></h2>
 <?php foreach ($cacPhan as $phan) {
     $maKyNang = $phan['ma_ky_nang'];

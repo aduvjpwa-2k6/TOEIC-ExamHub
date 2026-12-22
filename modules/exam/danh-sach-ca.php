@@ -20,7 +20,7 @@ require $thuMucGiaoDien . '/header.php';
         <a href="?trang=ca-thi&id=<?= $ca['id'] ?>"><?= $ca['published_at'] ? 'Chi tiết' : 'Sửa' ?></a>
         <?php if (!$ca['published_at']) { maBaoVe(); ?>
             <button name="thao_tac" value="cong-bo" onclick="return confirm('Công bố ca thi này?')">Công bố</button>
-        <?php } else { ?><a href="?trang=theo-doi&id=<?= $ca['id'] ?>">Theo dõi</a><?php } ?>
+        <?php } ?>
     </form></td>
 </tr>
 <?php } ?>

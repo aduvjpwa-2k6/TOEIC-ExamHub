@@ -155,7 +155,6 @@ require $thuMucGiaoDien . '/header.php';
             <p>Chỉ bản nháp đã lưu được công bố. Hãy lưu mọi thay đổi bên dưới trước.</p>
             <button name="thao_tac" value="cong-bo">Công bố bản đã lưu</button>
         <?php } ?>
-        <a href="?trang=theo-doi&id=<?php echo $ma; ?>">Theo dõi ca</a>
     </form>
     <?php } ?>
     <form method="post">

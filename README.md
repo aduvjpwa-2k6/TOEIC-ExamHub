@@ -53,11 +53,11 @@ Ba tài khoản mẫu dùng chung mật khẩu `Toeic123!`. Chỉ dùng các tà
 
 | Tệp hoặc thư mục | Nội dung |
 | --- | --- |
-| index.php, menu.php | Trang giới thiệu và liên kết điều hướng |
+| index.php, templates/layouts/menu.php | Trang giới thiệu và liên kết điều hướng |
 | config.php, includes/connect.php | Cấu hình và kết nối MySQL |
 | includes/database.php | Chạy truy vấn, lấy một dòng, lấy danh sách, trả về mã vừa thêm |
 | login.php, modules/auth/login.php, includes/session.php | Kiểm tra mật khẩu và nhận biết người đã đăng nhập |
-| tai_khoan.php, dashboard.php | Danh sách trang theo quyền và tệp xử lý từng trang |
+| includes/vai-tro.php, dashboard.php | Danh sách trang theo quyền và tệp xử lý từng trang |
 | modules/auth/ho-so.php | Ví dụ ngắn để học cách đọc biểu mẫu, kiểm tra và lưu dữ liệu |
 | modules/question, modules/criteria, modules/test | Câu hỏi, tiêu chí và cấu trúc đề |
 | modules/exam | Kỳ thi, ca thi, phân công và theo dõi |
