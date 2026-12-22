@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cấu Trúc Đề Thi TOEIC 4 Kỹ Năng</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-light: #ebf2ff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --bg: #f9fafb;
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .summary-card h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .summary-card .value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 0.25rem;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    section h2 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .meta {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Cấu Trúc Đề Thi TOEIC 4 Kỹ Năng</h1>
+      <p>Tổng quan chi tiết về thời gian, số lượng câu hỏi và thang điểm chuẩn ETS</p>
+    </header>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <h3>Listening &amp; Reading</h3>
+        <div class="value">120 phút • 200 câu</div>
+        <p class="meta">Thang điểm: 10 – 990</p>
+      </div>
+      <div class="summary-card">
+        <h3>Speaking &amp; Writing</h3>
+        <div class="value">~80 phút • 19 câu</div>
+        <p class="meta">Thang điểm: 0 – 400</p>
+      </div>
+    </div>
+
+    <section>
+      <h2>1. TOEIC Listening &amp; Reading</h2>
+      <p class="meta">Thi trắc nghiệm trên giấy hoặc máy tính • Mỗi kỹ năng tối đa 495 điểm</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kỹ năng</th>
+              <th>Phần thi</th>
+              <th>Số câu</th>
+              <th>Nội dung chi tiết</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="4"><span class="badge">Listening (45 phút)</span></td>
+              <td>Part 1: Photographs</td>
+              <td>6</td>
+              <td>Nghe 4 câu mô tả và chọn đáp án đúng với bức tranh.</td>
+            </tr>
+            <tr>
+              <td>Part 2: Question-Response</td>
+              <td>25</td>
+              <td>Nghe 1 câu hỏi/câu nói và chọn 1 trong 3 câu đáp phù hợp.</td>
+            </tr>
+            <tr>
+              <td>Part 3: Conversations</td>
+              <td>39</td>
+              <td>13 đoạn hội thoại (2–3 người), mỗi đoạn gồm 3 câu hỏi.</td>
+            </tr>
+            <tr>
+              <td>Part 4: Talks</td>
+              <td>30</td>
+              <td>10 bài nói ngắn (thông báo, quảng cáo...), mỗi bài 3 câu hỏi.</td>
+            </tr>
+            <tr>
+              <td rowspan="3"><span class="badge">Reading (75 phút)</span></td>
+              <td>Part 5: Incomplete Sentences</td>
+              <td>30</td>
+              <td>Chọn từ/cụm từ điền vào chỗ trống (ngữ pháp &amp; từ vựng).</td>
+            </tr>
+            <tr>
+              <td>Part 6: Text Completion</td>
+              <td>16</td>
+              <td>4 đoạn văn, mỗi đoạn điền 4 vị trí (từ hoặc cả câu).</td>
+            </tr>
+            <tr>
+              <td>Part 7: Reading Comprehension</td>
+              <td>54</td>
+              <td>Đọc hiểu 10 đoạn đơn (29 câu) và 5 bộ đoạn kép/ba (25 câu).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. TOEIC Speaking &amp; Writing</h2>
+      <p class="meta">Thi trực tiếp trên máy tính • Mỗi kỹ năng tối đa 200 điểm</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kỹ năng</th>
+              <th>Câu hỏi</th>
+              <th>Dạng bài</th>
+              <th>Yêu cầu &amp; Thời gian</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="5"><span class="badge">Speaking (~20 phút)</span></td>
+              <td>Câu 1–2</td>
+              <td>Read a text aloud</td>
+              <td>Đọc to đoạn văn ngắn (45s chuẩn bị, 45s đọc/câu).</td>
+            </tr>
+            <tr>
+              <td>Câu 3–4</td>
+              <td>Describe a picture</td>
+              <td>Miêu tả tranh chi tiết (45s chuẩn bị, 30s nói/câu).</td>
+            </tr>
+            <tr>
+              <td>Câu 5–7</td>
+              <td>Respond to questions</td>
+              <td>Trả lời nhanh câu hỏi phỏng vấn (15s cho câu 5–6, 30s cho câu 7).</td>
+            </tr>
+            <tr>
+              <td>Câu 8–10</td>
+              <td>Respond using information</td>
+              <td>Đọc lịch trình/biểu bảng và trả lời (15s câu 8–9, 30s câu 10).</td>
+            </tr>
+            <tr>
+              <td>Câu 11</td>
+              <td>Express an opinion</td>
+              <td>Trình bày quan điểm về 1 chủ đề (45s chuẩn bị, 60s nói).</td>
+            </tr>
+            <tr>
+              <td rowspan="3"><span class="badge">Writing (~60 phút)</span></td>
+              <td>Câu 1–5</td>
+              <td>Write a sentence based on a picture</td>
+              <td>Viết 1 câu mô tả tranh sử dụng 2 từ khóa cho sẵn (8 phút cho 5 câu).</td>
+            </tr>
+            <tr>
+              <td>Câu 6–7</td>
+              <td>Respond to a written request</td>
+              <td>Đọc và viết email phản hồi theo yêu cầu (10 phút/câu).</td>
+            </tr>
+            <tr>
+              <td>Câu 8</td>
+              <td>Write an opinion essay</td>
+              <td>Viết bài luận tối thiểu 300 từ trình bày quan điểm (30 phút).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Tài liệu tham khảo cấu trúc bài thi TOEIC 4 kỹ năng chuẩn quốc tế.
+    </footer>
+  </div>
+</body>
+</html>
