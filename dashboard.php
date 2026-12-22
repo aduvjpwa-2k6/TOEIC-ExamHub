@@ -7,7 +7,7 @@ if (!$nguoiDung) {
     $_SESSION['trang_yeu_cau'] = $trang;
     $thamSoTrang = array_intersect_key($_GET, array_flip([
         'id', 'ky', 'ca', 'che_do', 'ky_nang', 'phan', 'nhom', 'tu_khoa', 'so_trang',
-        'q', 'trang_thai', 'phan_cham', 'cau'
+        'q', 'trang_thai', 'phan_cham', 'cau', 'tab'
     ]));
     $_SESSION['tham_so_trang_yeu_cau'] = array_filter($thamSoTrang, 'is_string');
     chuyenTrang('login.php');

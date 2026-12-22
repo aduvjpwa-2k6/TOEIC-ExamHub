@@ -21,6 +21,14 @@ $dangThi = motDong("SELECT submissions.id FROM submissions JOIN session_candidat
 $moDapAn = gioMayChu() >= $lich['end_join_time'] && !$dangThi;
 $cacKyNang = cacPhanCuaLuot($ma);
 $diemTheoKyNang = array_column(danhSach('SELECT * FROM grades WHERE submission_id = ?', [$ma]), null, 'skill');
+$diemNgheDoc = [];
+foreach ($cacKyNang as $phan) {
+    $diem = $diemTheoKyNang[$phan['ma_ky_nang']] ?? null;
+    if (tracNghiem($phan['skill_code']) && $diem && $diem['status'] === 'final'
+        && $diem['published_at'] && $diem['raw_score_scaled'] !== null) {
+        $diemNgheDoc[$phan['skill_code']] = $diem['raw_score_scaled'];
+    }
+}
 $dinhDangDiem = static fn ($so) => $so === null ? '—' : rtrim(rtrim(number_format((float) $so, 2, ',', '.'), '0'), ',');
 $tieuDeTrang = $lich['title'];
 require $thuMucGiaoDien . '/header.php';
@@ -37,6 +45,10 @@ require $thuMucGiaoDien . '/header.php';
 
 <section class="result-section" aria-labelledby="diem-ky-nang">
     <h2 id="diem-ky-nang">Điểm theo kỹ năng</h2>
+    <?php if (count($diemNgheDoc) === 2) { ?>
+        <p class="result-notice">Listening + Reading · TOEIC mô phỏng
+            <strong><?= $dinhDangDiem(array_sum($diemNgheDoc)) ?>/990</strong></p>
+    <?php } ?>
     <?php if (!$cacKyNang) { ?><p>Chưa có điểm kỹ năng cho bài thi này.</p><?php } ?>
     <div class="result-score-grid">
     <?php foreach ($cacKyNang as $phan) {
@@ -44,12 +56,15 @@ require $thuMucGiaoDien . '/header.php';
         $daCongBo = $diem && $diem['status'] === 'final' && $diem['published_at'];
         ?>
         <div class="result-score">
-            <h3><?= hienThi($phan['skill_name']) ?></h3>
+            <h3><?= hienThi(tenKyNang($phan['skill_code'])) ?></h3>
             <?php if ($daCongBo) { ?>
-                <p class="result-score-value"><?= $dinhDangDiem($diem['raw_score']) ?> <span>/ <?= $dinhDangDiem($diem['max_score']) ?></span></p>
-                <p class="result-meta">Điểm thô</p>
                 <?php if ($diem['raw_score_scaled'] !== null) { ?>
-                    <p class="result-scale">Quy đổi mô phỏng <strong><?= $dinhDangDiem($diem['raw_score_scaled']) ?> / <?= $dinhDangDiem($diem['max_score_scaled']) ?></strong></p>
+                    <p class="result-score-value"><?= $dinhDangDiem($diem['raw_score_scaled']) ?> <span>/ <?= $dinhDangDiem($diem['max_score_scaled']) ?></span></p>
+                    <p class="result-meta">Điểm TOEIC mô phỏng</p>
+                    <p class="result-scale">Điểm thô <?= $dinhDangDiem($diem['raw_score']) ?>/<?= $dinhDangDiem($diem['max_score']) ?></p>
+                <?php } else { ?>
+                    <p class="result-score-value"><?= $dinhDangDiem($diem['raw_score']) ?> <span>/ <?= $dinhDangDiem($diem['max_score']) ?></span></p>
+                    <p class="result-meta">Điểm thô</p>
                 <?php } ?>
             <?php } else { ?>
                 <p><span class="result-badge"><?= ($diem['status'] ?? null) === 'final' ? 'Chờ công bố điểm' : 'Chờ chấm' ?></span></p>
@@ -70,7 +85,7 @@ require $thuMucGiaoDien . '/header.php';
         $daCongBo = $diem && $diem['status'] === 'final' && $diem['published_at'];
         $tuDong = tracNghiem($phan['skill_code']); ?>
         <details class="result-review">
-            <summary><?= hienThi($phan['skill_name']) ?></summary>
+            <summary><?= hienThi(tenKyNang($phan['skill_code'])) ?></summary>
             <div class="result-review-content">
                 <?php if ($daCongBo && trim($diem['comment'] ?? '') !== '') { ?>
                     <div class="result-notice"><strong>Nhận xét chung</strong><p class="van-ban"><?= hienThi($diem['comment']) ?></p></div>
@@ -106,7 +121,8 @@ require $thuMucGiaoDien . '/header.php';
                                 $chiTiet = danhSach('SELECT criteria.name, max_score, grade_details.score, grade_details.comment
                                     FROM grade_details JOIN criteria ON criterion_id = criteria.id WHERE item_grade_id = ?
                                     ORDER BY criteria.position', [$phieu['id']]); ?>
-                                <p><strong><?= $dinhDangDiem($phieu['raw_score']) ?> điểm</strong> · <?= hienThi($phieu['full_name']) ?></p>
+                                <p><strong><?= $dinhDangDiem($phieu['raw_score']) ?>/<?= $dinhDangDiem($phieu['muc_toi_da']) ?> điểm thô</strong>
+                                    · <?= hienThi($phieu['full_name']) ?></p>
                                 <?php if ($phieu['comment']) { ?><p class="van-ban"><?= hienThi($phieu['comment']) ?></p><?php } ?>
                                 <?php if ($chiTiet) { ?>
                                     <ul class="result-options">

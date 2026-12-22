@@ -1,0 +1,83 @@
+/* Kiểu dùng chung cho nút, thẻ nội dung và điều hướng theo trang. */
+.quan-ly .ui-card {
+    border: 1px solid #d8e2f1;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.quan-ly .ui-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.quan-ly .ui-button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 15px;
+    margin: 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    text-align: center;
+    font-size: .92rem;
+    font-weight: 650;
+    line-height: 1.3;
+    text-decoration: none;
+}
+.quan-ly .ui-button-primary { background: #244cce; color: #fff; }
+.quan-ly .ui-button-primary:hover { background: #1e3da5; }
+.quan-ly .ui-button-outline { background: #fff; color: #24479a; border-color: #9eafcf; }
+.quan-ly .ui-button-outline:hover { background: #eef3ff; border-color: #536fb4; }
+.quan-ly .ui-button-quiet { background: transparent; color: #344968; }
+.quan-ly .ui-button-quiet:hover { background: #e9eff8; }
+.quan-ly .ui-button:disabled,
+.quan-ly .ui-button:disabled:hover {
+    background: #edf1f6;
+    color: #54647d;
+    border-color: #d8e2ef;
+    cursor: not-allowed;
+}
+.quan-ly :is(.ui-button, .ui-tabs a):focus-visible {
+    outline: 2px solid #2454d5;
+    outline-offset: 3px;
+}
+
+.ui-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #eaf0f8;
+    color: #364f73;
+    font-size: .8rem;
+    font-weight: 650;
+    line-height: 1.35;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.ui-badge.cho-cham { background: #fff2d8; color: #734b11; }
+.ui-badge.cho-cong-bo { background: #eaf0ff; color: #244a9d; }
+.ui-badge.da-cong-bo { background: #def4e9; color: #155b3b; }
+
+.ui-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    border-bottom: 1px solid #d8e2f1;
+    margin: 0 0 18px;
+}
+.quan-ly .ui-tabs a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-bottom: 3px solid transparent;
+    color: #425676;
+    text-decoration: none;
+}
+.quan-ly .ui-tabs a:hover { background: #eaf0fa; }
+.quan-ly .ui-tabs a[aria-current] { border-bottom-color: #244cce; color: #244cce; }

@@ -1,6 +1,8 @@
 (() => {
     const byId = id => document.getElementById(id);
-    const [chosen, sets, skills, parts, outline, templates, deDaCo, chiXem] = JSON.parse(byId('test-data').textContent);
+    const [chosen, sets, skills, parts, outline, templates, deDaCo, chiXem, thangCham] = JSON.parse(byId('test-data').textContent);
+    const skillIds = new Map(parts.map(part => [part.skill_code, part.skill_id]));
+    const skillName = code => skills[skillIds.get(code)];
     const dialog = byId('picker');
     const rubrics = byId('rubrics');
     const search = byId('search');
@@ -34,7 +36,7 @@
 
     function description(q) {
         const box = element('div', q.question_text || 'Nghe đoạn ghi âm');
-        box.prepend(element('small', '#' + q.question_id + ' · ' + q.skill_name +
+        box.prepend(element('small', '#' + q.question_id + ' · ' + skillName(q.skill_code) +
             ' · Phần ' + q.part_number + (q.la_nhom ? ' · Nhóm ' + q.question_group_id : '')));
         appendMedia(box, q, true);
         return box;
@@ -120,6 +122,8 @@
 
     const mauDe = byId('mau-de');
     const statusDe = byId('trang-thai-de');
+    const timeGrid = byId('thoi-luong-de');
+    const timeFields = [...timeGrid.children];
     let mauDangSoan = mauDe.value;
     let dangBoc = false;
     let nhomCanThay = null;
@@ -130,28 +134,68 @@
 
     function hienMau() {
         const overview = byId('cau-truc-mau');
+        timeGrid.append(...timeFields);
         overview.replaceChildren();
         const codes = templates[mauDe.value] || [];
-        for (const item of document.querySelectorAll('[data-time-skill]')) {
+        byId('thoi-luong-rieng').hidden = codes.length > 0;
+        for (const item of timeFields) {
             const active = codes.includes(item.dataset.timeSkill);
             item.hidden = codes.length > 0 && !active;
-            item.style.order = active ? codes.indexOf(item.dataset.timeSkill) : 0;
+            item.querySelector('[data-skill-time-label]').textContent =
+                active ? 'Thời lượng (giây)' : skillName(item.dataset.timeSkill) + ' (giây)';
             item.querySelector('[data-pick-skill]').hidden = chiXem || deTheoMau();
         }
+        let saiSoCau = 0;
+        let tongCan = 0;
         for (const code of codes) {
-            const first = parts.find(part => part.skill_code === code);
             const section = element('section');
-            section.className = 'test-overview-skill';
-            section.append(element('h3', skills[first.skill_id]));
+            section.className = 'ui-card test-overview-skill';
+            section.setAttribute('aria-label', skillName(code));
+            const heading = element('div');
+            heading.className = 'test-skill-heading';
+            heading.append(element('h3', skillName(code)));
+            const list = element('ul');
+            let soDaChon = 0;
+            let soCanChon = 0;
             for (const [number, [total]] of Object.entries(outline[code])) {
                 const count = chosen.filter(q => q.skill_code === code && String(q.part_number) === number).length;
-                const status = element('span', partLabel(code, Number(number)) + ' · ' + count + '/' + total);
-                if (count === total) status.className = 'test-part-ready';
-                section.append(status);
+                soDaChon += count;
+                soCanChon += total;
+                if (count !== total) saiSoCau++;
+                const line = element('li');
+                const status = element('span', count + '/' + total);
+                status.className = 'ui-badge' + (count === total ? ' da-cong-bo' : '');
+                line.append(element('span', partLabel(code, Number(number))), status);
+                list.append(line);
             }
+            tongCan += soCanChon;
+            const total = element('span', soDaChon + '/' + soCanChon + ' câu');
+            total.className = 'ui-badge' + (soDaChon === soCanChon ? ' da-cong-bo' : '');
+            heading.append(total);
+            const timeField = timeFields.find(item => item.dataset.timeSkill === code);
+            section.append(heading, list, timeField);
             overview.append(section);
         }
         byId('boc-de').disabled = dangBoc || !mauDe.value;
+        const save = byId('luu-de-thi');
+        if (save) {
+            let lyDo = '';
+            if (dangBoc) {
+                lyDo = 'Đang tạo đề.';
+            } else if (deTheoMau() && !mauDe.value) {
+                lyDo = 'Chọn cấu hình đề để bắt đầu.';
+            } else if (mauDe.value !== mauDangSoan) {
+                lyDo = 'Bấm Tạo đề ngẫu nhiên để áp dụng mẫu đã chọn.';
+            } else if (codes.length && (saiSoCau || chosen.length !== tongCan)) {
+                lyDo = 'Đề phải đủ ' + tongCan + ' câu theo số lượng của từng Part.';
+            } else if (!chosen.length) {
+                lyDo = 'Chọn câu hỏi trước khi lưu.';
+            } else if (chosen.some(q => manual(q) && !q.criteria_set_id)) {
+                lyDo = 'Gán bộ tiêu chí cho các câu tự luận trước khi lưu.';
+            }
+            save.disabled = Boolean(lyDo);
+            byId('trang-thai-luu').textContent = lyDo;
+        }
     }
 
     function yeuCauBoc(them = {}) {
@@ -214,7 +258,12 @@
         const first = replacement[0];
         const results = byId('results');
         const part7 = first.skill_code === 'reading' && first.part_number === 7;
-        const segments = part7 ? (first.passage || '').replaceAll('\r', '').split('\n---\n').length : 0;
+        let segments = 0;
+        if (part7) {
+            segments = first.passage?.trim()
+                ? first.passage.replaceAll('\r', '').split('\n---\n').length
+                : (first.image_url && replacement.length === 5 ? 2 : 1);
+        }
         const response = await fetch('?' + yeuCauBoc({
             cong_viec: 'thay', page, q: search.elements.q.value, ma_ky_nang: first.skill_code,
             so_part: first.part_number, so_cau: replacement.length, so_doan: segments
@@ -264,7 +313,7 @@
         const page = previewPages[previewIndex];
         const q = page.group[0];
         const section = partLabel(q.skill_code, q.part_number);
-        byId('preview-position').textContent = q.skill_name + ' · ' + section +
+        byId('preview-position').textContent = skillName(q.skill_code) + ' · ' + section +
             ' · ' + (previewIndex + 1) + '/' + previewPages.length;
         byId('preview-previous').disabled = previewIndex === 0;
         byId('preview-next').disabled = previewIndex === previewPages.length - 1;
@@ -319,16 +368,17 @@
         target.replaceChildren();
         tree.forEach((skill, skillIndex) => {
             const first = skill[0][0][0];
-            const skillId = Object.keys(skills).find(id => skills[id] === first.skill_name);
+            const skillId = skillIds.get(first.skill_code);
+            const label = skillName(first.skill_code);
             const section = element('section');
             section.className = 'test-skill';
             const heading = element('div');
             heading.id = target.id + '-skill-' + first.skill_code;
             heading.className = 'actions';
             const seconds = byId('time-' + skillId)?.value;
-            heading.append(element('h3', first.skill_name + ' · ' + skill.flat(2).length + ' câu' +
+            heading.append(element('h3', label + ' · ' + skill.flat(2).length + ' câu' +
                 (preview && seconds ? ' · ' + seconds + ' giây' : '')));
-            if (!preview && !chiXem && !deTheoMau()) moveControls(heading, tree, skillIndex, tree, first.skill_name);
+            if (!preview && !chiXem && !deTheoMau()) moveControls(heading, tree, skillIndex, tree, label);
             section.append(heading);
             skill.forEach((part, partIndex) => {
                 const item = part[0][0];
@@ -419,9 +469,9 @@
             byId('open-rubrics').textContent = pending ? 'Gán bộ tiêu chí (' + pending + ' câu chưa gán)' : 'Gán bộ tiêu chí';
             byId('open-preview').disabled = !chosen.length;
             byId('open-candidate-preview').disabled = !chosen.length;
+            byId('preview-availability').textContent = chosen.length ? '' : 'Có thể xem trước sau khi đề có câu hỏi.';
         }
         renderTree(byId('chosen'), false);
-        if (!chosen.length) byId('chosen').textContent = 'Chọn mẫu đề và bấm Tạo đề ngẫu nhiên.';
         hienMau();
     }
 
@@ -555,16 +605,28 @@
             const label = element('label', 'Bộ tiêu chí cho câu #' + q.question_id);
             const select = element('select');
             select.id = 'rubric-' + q.question_id;
+            const ghiChu = element('small');
+            ghiChu.id = select.id + '-thang-diem';
+            select.setAttribute('aria-describedby', ghiChu.id);
             label.htmlFor = select.id;
             select.add(new Option('Chọn bộ tiêu chí', ''));
             for (const set of sets) select.add(new Option(set.name + ' · ' + set.max_raw + ' điểm', set.id));
             select.value = rubricDraft.get(q);
             select.disabled = !sets.length;
+            function hienThangDiem() {
+                const set = rubricFor(select.value);
+                const toiDa = thangCham[q.skill_code][q.part_number];
+                ghiChu.textContent = !set ? 'Mẫu TOEIC: tối đa ' + toiDa + ' điểm/câu.'
+                    : Number(set.max_raw) === toiDa ? 'Thang của mẫu: ' + toiDa + ' điểm/câu.'
+                    : 'Chấm trên ' + Number(set.max_raw) + ' điểm và chuẩn hóa về ' + toiDa + ' điểm khi quy đổi.';
+            }
             select.onchange = () => {
                 rubricDraft.set(q, select.value);
+                hienThangDiem();
                 updateRubricSummary();
             };
-            label.append(select);
+            hienThangDiem();
+            label.append(select, ghiChu);
             row.append(description(q), label);
             list.append(row);
         }

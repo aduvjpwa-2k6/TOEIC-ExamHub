@@ -96,3 +96,8 @@ function tracNghiem($maKyNang)
 {
     return $maKyNang === 'reading' || $maKyNang === 'listening';
 }
+
+function tenKyNang($maKyNang)
+{
+    return ucfirst($maKyNang);
+}

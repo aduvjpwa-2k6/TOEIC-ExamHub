@@ -25,6 +25,17 @@ function soDoanPart7($doanVan)
     return count(explode("\n---\n", $doanVan));
 }
 
+// Ngữ liệu ảnh không có dấu phân đoạn. Đề mẫu có 5 câu cho nhóm
+// nhiều đoạn và 2–4 câu cho một đoạn.
+function loaiNhomPart7($nhom)
+{
+    $dau = $nhom[0];
+    if (trim((string) $dau['passage']) === '' && $dau['image_url']) {
+        return count($nhom) === 5 ? 2 : 1;
+    }
+    return soDoanPart7($dau['passage']);
+}
+
 function gomCauTheoPart($cacCau)
 {
     $cacPart = [];
@@ -42,42 +53,51 @@ function loiCauTrucMau($cacCau, $mau)
         return 'Hãy chọn mẫu đề TOEIC.';
     }
     $cacKyNang = $cacMau[$mau];
-    $quyTac = cauTrucMauDe();
     $cacPart = gomCauTheoPart($cacCau);
     if (array_keys($cacPart) !== $cacKyNang) {
         return 'Đề phải có đủ kỹ năng theo đúng thứ tự của mẫu.';
     }
     foreach ($cacKyNang as $kyNang) {
-        if (array_keys($cacPart[$kyNang]) !== array_keys($quyTac[$kyNang])) {
-            return ucfirst($kyNang) . ' phải có đủ Part theo đúng thứ tự.';
+        $loi = loiCauTrucKyNang($kyNang, $cacPart[$kyNang]);
+        if ($loi !== '') {
+            return $loi;
         }
-        foreach ($quyTac[$kyNang] as $part => $chiTieu) {
-            $nhom = $cacPart[$kyNang][$part];
-            $nhan = ucfirst($kyNang) . ' Part ' . $part;
-            $tongCau = 0;
-            $soBo = [0, 0];
-            $soCau = [0, 0];
-            foreach ($nhom as $cacCauNhom) {
-                $so = count($cacCauNhom);
-                $tongCau += $so;
-                if ($kyNang === 'reading' && $part === 7) {
-                    $soDoan = soDoanPart7($cacCauNhom[0]['passage']);
-                    if ($soDoan > 3 || $so < 2) {
-                        return $nhan . ' có nhóm không đúng cấu trúc.';
-                    }
-                    $loai = $soDoan === 1 ? 0 : 1;
-                    $soBo[$loai]++;
-                    $soCau[$loai] += $so;
-                } elseif ($so !== intdiv($chiTieu[0], $chiTieu[1])) {
-                    return $nhan . ' có câu hoặc nhóm chưa đủ số câu.';
+    }
+    return '';
+}
+
+function loiCauTrucKyNang($kyNang, $cacPart)
+{
+    $quyTac = cauTrucMauDe();
+    if (array_keys($cacPart) !== array_keys($quyTac[$kyNang])) {
+        return ucfirst($kyNang) . ' phải có đủ Part theo đúng thứ tự.';
+    }
+    foreach ($quyTac[$kyNang] as $part => $chiTieu) {
+        $nhom = $cacPart[$part];
+        $nhan = ucfirst($kyNang) . ' Part ' . $part;
+        $tongCau = 0;
+        $soBo = [0, 0];
+        $soCau = [0, 0];
+        foreach ($nhom as $cacCauNhom) {
+            $so = count($cacCauNhom);
+            $tongCau += $so;
+            if ($kyNang === 'reading' && $part === 7) {
+                $soDoan = loaiNhomPart7($cacCauNhom);
+                if ($soDoan > 3 || ($soDoan === 1 && ($so < 2 || $so > 4)) || ($soDoan > 1 && $so !== 5)) {
+                    return $nhan . ' có nhóm không đúng cấu trúc.';
                 }
+                $loai = $soDoan === 1 ? 0 : 1;
+                $soBo[$loai]++;
+                $soCau[$loai] += $so;
+            } elseif ($so !== intdiv($chiTieu[0], $chiTieu[1])) {
+                return $nhan . ' có câu hoặc nhóm chưa đủ số câu.';
             }
-            if ($tongCau !== $chiTieu[0] || count($nhom) !== $chiTieu[1]) {
-                return $nhan . ' cần đủ ' . $chiTieu[0] . ' câu.';
-            }
-            if ($kyNang === 'reading' && $part === 7 && ($soBo !== [10, 5] || $soCau !== [29, 25])) {
-                return $nhan . ' cần 10 bộ đoạn đơn với 29 câu và 5 bộ đoạn kép/ba với 25 câu.';
-            }
+        }
+        if ($tongCau !== $chiTieu[0] || count($nhom) !== $chiTieu[1]) {
+            return $nhan . ' cần đủ ' . $chiTieu[0] . ' câu.';
+        }
+        if ($kyNang === 'reading' && $part === 7 && ($soBo !== [10, 5] || $soCau !== [29, 25])) {
+            return $nhan . ' cần 10 bộ đoạn đơn với 29 câu và 5 bộ đoạn kép/ba với 25 câu.';
         }
     }
     return '';
@@ -112,11 +132,11 @@ function bocPartTheoMau($cacNhom, $kyNang, $part, $chiTieu)
         $don = [];
         $nhieu = [];
         foreach ($cacNhom as $nhom) {
-            $soDoan = soDoanPart7($nhom[0]['passage']);
-            if ($soDoan === 1 && count($nhom) >= 2) {
+            $soDoan = loaiNhomPart7($nhom);
+            if ($soDoan === 1 && count($nhom) >= 2 && count($nhom) <= 4) {
                 $don[] = $nhom;
             }
-            if ($soDoan >= 2 && $soDoan <= 3 && count($nhom) >= 2) {
+            if ($soDoan >= 2 && $soDoan <= 3 && count($nhom) === 5) {
                 $nhieu[] = $nhom;
             }
         }

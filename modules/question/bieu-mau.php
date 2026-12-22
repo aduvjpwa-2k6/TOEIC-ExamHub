@@ -1,6 +1,6 @@
 <?php
 $doiTuong = $taoNhom ? 'nhóm câu hỏi' : 'câu hỏi';
-$tieuDeTrang = ($nhom ? 'Chi tiết ' : 'Tạo ') . $doiTuong . ' · ' . $phan['skill_name'] . ' · Part ' . $phan['part_number'];
+$tieuDeTrang = ($nhom ? 'Chi tiết ' : 'Tạo ') . $doiTuong . ' · ' . tenKyNang($phan['skill_code']) . ' · Part ' . $phan['part_number'];
 $cacBo = $truong['lua_chon'] ? [] : danhSachBoTieuChi();
 $soDong = max(count($cacCau), $taoNhom ? ($soCauNhom ?: 2) : 1);
 require $thuMucGiaoDien . '/header.php';
@@ -8,7 +8,7 @@ require $thuMucGiaoDien . '/header.php';
 <div class="actions">
     <a href="?trang=<?= hienThi($kho) ?>">← Ngân hàng câu hỏi</a>
     <?php if (!empty($cacCau[0]['id'])) { ?>
-        <a class="nut cancel" href="?trang=<?= hienThi($kho) ?>&amp;che_do=xem-truoc&amp;id=<?= $cacCau[0]['id'] ?>">Xem trước như thí sinh</a>
+        <a class="nut cancel" href="?trang=<?= hienThi($kho) ?>&amp;che_do=xem-truoc&amp;id=<?= $cacCau[0]['id'] ?>">Xem trước</a>
     <?php } ?>
 </div>
 <form method="post" enctype="multipart/form-data" class="editor wide" id="question-editor">

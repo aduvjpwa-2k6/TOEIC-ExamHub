@@ -6,16 +6,20 @@ function nhomNguonHopLe($kyNangLoc, $partLoc)
     $cotBo = $nhom9 ? 'criteria_set_id' : 'default_criteria_set_id';
     $audio = $nhom9 ? 'audio' : 'audio_url';
     $anh = $nhom9 ? 'image' : 'image_url';
-    $maBo = "COALESCE(q.$cotBo, (SELECT tq.criteria_set_id FROM test_questions tq
-              WHERE tq.question_id=q.id AND tq.criteria_set_id IS NOT NULL ORDER BY tq.id DESC LIMIT 1))";
+    $maBo = "COALESCE(q.$cotBo, (SELECT CASE WHEN b.set_code IN ('EH219-3','EH219-4','EH219-5')
+                THEN COALESCE(mau.id, b.id) ELSE b.id END
+              FROM test_questions tq JOIN criteria_sets b ON b.id=tq.criteria_set_id
+              WHERE tq.question_id=q.id ORDER BY tq.id DESC LIMIT 1), mau.id)";
     $danhSach = danhSach("SELECT q.id AS question_id, q.question_text, q.question_group_id, p.part_number,
         k.skill_code, k.skill_name, g.instruction, g.passage_text AS passage, g.$audio AS audio_url,
         g.$anh AS image_url, $maBo AS criteria_set_id
         FROM questions q JOIN question_groups g ON g.id=q.question_group_id
         JOIN parts p ON p.id=g.part_id JOIN skills k ON k.id=p.skill_id
+        LEFT JOIN criteria_sets mau ON mau.set_code = CONCAT('EH-TOEIC-', k.skill_code, '-', p.part_number)
         WHERE (?='' OR k.skill_code=?) AND (?=0 OR p.part_number=?)
         ORDER BY q.id", [$kyNangLoc, $kyNangLoc, $partLoc, $partLoc]);
     $cacPart = gomCauTheoPart($danhSach);
+    $boDaKiem = [];
     foreach ($cacPart as $kyNang => $cacNhomPart) {
         foreach ($cacNhomPart as $part => $cacNhom) {
             foreach ($cacNhom as $id => $nhom) {
@@ -33,10 +37,13 @@ function nhomNguonHopLe($kyNangLoc, $partLoc)
                             kiemTra(array_keys($phuongAn['lua_chon']) === $truong['lua_chon'], 'Chưa đủ phương án.');
                         } else {
                             kiemTra($cau['criteria_set_id'] && $cau['question_text'], 'Thiếu câu hỏi hoặc tiêu chí.');
-                            $bo = motDong('SELECT b.max_raw, SUM(c.max_score) AS tong FROM criteria_sets b
-                                LEFT JOIN criteria c ON c.set_id=b.id WHERE b.id=? GROUP BY b.id, b.max_raw', [$cau['criteria_set_id']]);
-                            kiemTra($bo && $bo['max_raw'] > 0 && ($bo['tong'] === null || $bo['tong'] == $bo['max_raw']),
-                                'Bộ tiêu chí không hợp lệ.');
+                            $idBo = $cau['criteria_set_id'];
+                            if (!isset($boDaKiem[$idBo])) {
+                                $bo = motDong('SELECT * FROM criteria_sets WHERE id = ?', [$idBo]);
+                                $cacMuc = danhSach('SELECT max_score FROM criteria WHERE set_id = ?', [$idBo]);
+                                kiemTraBoCham($bo, $cacMuc);
+                                $boDaKiem[$idBo] = true;
+                            }
                         }
                     }
                 } catch (Exception $loi) {
@@ -67,7 +74,7 @@ if (docChu($_GET, 'cong_viec') === 'thay') {
     $tuKhoa = docChu($_GET, 'q');
     $trangSo = max(1, (int) docChu($_GET, 'page'));
     foreach ($nguon[$kyNangLoc][$partLoc] ?? [] as $nhom) {
-        if (count($nhom) !== $soCauCan || ($soDoanCan && soDoanPart7($nhom[0]['passage']) !== $soDoanCan)) {
+        if (count($nhom) !== $soCauCan || ($soDoanCan && loaiNhomPart7($nhom) !== $soDoanCan)) {
             continue;
         }
         foreach ($nhom as $cau) {

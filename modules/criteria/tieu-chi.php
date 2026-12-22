@@ -1,6 +1,7 @@
 <?php
+require_once __DIR__ . '/../../includes/tieu-chi.php';
 $cotBoMacDinh = cauTrucNhom9() ? 'criteria_set_id' : 'default_criteria_set_id';
-$bo = ['set_code' => '', 'name' => '', 'max_raw' => 5];
+$bo = ['set_code' => '', 'name' => '', 'max_raw' => 5, 'scoring_guide' => ''];
 $thanhPhan = [];
 $daDung = false;
 $daGanMacDinh = false;
@@ -23,7 +24,15 @@ if ($taoBanSao) {
     $bo['name'] = mb_substr('Bản sao · ' . $tenBoGoc, 0, 150);
 }
 
+$cachCham = ['tong-the' => 'sum', 'chi-tiet' => 'sum', 'theo-muc' => 'levels', 'trung-binh' => 'average'];
+$tenCachCham = ['tong-the' => 'Tổng thể', 'chi-tiet' => 'Cộng điểm tiêu chí',
+    'theo-muc' => 'Chấm theo mức', 'trung-binh' => 'Trung bình tiêu chí'];
 $kieuCham = $thanhPhan ? 'chi-tiet' : 'tong-the';
+if (($bo['aggregation'] ?? '') === 'average') {
+    $kieuCham = 'trung-binh';
+} elseif (($bo['aggregation'] ?? '') === 'levels') {
+    $kieuCham = 'theo-muc';
+}
 $loiBieuMau = '';
 $viTriLoi = '';
 if ($guiBieuMau) {
@@ -33,6 +42,7 @@ if ($guiBieuMau) {
         $bo['set_code'] = docChu($_POST, 'ky_hieu');
         $bo['name'] = docChu($_POST, 'ten');
         $bo['max_raw'] = docChu($_POST, 'toi_da');
+        $bo['scoring_guide'] = docChu($_POST, 'huong_dan_cham');
         $thanhPhan = [];
         foreach (docMang($_POST, 'muc') as $muc) {
             if (!is_array($muc)) {
@@ -61,7 +71,8 @@ if ($guiBieuMau) {
 
         $maLuu = $taoBanSao ? 0 : $ma;
         $viTriLoi = 'kieu-cham';
-        kiemTra(in_array($kieuCham, ['tong-the', 'chi-tiet'], true), 'Hãy chọn cách chấm.');
+        kiemTra(isset($cachCham[$kieuCham]), 'Hãy chọn cách chấm.');
+        $cheDo = $cachCham[$kieuCham];
         $viTriLoi = 'ky-hieu';
         $kyHieu = batBuoc('ky_hieu', 'Mã bộ', 64);
         kiemTra(!motDong('SELECT id FROM criteria_sets WHERE set_code = ? AND id <> ?', [$kyHieu, $maLuu]),
@@ -71,11 +82,16 @@ if ($guiBieuMau) {
         $viTriLoi = 'diem-toi-da';
         $toiDa = phanTramDiem($bo['max_raw']);
         kiemTra($toiDa > 0, 'Điểm tối đa của bộ phải lớn hơn 0.');
+        if ($cheDo === 'average' || $cheDo === 'levels') {
+            kiemTra($toiDa % 100 === 0, 'Cách chấm này cần điểm tối đa là số nguyên.');
+        }
+        $viTriLoi = 'huong-dan-cham';
+        kiemTra(mb_strlen($bo['scoring_guide']) <= 6000, 'Hướng dẫn chấm dài tối đa 6000 ký tự.');
 
         $tong = 0;
         $viTriDaDung = [];
         $cacMucLuu = [];
-        if ($kieuCham === 'chi-tiet') {
+        if ($kieuCham === 'chi-tiet' || $kieuCham === 'trung-binh') {
             foreach ($thanhPhan as $i => $muc) {
                 if ($muc['name'] === '' && $muc['max_score'] === '' && $muc['description'] === '') {
                     continue;
@@ -104,7 +120,13 @@ if ($guiBieuMau) {
             }
             $viTriLoi = 'tong-diem';
             kiemTra($cacMucLuu, 'Hãy thêm ít nhất một tiêu chí hoặc chọn Chấm tổng thể.');
-            if ($tong !== $toiDa) {
+            if ($cheDo === 'average') {
+                $cacMucKiemTra = [];
+                foreach ($cacMucLuu as $muc) {
+                    $cacMucKiemTra[] = ['max_score' => $muc[3]];
+                }
+                kiemTraBoCham(['aggregation' => $cheDo, 'max_raw' => $bo['max_raw']], $cacMucKiemTra);
+            } elseif ($tong !== $toiDa) {
                 $chenhLech = abs($toiDa - $tong) / 100;
                 $huong = $tong < $toiDa ? 'Còn thiếu ' : 'Vượt ';
                 throw new Exception('Đã phân bổ ' . ($tong / 100) . '/' . ($toiDa / 100) . ' điểm. '
@@ -115,12 +137,12 @@ if ($guiBieuMau) {
         // Chỉ ghi sau khi cả bộ và các tiêu chí đều hợp lệ.
         $viTriLoi = '';
         if ($maLuu > 0) {
-            thucHien('UPDATE criteria_sets SET set_code=?, name=?, max_raw=? WHERE id=?',
-                [$kyHieu, $ten, $toiDa / 100, $maLuu]);
+            thucHien('UPDATE criteria_sets SET set_code=?, name=?, max_raw=?, aggregation=?, scoring_guide=? WHERE id=?',
+                [$kyHieu, $ten, $toiDa / 100, $cheDo, $bo['scoring_guide'], $maLuu]);
             thucHien('DELETE FROM criteria WHERE set_id=?', [$maLuu]);
         } else {
-            $maLuu = themMoi('INSERT INTO criteria_sets (set_code, name, max_raw) VALUES (?, ?, ?)',
-                [$kyHieu, $ten, $toiDa / 100]);
+            $maLuu = themMoi('INSERT INTO criteria_sets (set_code, name, max_raw, aggregation, scoring_guide) VALUES (?, ?, ?, ?, ?)',
+                [$kyHieu, $ten, $toiDa / 100, $cheDo, $bo['scoring_guide']]);
         }
         foreach ($cacMucLuu as $muc) {
             thucHien('INSERT INTO criteria (set_id, position, name, description, max_score) VALUES (?, ?, ?, ?, ?)',
@@ -169,7 +191,12 @@ if (!$ma && !$themMoi) {
     <?php foreach ($cacBo as $dong) { ?>
         <tr>
             <td><strong><?= hienThi($dong['name']) ?></strong><small><?= hienThi($dong['set_code']) ?></small></td>
-            <td><?= $dong['so_muc'] ? 'Theo tiêu chí · ' . $dong['so_muc'] . ' mục' : 'Tổng thể' ?></td>
+            <td><?php
+                if (($dong['aggregation'] ?? '') === 'average') { echo 'Trung bình tiêu chí'; }
+                elseif (($dong['aggregation'] ?? '') === 'levels') { echo 'Chấm theo mức'; }
+                else { echo $dong['so_muc'] ? 'Cộng điểm tiêu chí' : 'Tổng thể'; }
+                if ($dong['so_muc']) { echo ' · ' . $dong['so_muc'] . ' mục'; }
+            ?></td>
             <td><?= (float) $dong['max_raw'] ?></td>
             <td><?= $dong['da_cham'] ? 'Đã dùng để chấm' : ($dong['da_gan_de'] ? 'Đã gắn vào đề' : ($dong['da_gan_mac_dinh'] ? 'Bộ mặc định của câu' : 'Chưa sử dụng')) ?></td>
             <td><form class="actions" method="post" action="?trang=tieu-chi&id=<?= $dong['id'] ?>">

@@ -56,6 +56,8 @@ CREATE TABLE `criteria_sets` (
   `set_code` varchar(64) NOT NULL,
   `name` varchar(150) NOT NULL,
   `max_raw` decimal(7,2) NOT NULL,
+  `aggregation` enum('sum','average','levels') NOT NULL DEFAULT 'sum',
+  `scoring_guide` text NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `set_code` (`set_code`),
   CONSTRAINT `criteria_sets_chk_1` CHECK ((`max_raw` > 0))
@@ -371,12 +373,59 @@ INSERT INTO users (id, username, password_hash, full_name, role, created_at) VAL
 SET @gv = (SELECT id FROM users WHERE username='giangvien' AND role='lecturer');
 INSERT INTO tests(title,created_by,created_at) VALUES ('Bộ mẫu Nói và Viết · 19 câu',@gv,UTC_TIMESTAMP(3));
 SET @de = LAST_INSERT_ID();
-INSERT INTO criteria_sets(set_code,name,max_raw) VALUES ('EH219-3','Chấm tổng thể · tối đa 3 điểm',3);
-SET @bo3 = LAST_INSERT_ID();
-INSERT INTO criteria_sets(set_code,name,max_raw) VALUES ('EH219-4','Chấm tổng thể · tối đa 4 điểm',4);
-SET @bo4 = LAST_INSERT_ID();
-INSERT INTO criteria_sets(set_code,name,max_raw) VALUES ('EH219-5','Chấm tổng thể · tối đa 5 điểm',5);
-SET @bo5 = LAST_INSERT_ID();
+INSERT INTO criteria_sets (set_code, name, max_raw, aggregation, scoring_guide) VALUES
+('EH-TOEIC-speaking-1', 'Speaking Part 1 · Đọc thành tiếng', 3, 'average', 'Chấm phát âm và ngữ điệu, trọng âm riêng từ 0 đến 3. Điểm câu là trung bình hai mức.'),
+('EH-TOEIC-speaking-2', 'Speaking Part 2 · Mô tả tranh', 3, 'levels', '3 — Mô tả rõ các chi tiết chính, lời nói dễ hiểu và có liên kết.
+2 — Mô tả được một số chi tiết liên quan nhưng còn thiếu hoặc có lỗi.
+1 — Mô tả rất ít, rời rạc hoặc khó hiểu.
+0 — Bỏ trống, lạc đề hoặc không dùng tiếng Anh.'),
+('EH-TOEIC-speaking-3', 'Speaking Part 3 · Trả lời câu hỏi', 3, 'levels', '3 — Trả lời trực tiếp, đủ ý và dễ hiểu.
+2 — Đúng trọng tâm nhưng thiếu một phần nội dung hoặc diễn đạt chưa rõ.
+1 — Câu trả lời rất hạn chế hoặc chỉ liên quan một phần.
+0 — Bỏ trống, lạc đề hoặc không dùng tiếng Anh.'),
+('EH-TOEIC-speaking-4', 'Speaking Part 4 · Dùng thông tin cho sẵn', 3, 'levels', '3 — Chọn đúng thông tin, trả lời đầy đủ và dễ hiểu.
+2 — Trả lời được nội dung chính nhưng thiếu hoặc sai một chi tiết.
+1 — Chỉ nêu một phần nhỏ thông tin, hoặc diễn đạt rất khó hiểu.
+0 — Bỏ trống, lạc đề hoặc không dùng tiếng Anh.'),
+('EH-TOEIC-speaking-5', 'Speaking Part 5 · Nêu quan điểm', 5, 'levels', '5 — Nêu quan điểm rõ, phát triển bằng lý do hoặc ví dụ phù hợp, diễn đạt mạch lạc.
+4 — Quan điểm rõ và có phát triển, còn một số hạn chế nhỏ.
+3 — Có quan điểm và phần giải thích, nhưng phát triển chưa đủ.
+2 — Nêu được quan điểm, hỗ trợ rất ít hoặc thiếu rõ ràng.
+1 — Phản hồi rời rạc, khó hiểu hoặc rất ít nội dung.
+0 — Bỏ trống, lạc đề hoặc không dùng tiếng Anh.'),
+('EH-TOEIC-writing-1', 'Writing Part 1 · Viết câu theo tranh', 3, 'levels', '3 — Một câu đúng ngữ pháp, phù hợp hình và sử dụng cả hai từ yêu cầu.
+2 — Có liên hệ với hình và hai từ yêu cầu, nhưng còn lỗi ngữ pháp.
+1 — Câu có liên quan một phần, thiếu từ yêu cầu hoặc lỗi làm khó hiểu.
+0 — Bỏ trống, lạc đề hoặc không dùng tiếng Anh.'),
+('EH-TOEIC-writing-2', 'Writing Part 2 · Phản hồi yêu cầu', 4, 'levels', '4 — Đáp ứng đầy đủ yêu cầu, thông tin rõ và tổ chức phù hợp.
+3 — Đáp ứng phần lớn yêu cầu, có vài lỗi hoặc thiếu sót nhỏ.
+2 — Đáp ứng một phần, thông tin hoặc cách diễn đạt còn hạn chế.
+1 — Có rất ít nội dung đáp ứng, hoặc khó hiểu.
+0 — Bỏ trống, lạc đề hoặc không dùng tiếng Anh.'),
+('EH-TOEIC-writing-3', 'Writing Part 3 · Viết bài luận', 5, 'levels', '5 — Quan điểm rõ, lập luận phát triển bằng lý do và ví dụ, tổ chức tốt.
+4 — Đáp ứng yêu cầu và có lập luận, còn một số hạn chế nhỏ.
+3 — Có luận điểm và lý do, nhưng phát triển hoặc tổ chức chưa đồng đều.
+2 — Lập luận hạn chế, ít ví dụ hoặc nhiều lỗi ảnh hưởng đến ý nghĩa.
+1 — Rất ít nội dung phù hợp hoặc khó hiểu.
+0 — Bỏ trống, lạc đề hoặc không dùng tiếng Anh.');
+SET @bo_doc = (SELECT id FROM criteria_sets WHERE set_code='EH-TOEIC-speaking-1');
+INSERT INTO criteria (set_id, position, name, description, max_score) VALUES
+(@bo_doc, 1, 'Phát âm', '3 — Phát âm dễ hiểu, chỉ có sơ suất nhỏ.
+2 — Nhìn chung dễ hiểu, còn một số chỗ phát âm chưa rõ.
+1 — Chỉ hiểu được từng phần.
+0 — Bỏ trống, lạc đề hoặc không dùng tiếng Anh.', 3),
+(@bo_doc, 2, 'Ngữ điệu và trọng âm', '3 — Ngắt nghỉ, nhấn giọng và cao độ phù hợp.
+2 — Nhìn chung phù hợp, còn vài chỗ chưa tự nhiên.
+1 — Nhấn giọng hoặc ngắt nghỉ khiến bài đọc khó theo dõi.
+0 — Bỏ trống, lạc đề hoặc không dùng tiếng Anh.', 3);
+SET @bo_speaking_1 = (SELECT id FROM criteria_sets WHERE set_code='EH-TOEIC-speaking-1');
+SET @bo_speaking_2 = (SELECT id FROM criteria_sets WHERE set_code='EH-TOEIC-speaking-2');
+SET @bo_speaking_3 = (SELECT id FROM criteria_sets WHERE set_code='EH-TOEIC-speaking-3');
+SET @bo_speaking_4 = (SELECT id FROM criteria_sets WHERE set_code='EH-TOEIC-speaking-4');
+SET @bo_speaking_5 = (SELECT id FROM criteria_sets WHERE set_code='EH-TOEIC-speaking-5');
+SET @bo_writing_1 = (SELECT id FROM criteria_sets WHERE set_code='EH-TOEIC-writing-1');
+SET @bo_writing_2 = (SELECT id FROM criteria_sets WHERE set_code='EH-TOEIC-writing-2');
+SET @bo_writing_3 = (SELECT id FROM criteria_sets WHERE set_code='EH-TOEIC-writing-3');
 INSERT INTO test_skills(test_id,skill_id,position,limit_time) VALUES (@de,4,3,1200);
 SET @kn = LAST_INSERT_ID();
 
@@ -389,14 +438,14 @@ INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@par
 SET @nhom = LAST_INSERT_ID();
 INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Read the passage aloud.','');
 SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo3);
+INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo_speaking_1);
 INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (11,'Read the text aloud as clearly as possible.','Thank you for calling Green Valley Books. Our store is open daily until eight in the evening. To ask about an order, press one. To speak to a member of our events team, please press two.',NULL,NULL);
 SET @nl = LAST_INSERT_ID();
 INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,105);
 SET @nhom = LAST_INSERT_ID();
 INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Read the passage aloud.','');
 SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo3);
+INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo_speaking_1);
 
 -- Part ID 12
 INSERT INTO test_sections(test_skill_id,part_id,position) VALUES (@kn,12,12);
@@ -407,14 +456,14 @@ INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@par
 SET @nhom = LAST_INSERT_ID();
 INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Describe the picture.','');
 SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo3);
+INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo_speaking_2);
 INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (12,'Describe what you see in the picture in as much detail as you can.','','templates/uploads/mau/photo-14.jpg',NULL);
 SET @nl = LAST_INSERT_ID();
 INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,107);
 SET @nhom = LAST_INSERT_ID();
 INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Describe the picture.','');
 SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo3);
+INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo_speaking_2);
 
 -- Part ID 13
 INSERT INTO test_sections(test_skill_id,part_id,position) VALUES (@kn,13,13);
@@ -425,13 +474,13 @@ INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@par
 SET @nhom = LAST_INSERT_ID();
 INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'How do you usually get to work or school?','');
 SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo3);
+INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo_speaking_3);
 INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'How long does the trip take, and what do you do during it?','');
 SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,@bo3);
+INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,@bo_speaking_3);
 INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'What change would improve travel in your area? Give a reason.','');
 SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,@bo3);
+INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,@bo_speaking_3);
 
 -- Part ID 14
 INSERT INTO test_sections(test_skill_id,part_id,position) VALUES (@kn,14,14);
@@ -451,13 +500,13 @@ INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@par
 SET @nhom = LAST_INSERT_ID();
 INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Where will the event take place and when does it begin?','');
 SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo3);
+INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo_speaking_4);
 INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'I heard lunch starts at eleven. Is that correct?','');
 SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,@bo3);
+INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,2,@bo_speaking_4);
 INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Please tell me about both afternoon sessions.','');
 SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,@bo3);
+INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,3,@bo_speaking_4);
 
 -- Part ID 15
 INSERT INTO test_sections(test_skill_id,part_id,position) VALUES (@kn,15,15);
@@ -468,7 +517,7 @@ INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@par
 SET @nhom = LAST_INSERT_ID();
 INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Would you prefer flexible working hours or a fixed daily schedule? Why?','');
 SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo5);
+INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo_speaking_5);
 INSERT INTO test_skills(test_id,skill_id,position,limit_time) VALUES (@de,3,4,3600);
 SET @kn = LAST_INSERT_ID();
 
@@ -481,35 +530,35 @@ INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@par
 SET @nhom = LAST_INSERT_ID();
 INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'chair / near','');
 SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo3);
+INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo_writing_1);
 INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (8,'Write one sentence about the picture using both words. You may change their forms or order.','','templates/uploads/mau/photo-12.jpg',NULL);
 SET @nl = LAST_INSERT_ID();
 INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,112);
 SET @nhom = LAST_INSERT_ID();
 INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'map / on','');
 SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo3);
+INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo_writing_1);
 INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (8,'Write one sentence about the picture using both words. You may change their forms or order.','','templates/uploads/mau/photo-11.jpg',NULL);
 SET @nl = LAST_INSERT_ID();
 INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,113);
 SET @nhom = LAST_INSERT_ID();
 INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'table / arrange','');
 SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo3);
+INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo_writing_1);
 INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (8,'Write one sentence about the picture using both words. You may change their forms or order.','','templates/uploads/mau/photo-01.jpg',NULL);
 SET @nl = LAST_INSERT_ID();
 INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,114);
 SET @nhom = LAST_INSERT_ID();
 INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'office / glass','');
 SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo3);
+INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo_writing_1);
 INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (8,'Write one sentence about the picture using both words. You may change their forms or order.','','templates/uploads/mau/photo-13.jpg',NULL);
 SET @nl = LAST_INSERT_ID();
 INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@part,@nl,115);
 SET @nhom = LAST_INSERT_ID();
 INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'buildings / city','');
 SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo3);
+INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo_writing_1);
 
 -- Part ID 9
 INSERT INTO test_sections(test_skill_id,part_id,position) VALUES (@kn,9,9);
@@ -529,7 +578,7 @@ INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@par
 SET @nhom = LAST_INSERT_ID();
 INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Suggest two alternative times and explain why you cannot attend.','');
 SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo4);
+INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo_writing_2);
 INSERT INTO question_groups(part_id,instruction,passage_text,image,audio) VALUES (9,'Read the email and write a reply. You have 10 minutes.','From: Andy Liu
 To: Volunteers
 Subject: Community book fair
@@ -545,7 +594,7 @@ INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@par
 SET @nhom = LAST_INSERT_ID();
 INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Ask two questions about the event and offer one suggestion.','');
 SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo4);
+INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo_writing_2);
 
 -- Part ID 10
 INSERT INTO test_sections(test_skill_id,part_id,position) VALUES (@kn,10,10);
@@ -556,13 +605,17 @@ INSERT INTO test_groups(test_section_id,question_group_id,position) VALUES (@par
 SET @nhom = LAST_INSERT_ID();
 INSERT INTO questions(question_group_id,created_by,created_at,question_text,explanation) VALUES (@nl,@gv,UTC_TIMESTAMP(3),'Which approach do you prefer, and why?','');
 SET @cau = LAST_INSERT_ID();
-INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo5);
+INSERT INTO test_questions(group_id,question_id,position,criteria_set_id) VALUES (@nhom,@cau,1,@bo_writing_3);
 
 -- Bộ chấm của câu trong đề mẫu cũng là gợi ý khi chọn câu từ ngân hàng.
 UPDATE questions q JOIN test_questions tq ON tq.question_id = q.id
 SET q.criteria_set_id = tq.criteria_set_id
 WHERE tq.criteria_set_id IS NOT NULL;
 
+-- Bộ mẫu là lựa chọn mặc định của các câu demo, độc lập với bảng Part.
+UPDATE questions q JOIN test_questions tq ON tq.question_id = q.id
+SET q.criteria_set_id = tq.criteria_set_id
+WHERE tq.criteria_set_id IS NOT NULL AND q.criteria_set_id IS NULL;
 COMMIT;
 
 -- Bổ sung bộ tư liệu TOEIC Test 01 vào nhom9. Chạy một lần.

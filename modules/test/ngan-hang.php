@@ -38,10 +38,10 @@ if (docChu($_GET, 'tim_cau') === '1') {
 $nutThem = 'Thêm đề thi';
 $tuKhoaDe = docChu($_GET, 'tu_khoa');
 $locKyNang = (int) docChu($_GET, 'ky_nang');
-$cacKyNang = danhSach('SELECT id, skill_name FROM skills ORDER BY id');
+$cacKyNang = danhSach('SELECT id, skill_code FROM skills ORDER BY id');
 $danhSachDe = danhSach("SELECT t.id, t.title,
     (SELECT COUNT(*) FROM session_tests WHERE test_id=t.id) so_ca,
-    (SELECT GROUP_CONCAT(k.skill_name ORDER BY ts.position SEPARATOR ', ')
+    (SELECT GROUP_CONCAT(CONCAT(UPPER(LEFT(k.skill_code, 1)), SUBSTRING(k.skill_code, 2)) ORDER BY ts.position SEPARATOR ', ')
         FROM test_skills ts JOIN skills k ON k.id=ts.skill_id WHERE ts.test_id=t.id) ky_nang,
     (SELECT COUNT(*) FROM test_skills ts JOIN test_sections p ON p.test_skill_id=ts.id
         JOIN test_groups n ON n.test_section_id=p.id JOIN test_questions q ON q.group_id=n.id
@@ -57,7 +57,7 @@ require $thuMucGiaoDien . '/header.php';
     <label>Có kỹ năng<select name="ky_nang">
         <option value="0">Tất cả</option>
         <?php foreach ($cacKyNang as $kyNang) { ?>
-        <option value="<?= $kyNang['id'] ?>" <?= $kyNang['id'] == $locKyNang ? 'selected' : '' ?>><?= hienThi($kyNang['skill_name']) ?></option>
+        <option value="<?= $kyNang['id'] ?>" <?= $kyNang['id'] == $locKyNang ? 'selected' : '' ?>><?= hienThi(tenKyNang($kyNang['skill_code'])) ?></option>
         <?php } ?>
     </select></label>
     <button>Lọc đề thi</button>

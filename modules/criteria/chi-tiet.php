@@ -24,9 +24,12 @@ require $thuMucGiaoDien . '/header.php';
         <dl class="rubric-facts">
             <div><dt>Tên bộ</dt><dd><?= hienThi($bo['name']) ?></dd></div>
             <div><dt>Mã bộ</dt><dd><?= hienThi($bo['set_code']) ?></dd></div>
-            <div><dt>Cách chấm</dt><dd><?= $thanhPhan ? 'Theo tiêu chí' : 'Tổng thể' ?></dd></div>
+            <div><dt>Cách chấm</dt><dd><?= $tenCachCham[$kieuCham] ?></dd></div>
             <div><dt>Điểm tối đa</dt><dd><?= (float) $bo['max_raw'] ?></dd></div>
         </dl>
+        <?php if (!empty($bo['scoring_guide'])) { ?>
+            <h2>Hướng dẫn chấm</h2><p class="van-ban"><?= hienThi($bo['scoring_guide']) ?></p>
+        <?php } ?>
         <?php if ($thanhPhan) { ?>
             <h2>Tiêu chí thành phần</h2>
             <div class="sheet"><table>
@@ -51,9 +54,13 @@ require $thuMucGiaoDien . '/header.php';
                 <legend>Cách chấm</legend>
                 <div class="rubric-modes">
                     <label><input type="radio" name="kieu_cham" id="kieu-cham" value="tong-the" <?= $kieuCham === 'tong-the' ? 'checked' : '' ?>> Chấm tổng thể</label>
-                    <label><input type="radio" name="kieu_cham" value="chi-tiet" <?= $kieuCham === 'chi-tiet' ? 'checked' : '' ?>> Chấm theo tiêu chí</label>
+                    <label><input type="radio" name="kieu_cham" value="chi-tiet" <?= $kieuCham === 'chi-tiet' ? 'checked' : '' ?>> Cộng điểm tiêu chí</label>
+                    <label><input type="radio" name="kieu_cham" value="trung-binh" <?= $kieuCham === 'trung-binh' ? 'checked' : '' ?>> Trung bình tiêu chí</label>
+                    <label><input type="radio" name="kieu_cham" value="theo-muc" <?= $kieuCham === 'theo-muc' ? 'checked' : '' ?>> Chấm theo mức</label>
                 </div>
                 <p id="rubric-mode-help"></p>
+                <label>Hướng dẫn chấm<textarea id="huong-dan-cham" name="huong_dan_cham" maxlength="6000"
+                    rows="4"><?= hienThi($bo['scoring_guide'] ?? '') ?></textarea></label>
                 <div id="rubric-components">
                     <div id="criteria-rows">
                         <?php

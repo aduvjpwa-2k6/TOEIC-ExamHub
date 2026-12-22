@@ -9,25 +9,41 @@ const sumError = document.getElementById('tong-diem');
 let index = rows.children.length;
 
 function updateRubric() {
-    const detailed = rubric.elements.kieu_cham.value === 'chi-tiet';
+    const mode = rubric.elements.kieu_cham.value;
+    const average = mode === 'trung-binh';
+    const detailed = mode === 'chi-tiet' || average;
     components.hidden = !detailed;
     for (const input of rows.querySelectorAll('input, textarea')) {
         input.disabled = !detailed;
     }
-    help.textContent = detailed
-        ? 'Nhập điểm tối đa của từng tiêu chí. Tổng các mục phải bằng điểm tối đa của bộ.'
-        : 'Người chấm nhập một điểm chung cho cả câu.';
+    const instructions = {
+        'tong-the': 'Người chấm nhập một điểm chung cho cả câu.',
+        'theo-muc': 'Người chấm chọn một mức điểm nguyên cho cả câu.',
+        'chi-tiet': 'Tổng các mục phải bằng điểm tối đa của bộ.',
+        'trung-binh': 'Từng tiêu chí dùng cùng thang điểm nguyên. Điểm câu là trung bình các mức.'
+    };
+    help.textContent = instructions[mode];
+    points.step = average || mode === 'theo-muc' ? '1' : '0.01';
+    points.min = points.step;
+    const maxima = [...rows.querySelectorAll('[name$="[diem]"]')];
     let total = 0;
-    for (const input of rows.querySelectorAll('[name$="[diem]"]')) {
+    for (const input of maxima) {
+        input.step = average ? '1' : '0.01';
+        input.min = input.step;
         total += Math.round(Number(input.value) * 100);
     }
     const limit = Math.round(Number(points.value) * 100);
+    if (average) {
+        const complete = limit > 0 && maxima.length >= 2 && maxima.every(input => Number(input.value) * 100 === limit);
+        score.textContent = complete ? 'Mỗi tiêu chí tối đa ' + limit / 100 + ' điểm.'
+            : 'Cần ít nhất hai tiêu chí có điểm tối đa bằng điểm tối đa của bộ.';
+        return {detailed, complete, average};
+    }
     let difference = '';
     if (total < limit) difference = ' · Còn thiếu ' + (limit - total) / 100 + ' điểm';
     if (total > limit) difference = ' · Vượt ' + (total - limit) / 100 + ' điểm';
     score.textContent = 'Đã phân bổ ' + total / 100 + '/' + limit / 100 + ' điểm' + difference;
-    score.dataset.complete = String(total === limit && limit > 0);
-    return {detailed, total, limit};
+    return {detailed, complete: total === limit && limit > 0, average};
 }
 
 function clearSumError() {
@@ -69,10 +85,10 @@ rubric.addEventListener('input', event => {
 
 rubric.addEventListener('submit', event => {
     if (event.submitter?.value === 'xoa') return;
-    const {detailed, total, limit} = updateRubric();
-    if (!detailed || (limit > 0 && total === limit)) return;
+    const {detailed, complete, average} = updateRubric();
+    if (!detailed || complete) return;
     event.preventDefault();
-    sumError.textContent = rows.children.length
+    sumError.textContent = average ? 'Cần ít nhất hai tiêu chí có cùng thang điểm với bộ.' : rows.children.length
         ? 'Tổng điểm các tiêu chí phải bằng điểm tối đa của bộ. Hãy chỉnh phần điểm rồi lưu lại.'
         : 'Hãy thêm ít nhất một tiêu chí hoặc chọn Chấm tổng thể.';
     sumError.hidden = false;

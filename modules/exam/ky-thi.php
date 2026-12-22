@@ -29,7 +29,7 @@ if (!$ma && !$themMoi) {
     $nutThem = 'Thêm kỳ thi';
     $cacKy = danhSach("SELECT e.*, (SELECT COUNT(*) FROM exam_sessions WHERE exam_id=e.id) so_ca,
         EXISTS(SELECT 1 FROM exam_sessions WHERE exam_id=e.id AND published_at IS NOT NULL) cong_bo,
-        (SELECT GROUP_CONCAT(DISTINCT CONCAT(k.skill_name, ' ', ROUND(ts.limit_time/60, 2)+0) ORDER BY k.id SEPARATOR ' · ')
+        (SELECT GROUP_CONCAT(DISTINCT CONCAT(UPPER(LEFT(k.skill_code, 1)), SUBSTRING(k.skill_code, 2), ' ', ROUND(ts.limit_time/60, 2)+0) ORDER BY k.id SEPARATOR ' · ')
          FROM exam_sessions c JOIN session_tests st ON st.session_id=c.id
          JOIN test_skills ts ON ts.test_id=st.test_id JOIN skills k ON k.id=ts.skill_id
          WHERE c.exam_id=e.id) thoi_luong

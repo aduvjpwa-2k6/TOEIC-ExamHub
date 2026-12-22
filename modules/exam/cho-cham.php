@@ -1,7 +1,8 @@
 <?php
 require_once __DIR__ . '/../../includes/cham-diem.php';
-$maKyLoc = (int) docChu($_GET, 'ky');
-$maCaLoc = (int) docChu($_GET, 'ca');
+$tabChoCham = docChu($_GET, 'tab') === 'cho-cham';
+$maKyLoc = $tabChoCham ? 0 : (int) docChu($_GET, 'ky');
+$maCaLoc = $tabChoCham ? 0 : (int) docChu($_GET, 'ca');
 require __DIR__ . '/pham-vi.php';
 
 $cacCa = danhSach("SELECT c.id, c.exam_id, c.name, c.room, c.start_join_time, e.title,
@@ -26,16 +27,26 @@ if ($maCaLoc > 0) {
 $tieuDeTrang = 'Chấm bài';
 require $thuMucGiaoDien . '/header.php';
 ?>
-<nav class="grading-path" aria-label="Đường dẫn chấm bài">
-    <a href="?trang=cham-bai">Kỳ thi</a>
-    <?php if ($kyLoc) { ?>
+<nav class="ui-tabs" aria-label="Danh sách chấm bài">
+    <a href="?trang=cham-bai" <?= !$tabChoCham ? 'aria-current="page"' : '' ?>>Theo kỳ thi</a>
+    <a href="?trang=cham-bai&amp;tab=cho-cham" <?= $tabChoCham ? 'aria-current="page"' : '' ?>>
+        Chờ chấm<?php if (!$maKyLoc && !$maCaLoc) { ?> <span class="ui-badge"><?= array_sum(array_column($cacCa, 'cho_cham')) ?></span><?php } ?>
+    </a>
+</nav>
+<?php if ($tabChoCham) {
+    require __DIR__ . '/bai-trong-ca.php';
+    return;
+} ?>
+<?php if ($kyLoc) { ?>
+    <nav class="grading-path" aria-label="Đường dẫn chấm bài">
+        <a href="?trang=cham-bai">Kỳ thi</a>
         <span aria-hidden="true">›</span>
         <a href="?trang=cham-bai&amp;ky=<?= $maKyLoc ?>"><?= hienThi($kyLoc['title']) ?></a>
-    <?php } ?>
-    <?php if ($caLoc) { ?>
-        <span aria-hidden="true">›</span><span aria-current="page"><?= hienThi($caLoc['name']) ?></span>
-    <?php } ?>
-</nav>
+        <?php if ($caLoc) { ?>
+            <span aria-hidden="true">›</span><span aria-current="page"><?= hienThi($caLoc['name']) ?></span>
+        <?php } ?>
+    </nav>
+<?php } ?>
 <?php
 if ($caLoc) {
     require __DIR__ . '/bai-trong-ca.php';
@@ -96,9 +107,9 @@ if (!$cacDong) { ?>
             <td><?= $dong['nop'] - $dong['cho_cham'] - $dong['cho_cong_bo'] ?></td>
             <td>
                 <?php if ($kyLoc) { ?>
-                    <a href="?trang=cham-bai&amp;ky=<?= $maKyLoc ?>&amp;ca=<?= $dong['id'] ?>">Xem bài thi</a>
+                    <a class="ui-button ui-button-outline" href="?trang=cham-bai&amp;ky=<?= $maKyLoc ?>&amp;ca=<?= $dong['id'] ?>">Xem bài thi</a>
                 <?php } else { ?>
-                    <a href="?trang=cham-bai&amp;ky=<?= $dong['exam_id'] ?>">Chọn ca thi</a>
+                    <a class="ui-button ui-button-outline" href="?trang=cham-bai&amp;ky=<?= $dong['exam_id'] ?>">Chọn ca thi</a>
                 <?php } ?>
             </td>
         </tr>

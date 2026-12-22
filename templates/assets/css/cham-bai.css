@@ -106,13 +106,13 @@
 
 .grading-work {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
     gap: 14px;
 }
 .grading-page article.grading-panel { margin: 0; }
-.grading-task, .grading-rubric { display: grid; gap: 12px; }
-.grading-material, .grading-answer {
+.grading-response, .grading-task, .grading-rubric, .grading-answer { display: grid; gap: 12px; min-width: 0; }
+.grading-material {
     display: grid;
     gap: 8px;
     min-width: 0;
@@ -120,6 +120,8 @@
     border-radius: 9px;
     background: var(--grading-tint);
 }
+.grading-page .grading-answer { border-color: #adbedf; background: #f9fbff; }
+.grading-page .grading-queue-back { margin-bottom: 10px; }
 .grading-page img, .grading-page audio { display: block; max-width: 100%; margin: 0; }
 .grading-page audio { width: 100%; }
 .grading-material > p:empty { display: none; }
@@ -146,6 +148,9 @@
     .grading-queue-row { grid-template-columns: minmax(0, 1fr) auto; }
     .grading-queue-row > div { grid-column: 1 / -1; }
     .grading-page .grading-skill { max-width: none; }
+}
+@media (max-width: 960px) {
+    .grading-work { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 370px) {
     .grading-queue-row, .grading-criterion-fields { grid-template-columns: minmax(0, 1fr); }

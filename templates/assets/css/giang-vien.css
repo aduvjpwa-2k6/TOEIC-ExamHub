@@ -122,16 +122,33 @@
 #question-fields textarea { min-height: 72px; }
 #question-fields .columns { grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); }
 
-.test-template .actions { align-items: end; }
-.test-template select { min-width: min(260px, 100%); }
-#trang-thai-de { white-space: pre-line; margin-block: 8px; }
-#cau-truc-mau { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
-.test-overview-skill { padding: 12px; border: 1px solid #d9e2f2; border-radius: 10px; }
-.test-overview-skill h3 { margin: 0 0 6px; }
-.test-overview-skill span { display: block; font-size: .9rem; }
-.test-part-ready { color: #126539; font-weight: 600; }
+#test-editor .test-config { display: grid; gap: 18px; padding: clamp(14px, 2vw, 24px); }
+#test-editor .test-config :is(label, input, select) { margin: 0; }
+#test-editor .test-config :is(select, input) { margin-top: 6px; }
+.test-template-control { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 14px; align-items: end; }
+.test-template-control :is(select, button) { min-height: 44px; }
+#trang-thai-de { white-space: pre-line; margin: 10px 0 0; }
+#test-editor :is(#trang-thai-de, #preview-availability, #trang-thai-luu, #cau-truc-mau):empty { display: none; }
+#cau-truc-mau, .test-time-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+#test-editor .test-overview-skill { display: grid; grid-template-rows: auto 1fr auto; gap: 12px; margin: 0; padding: 14px; background: #f8faff; }
+.test-skill-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 5px 10px; }
+.test-overview-skill h3, .test-overview-skill ul { margin: 0; }
+.test-overview-skill ul { display: grid; align-content: start; gap: 6px; padding: 0; list-style: none; }
+.test-overview-skill li { display: flex; justify-content: space-between; gap: 8px; font-size: .9rem; }
+.test-overview-skill li .ui-badge { align-self: start; }
+.test-overview-skill [data-time-skill] { border-top: 1px solid #dbe4f2; padding-top: 10px; }
+.test-time-grid [data-pick-skill] { margin-top: 8px; }
+.test-editor-toolbar, .test-editor-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; }
+.test-editor-toolbar h2, .test-editor-footer p { margin: 0; }
+#test-editor .test-editor-footer { margin-top: 14px; padding: 12px 16px; }
+.test-editor-footer .ui-actions { margin-left: auto; }
+#test-editor .test-editor-footer button.xoa { min-height: 44px; margin: 0; }
+#test-editor .test-preview-note { margin: 8px 0 12px; font-size: .9rem; }
 #picker [hidden], #test-editor [hidden] { display: none; }
-#cau-truc-mau { align-items: start; }
+@media (max-width: 740px) {
+    #cau-truc-mau, .test-time-grid, .test-template-control { grid-template-columns: minmax(0, 1fr); }
+    .test-template-control .ui-button { justify-self: start; }
+}
 #candidate-preview { width: min(1250px, 96vw); max-height: 94dvh; border: 0; border-radius: 14px; padding: 15px; }
 #candidate-preview::backdrop { background: #0c1c3c80; }
 #preview-page { width: 100%; height: 73dvh; border: 1px solid #d9e2f2; border-radius: 8px; }
@@ -173,6 +190,7 @@
 .grading-skill-statuses { margin: 0; padding: 0; list-style: none; }
 .grading-skill-statuses li + li { margin-top: 5px; }
 .grading-skill-statuses small { display: inline; }
+.quan-ly .grading-empty-state { padding: 16px; }
 .grading-history { margin-top: 14px; }
 .grading-history summary { cursor: pointer; color: #244ea4; font-weight: 700; }
 .grading-history > div { border-top: 1px solid #d9e2f2; margin-top: 8px; padding-top: 8px; }

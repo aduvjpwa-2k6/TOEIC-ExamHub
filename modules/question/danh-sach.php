@@ -1,5 +1,5 @@
 <?php
-$cacKyNang = danhSach('SELECT id, skill_name FROM skills ORDER BY id');
+$cacKyNang = danhSach('SELECT id, skill_code FROM skills ORDER BY id');
 $cacPart = danhSach('SELECT id, skill_id, part_number, instruction FROM parts ORDER BY skill_id, part_number');
 $phamViKyNang = $phan ? $phan['skill_id'] : $locKyNang;
 $tu = '%' . $tuKhoa . '%';
@@ -9,11 +9,11 @@ $danhSachNhom = danhSach("$chonNhom
           AND (?='' OR q.id=? OR q.question_text LIKE ? OR g.passage_text LIKE ?))
     ORDER BY g.id DESC LIMIT 11 OFFSET ?",
     [$phamViKyNang, $phamViKyNang, $locPhan, $locPhan, $tuKhoa, (int) $tuKhoa, $tu, $tu, ($soTrang - 1) * 10]);
-$tieuDeTrang = $phan ? $phan['skill_name'] . ' · Part ' . $phan['part_number'] . ' · ' . $phan['instruction'] : 'Ngân hàng câu hỏi';
+$tieuDeTrang = $phan ? tenKyNang($phan['skill_code']) . ' · Part ' . $phan['part_number'] . ' · ' . $phan['instruction'] : 'Ngân hàng câu hỏi';
 require $thuMucGiaoDien . '/header.php';
 ?>
 <?php if (!$phan) { require __DIR__ . '/chon-phan.php'; } else { ?>
-    <p><a href="?trang=cau-hoi&amp;ky_nang=<?= $phamViKyNang ?>">← Các Part của <?= hienThi($phan['skill_name']) ?></a></p>
+    <p><a href="?trang=cau-hoi&amp;ky_nang=<?= $phamViKyNang ?>">← Các Part của <?= hienThi(tenKyNang($phan['skill_code'])) ?></a></p>
     <p><a class="nut" href="?trang=<?= hienThi($kho) ?>&amp;che_do=them">
         <?= soCauTrongNhom($phan) === null ? '+ Tạo câu hỏi' : '+ Tạo nhóm câu hỏi' ?>
     </a></p>
@@ -26,7 +26,7 @@ require $thuMucGiaoDien . '/header.php';
         <select name="ky_nang">
             <option value="0">Tất cả kỹ năng</option>
             <?php foreach ($cacKyNang as $item) { ?>
-                <option value="<?= $item['id'] ?>" <?= $item['id'] == $phamViKyNang ? 'selected' : '' ?>><?= hienThi($item['skill_name']) ?></option>
+                <option value="<?= $item['id'] ?>" <?= $item['id'] == $phamViKyNang ? 'selected' : '' ?>><?= hienThi(tenKyNang($item['skill_code'])) ?></option>
             <?php } ?>
         </select>
     </label>
@@ -52,7 +52,7 @@ require $thuMucGiaoDien . '/header.php';
     $laNhom = soCauTrongNhom($muc) !== null;
     ?>
     <article class="bank-result">
-        <p><?= hienThi($muc['skill_name']) ?> · Part <?= $muc['part_number'] ?> · <?= hienThi($muc['ten_part']) ?></p>
+        <p><?= hienThi(tenKyNang($muc['skill_code'])) ?> · Part <?= $muc['part_number'] ?> · <?= hienThi($muc['ten_part']) ?></p>
         <?php if ($laNhom) { ?>
             <h3><a href="?trang=<?= hienThi($kho) ?>&amp;nhom=<?= $muc['id'] ?>">Nhóm <?= $muc['id'] ?> · <?= count($cacCauMuc) ?> câu</a></h3>
         <?php } ?>
@@ -73,7 +73,7 @@ require $thuMucGiaoDien . '/header.php';
             <?php } ?>
         </ul>
         <?php foreach ($cacCauMuc as $dong) { ?>
-            <a class="nut cancel" href="?trang=<?= hienThi($kho) ?>&amp;che_do=xem-truoc&amp;id=<?= $dong['id'] ?>">Xem trước như thí sinh</a>
+            <a class="nut cancel" href="?trang=<?= hienThi($kho) ?>&amp;che_do=xem-truoc&amp;id=<?= $dong['id'] ?>">Xem trước</a>
             <?php if ($laNhom) { break; } ?>
         <?php } ?>
     </article>

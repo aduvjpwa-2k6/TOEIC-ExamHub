@@ -66,7 +66,7 @@ $dau = $nhom[0];
 <header>
     <?php if (!$nhungTrang) { ?>
     <div class="hang rong">
-        <strong>Xem trước như thí sinh</strong>
+        <strong>Xem trước</strong>
         <a href="?trang=<?= hienThi($kho) ?>">← Ngân hàng câu hỏi</a>
     </div>
     <?php } ?>

@@ -65,12 +65,12 @@ require $thuMucGiaoDien . '/header.php';
 <?php
 foreach ($lich as $ca) {
     $de = motDong('SELECT test_id FROM session_tests WHERE session_id = ? LIMIT 1', [$ca['session_id']]);
-    $cacPhan = $de ? danhSach('SELECT skill_name, limit_time FROM test_skills
+    $cacPhan = $de ? danhSach('SELECT skill_code, limit_time FROM test_skills
         JOIN skills ON skills.id = skill_id WHERE test_id = ? ORDER BY position', [$de['test_id']]) : [];
     $thoiLuong = [];
     foreach ($cacPhan as $phan) {
         $giay = (int) $phan['limit_time'];
-        $thoiLuong[] = $phan['skill_name'] . ' ' . ($giay % 60 === 0 ? intdiv($giay, 60) . ' phút' : $giay . ' giây');
+        $thoiLuong[] = tenKyNang($phan['skill_code']) . ' ' . ($giay % 60 === 0 ? intdiv($giay, 60) . ' phút' : $giay . ' giây');
     }
 
     if ($ca['ma_luot']) {

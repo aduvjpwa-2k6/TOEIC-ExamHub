@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../../includes/de-thi.php';
 require_once __DIR__ . '/../../includes/toeic.php';
+require_once __DIR__ . '/../../includes/quy-doi-diem.php';
 if (!$guiBieuMau && docChu($_GET, 'boc_de') === '1') {
     require __DIR__ . '/boc-de.php';
     return;
@@ -189,11 +190,11 @@ require $thuMucGiaoDien . '/header.php';
 <?php } ?>
 <form method="post" id="test-editor">
     <?php maBaoVe(); ?>
-    <article>
+    <article class="ui-card test-config">
         <label>Tên đề<input name="ten" value="<?php echo hienThi($de['title']); ?>" maxlength="200" required <?= $chiXem ? 'readonly' : '' ?>></label>
         <fieldset class="test-template" <?= $chiXem ? 'hidden' : '' ?>>
             <legend>Mẫu đề TOEIC</legend>
-            <div class="actions">
+            <div class="test-template-control">
                 <label>Cấu hình đề
                     <select name="mau_de" id="mau-de">
                         <option value="">Chọn mẫu đề</option>
@@ -202,47 +203,52 @@ require $thuMucGiaoDien . '/header.php';
                         <option value="all" <?= $mauHienTai === 'all' ? 'selected' : '' ?>>Toàn bộ 4 kỹ năng · 219 câu</option>
                     </select>
                 </label>
-                <button type="button" id="boc-de">Tạo đề ngẫu nhiên</button>
+                <button type="button" class="ui-button ui-button-primary" id="boc-de">Tạo đề ngẫu nhiên</button>
             </div>
             <p id="trang-thai-de" role="status"></p>
         </fieldset>
         <div id="cau-truc-mau"></div>
+        <div id="thoi-luong-rieng">
         <h2>Thời lượng theo kỹ năng</h2>
-        <div class="columns">
+        <div class="test-time-grid" id="thoi-luong-de">
         <?php
         $macDinh = ['listening' => 2700, 'reading' => 4500, 'writing' => 3600, 'speaking' => 1200];
         foreach ($cacKyNang as $kyNang) {
             $soGiay = $thoiLuong[$kyNang['id']] ?? $macDinh[$kyNang['skill_code']] ?? '';
             ?>
             <div data-time-skill="<?= hienThi($kyNang['skill_code']) ?>">
-                <label for="time-<?= $kyNang['id'] ?>"><?= hienThi($kyNang['skill_name']) ?> (giây)</label>
+                <label for="time-<?= $kyNang['id'] ?>" data-skill-time-label><?= hienThi(tenKyNang($kyNang['skill_code'])) ?> (giây)</label>
                 <input id="time-<?= $kyNang['id'] ?>" type="number" min="1" name="giay[<?= $kyNang['id'] ?>]" value="<?= $soGiay ?>" <?= $chiXem ? 'readonly' : '' ?>>
-                <button type="button" class="cancel" data-pick-skill="<?= $kyNang['id'] ?>">+ Câu <?= hienThi($kyNang['skill_name']) ?></button>
+                <button type="button" class="ui-button ui-button-outline" data-pick-skill="<?= $kyNang['id'] ?>">+ Câu <?= hienThi(tenKyNang($kyNang['skill_code'])) ?></button>
             </div>
         <?php } ?>
         </div>
+        </div>
     </article>
-    <div class="gv-heading">
+    <div class="test-editor-toolbar">
         <h2 id="chosen-count" aria-live="polite">Câu hỏi đã chọn</h2>
         <?php if (!$chiXem) { ?>
-            <div class="actions">
-                <button type="button" id="open-rubrics" hidden>Gán bộ tiêu chí</button>
-                <button type="button" class="cancel" id="open-preview" disabled>Xem trước cấu trúc</button>
-                <button type="button" class="cancel" id="open-candidate-preview" disabled>Xem như thí sinh</button>
+            <div class="ui-actions">
+                <button type="button" class="ui-button ui-button-outline" id="open-rubrics" hidden>Gán bộ tiêu chí</button>
+                <button type="button" class="ui-button ui-button-outline" id="open-preview" disabled>Xem trước cấu trúc</button>
+                <button type="button" class="ui-button ui-button-outline" id="open-candidate-preview" disabled>Xem trước</button>
             </div>
         <?php } ?>
     </div>
+    <?php if (!$chiXem) { ?><p id="preview-availability" class="test-preview-note"></p><?php } ?>
     <div id="chosen"></div>
     <div id="fields"></div>
     <noscript>Hãy bật JavaScript để chọn và lưu câu hỏi.</noscript>
-    <?php if ($taoBanSao) { ?>
-        <button name="thao_tac" value="sao-chep">Lưu thành đề mới</button>
-    <?php } elseif (!$chiXem) { ?>
-        <button name="thao_tac" value="luu">Lưu đề thi</button>
-        <?php if ($ma) { nutXoa(); } ?>
-    <?php } ?>
     <?php if (!$chiXem) { ?>
-        <a class="nut cancel" href="?trang=<?= hienThi($taoBanSao ? $duongDanGoc : $trangKho) ?>">Hủy</a>
+        <div class="test-editor-footer ui-card">
+            <p id="trang-thai-luu" role="status"></p>
+            <div class="ui-actions">
+                <a class="ui-button ui-button-quiet" href="?trang=<?= hienThi($taoBanSao ? $duongDanGoc : $trangKho) ?>">Hủy</a>
+                <button class="ui-button ui-button-primary" id="luu-de-thi" name="thao_tac"
+                    value="<?= $taoBanSao ? 'sao-chep' : 'luu' ?>" aria-describedby="trang-thai-luu"><?= $taoBanSao ? 'Lưu thành đề mới' : 'Lưu đề thi' ?></button>
+                <?php if ($ma && !$taoBanSao) { nutXoa(); } ?>
+            </div>
+        </div>
     <?php } ?>
 </form>
 <dialog id="picker" aria-labelledby="picker-heading">
@@ -273,7 +279,7 @@ require $thuMucGiaoDien . '/header.php';
 </dialog>
 <dialog id="candidate-preview" aria-labelledby="candidate-preview-heading">
     <div class="gv-heading">
-        <h2 id="candidate-preview-heading">Xem như thí sinh</h2>
+        <h2 id="candidate-preview-heading">Xem trước</h2>
         <button type="button" class="cancel" id="close-candidate-preview">Đóng</button>
     </div>
     <div class="actions">
@@ -290,6 +296,7 @@ require $thuMucGiaoDien . '/header.php';
         <button type="button" class="cancel dialog-close" id="close-rubrics" aria-label="Đóng hộp gán bộ tiêu chí">×</button>
     </div>
     <p id="rubrics-summary" aria-live="polite"></p>
+    <p>Đề đủ cấu trúc dùng trọng số TOEIC của từng câu. Bộ có thang riêng sẽ được chuẩn hóa theo tỷ lệ trước khi quy đổi.</p>
     <div id="rubrics-list"></div>
     <p>Nếu chưa có bộ phù hợp, hãy tạo bộ mới rồi quay lại tải danh sách.</p>
     <div class="actions">
@@ -299,5 +306,5 @@ require $thuMucGiaoDien . '/header.php';
     </div>
     <p role="status" id="rubrics-status" hidden></p>
 </dialog>
-<script type="application/json" id="test-data"><?= json_encode([$cauDaChon, $cacBo, array_column($cacKyNang, 'skill_name', 'id'), $cacPhan, cauTrucMauDe(), kyNangTheoMau(), $ma > 0 && !$taoBanSao, $chiXem], JSON_HEX_TAG) ?></script>
+<script type="application/json" id="test-data"><?= json_encode([$cauDaChon, $cacBo, array_map('tenKyNang', array_column($cacKyNang, 'skill_code', 'id')), $cacPhan, cauTrucMauDe(), kyNangTheoMau(), $ma > 0 && !$taoBanSao, $chiXem, thangChamTuLuan()], JSON_HEX_TAG) ?></script>
 <script src="templates/assets/js/soan-de.js" defer></script>

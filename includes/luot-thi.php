@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/de-thi.php';
+require_once __DIR__ . '/quy-doi-diem.php';
 
 function gioMayChu()
 {
@@ -62,7 +63,7 @@ function cauCuaPhan($maLuot, $maPhanThi)
     // Chỉ lấy dấu hiệu có bản ghi khi dựng câu hỏi. Nội dung WebM được đọc riêng khi phát.
     $banGhi = $nhom9 ? 'CASE WHEN answers.audio IS NOT NULL THEN 1 END' : 'answers.audio_asset_id';
     $danhSach = danhSach("SELECT submission_items.id, display_position, question_id, skills.skill_code, test_questions.criteria_set_id, group_id,
-            question_text, explanation, question_groups.instruction, passage_text,
+            question_text, explanation, question_groups.instruction, passage_text, questions.question_group_id,
             question_groups.$cotAudio AS audio_url, question_groups.$cotAnh AS image_url,
             part_number, parts.instruction AS ten_phan, chosen_option, text_answer, $banGhi AS ban_ghi,
             answers.submission_item_id IS NOT NULL AS co_dong_tra_loi
@@ -81,6 +82,7 @@ function cauCuaPhan($maLuot, $maPhanThi)
     }
     foreach ($danhSach as $i => $cau) {
         $danhSach[$i]['so_cau'] = $so;
+        $danhSach[$i]['passage'] = $cau['passage_text'];
         $so++;
     }
     return $danhSach;
@@ -107,9 +109,11 @@ function chotBai($maLuot, $trangThai, $ketThuc)
                     $dung++;
                 }
             }
-            thucHien("INSERT INTO grades (submission_id, skill, status, raw_score, max_score, graded_at, published_at)
-                      VALUES (?, ?, 'final', ?, ?, UTC_TIMESTAMP(3), UTC_TIMESTAMP(3))",
-                     [$maLuot, $phan['ma_ky_nang'], $dung, count($cacCau)]);
+            list($diemQuyDoi, $mucQuyDoi) = diemToeicMoPhong($phan['skill_code'], $cacCau, $dung);
+            thucHien("INSERT INTO grades (submission_id, skill, status, raw_score, max_score,
+                      raw_score_scaled, max_score_scaled, graded_at, published_at)
+                      VALUES (?, ?, 'final', ?, ?, ?, ?, UTC_TIMESTAMP(3), UTC_TIMESTAMP(3))",
+                     [$maLuot, $phan['ma_ky_nang'], $dung, count($cacCau), $diemQuyDoi, $mucQuyDoi]);
         } else {
             thucHien('INSERT INTO grades (submission_id, skill) VALUES (?, ?)', [$maLuot, $phan['ma_ky_nang']]);
         }

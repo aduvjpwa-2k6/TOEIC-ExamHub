@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/tieu-chi.php';
+require_once __DIR__ . '/quy-doi-diem.php';
+
 function tuKhoaCham()
 {
     return mb_substr(docChu($_GET, 'q'), 0, 150);
@@ -36,16 +39,17 @@ function trangThaiDiem($diem)
 // Giữ lịch sử. Chỉ lấy lần chấm mới nhất để tổng hợp và hiển thị.
 function phieuMoiNhat($maCau)
 {
-    return motDong('SELECT attempt_item_grades.*, full_name FROM attempt_item_grades
-        JOIN users ON users.id = grader_id WHERE submission_item_id = ?
-        ORDER BY graded_at DESC, attempt_item_grades.id DESC LIMIT 1', [$maCau]);
+    return motDong('SELECT p.*, u.full_name, b.max_raw AS muc_toi_da FROM attempt_item_grades p
+        JOIN users u ON u.id = p.grader_id JOIN criteria_sets b ON b.id = p.criteria_set_id
+        WHERE p.submission_item_id = ? ORDER BY p.graded_at DESC, p.id DESC LIMIT 1', [$maCau]);
 }
 
 function cacPhieuCuaBai($maBai)
 {
-    $cacPhieu = danhSach('SELECT p.*, u.full_name FROM attempt_item_grades p
+    $cacPhieu = danhSach('SELECT p.*, u.full_name, b.max_raw AS muc_toi_da FROM attempt_item_grades p
         JOIN submission_items c ON c.id = p.submission_item_id
-        JOIN users u ON u.id = p.grader_id WHERE c.submission_id = ?
+        JOIN users u ON u.id = p.grader_id JOIN criteria_sets b ON b.id = p.criteria_set_id
+        WHERE c.submission_id = ?
         ORDER BY p.graded_at DESC, p.id DESC', [$maBai]);
     $theoCau = [];
     foreach ($cacPhieu as $phieu) {
@@ -90,6 +94,8 @@ function luuPhieu($cau, $maNguoiDung)
     $bo = motDong('SELECT * FROM criteria_sets WHERE id = ?', [$maBo]);
     kiemTra($bo, 'Không tìm thấy bộ tiêu chí.');
     $cacMuc = danhSach('SELECT * FROM criteria WHERE set_id = ? ORDER BY position', [$maBo]);
+    kiemTraBoCham($bo, $cacMuc);
+    $cheDo = $bo['aggregation'] ?? 'sum';
     $diemGui = docMang($_POST, 'diem');
     $nhanXet = docMang($_POST, 'nhan_xet');
     $tong = 0;
@@ -102,11 +108,16 @@ function luuPhieu($cau, $maNguoiDung)
                 $diem = phanTramDiem(docChu($diemGui, $maMuc));
             }
             kiemTra($diem <= phanTramDiem($muc['max_score']), 'Điểm vượt mức của tiêu chí ' . $muc['name']);
+            kiemTra($cheDo !== 'average' || $diem % 100 === 0, 'Hãy chọn mức điểm nguyên cho ' . $muc['name'] . '.');
             $chiTiet[$maMuc] = $diem / 100;
             $tong = $tong + $diem;
         }
+        if ($cheDo === 'average') {
+            $tong = (int) round($tong / count($cacMuc));
+        }
     } elseif (daTraLoi($cau)) {
         $tong = phanTramDiem(docChu($_POST, 'diem_chung'));
+        kiemTra($cheDo !== 'levels' || $tong % 100 === 0, 'Hãy chọn một mức điểm nguyên.');
     }
     kiemTra($tong <= phanTramDiem($bo['max_raw']), 'Điểm vượt mức tối đa của câu.');
     $maPhieu = themMoi('INSERT INTO attempt_item_grades
@@ -120,19 +131,25 @@ function luuPhieu($cau, $maNguoiDung)
 
 function tongHopDiem($cacCau, $maDiem, $maNguoiDung)
 {
+    if (!$cacCau) {
+        return false;
+    }
     $tong = 0;
     $toiDa = 0;
+    $tongChuan = 0;
     foreach ($cacCau as $cau) {
         $phieu = phieuMoiNhat($cau['id']);
         if (!$phieu) {
             return false;
         }
-        $bo = motDong('SELECT max_raw FROM criteria_sets WHERE id = ?', [$cau['criteria_set_id']]);
-        kiemTra($phieu['criteria_set_id'] == $cau['criteria_set_id'] && $phieu['raw_score'] <= $bo['max_raw'], 'Phiếu chấm chưa hợp lệ.');
+        kiemTra($phieu['criteria_set_id'] == $cau['criteria_set_id'] && $phieu['raw_score'] <= $phieu['muc_toi_da'], 'Phiếu chấm chưa hợp lệ.');
         $tong = $tong + phanTramDiem($phieu['raw_score']);
-        $toiDa = $toiDa + phanTramDiem($bo['max_raw']);
+        $toiDa = $toiDa + phanTramDiem($phieu['muc_toi_da']);
+        $tongChuan += diemChuanHoaCau($cau, $phieu['raw_score'], $phieu['muc_toi_da']);
     }
+    list($diemQuyDoi, $mucQuyDoi) = diemToeicMoPhong($cacCau[0]['skill_code'], $cacCau, $tongChuan);
     thucHien("UPDATE grades SET status = 'final', raw_score = ?, max_score = ?, grader_id = ?,
-              graded_at = UTC_TIMESTAMP(3) WHERE id = ?", [$tong / 100, $toiDa / 100, $maNguoiDung, $maDiem]);
+              raw_score_scaled = ?, max_score_scaled = ?, graded_at = UTC_TIMESTAMP(3) WHERE id = ?",
+              [$tong / 100, $toiDa / 100, $maNguoiDung, $diemQuyDoi, $mucQuyDoi, $maDiem]);
     return true;
 }

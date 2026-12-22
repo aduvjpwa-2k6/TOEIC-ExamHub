@@ -39,8 +39,9 @@ function kiemTraDe($maDe)
             $coTuLuan = true;
             kiemTra($cau['max_raw'] > 0, 'Câu Viết và Nói phải có bộ tiêu chí.');
             $diem = $cau['max_raw'];
-            $tong = motDong('SELECT SUM(max_score) AS diem FROM criteria WHERE set_id = ?', [$cau['criteria_set_id']]);
-            kiemTra($tong['diem'] === null || $tong['diem'] == $diem, 'Tổng điểm tiêu chí không khớp.');
+            $bo = motDong('SELECT * FROM criteria_sets WHERE id = ?', [$cau['criteria_set_id']]);
+            $cacMuc = danhSach('SELECT max_score FROM criteria WHERE set_id = ?', [$cau['criteria_set_id']]);
+            kiemTraBoCham($bo, $cacMuc);
         }
         if ($cau['skill_code'] === 'listening') {
             kiemTra($cau['audio_url'], 'Thiếu âm thanh cho phần Nghe.');

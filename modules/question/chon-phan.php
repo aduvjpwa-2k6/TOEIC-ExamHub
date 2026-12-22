@@ -18,7 +18,7 @@ if ($locKyNang) {
             <?php if ($locKyNang) { ?>
                 <h2><a href="?trang=cau-hoi&amp;phan=<?= $muc['id'] ?>">Part <?= $muc['part_number'] ?> · <?= hienThi($muc['instruction']) ?></a></h2>
             <?php } else { ?>
-                <h2><a href="?trang=cau-hoi&amp;ky_nang=<?= $muc['id'] ?>">Kỹ năng <?= hienThi($muc['skill_name']) ?></a></h2>
+                <h2><a href="?trang=cau-hoi&amp;ky_nang=<?= $muc['id'] ?>">Kỹ năng <?= hienThi(tenKyNang($muc['skill_code'])) ?></a></h2>
             <?php } ?>
         </article>
     <?php } ?>
