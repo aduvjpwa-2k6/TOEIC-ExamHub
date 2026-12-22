@@ -17,8 +17,8 @@ $tenTrang = [
     'tieu-chi' => 'Bộ tiêu chí chấm điểm',
     'de-thi' => 'Ngân hàng đề thi',
     'cham-bai' => 'Chấm bài',
-    'ky-thi-cua-toi' => 'Kỳ thi của tôi',
+    'ky-thi-cua-toi' => 'Danh sách các kỳ thi',
     'lam-bai' => 'Phòng thi',
-    'ket-qua' => 'Kết quả thi',
+    'ket-qua' => 'Kết quả bài thi của tôi',
     'ho-so' => 'Thông tin cá nhân'
 ];

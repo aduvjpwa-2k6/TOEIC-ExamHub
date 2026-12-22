@@ -1,6 +1,9 @@
 <?php
 require_once __DIR__ . '/functions.php';
 require_once __DIR__ . '/vai-tro.php';
+require_once __DIR__ . '/../config.php';
+// Hai CSDL có thể trùng ID tài khoản. Mỗi kết nối dùng cookie phiên riêng.
+session_name('ExamHub' . substr(hash('sha256', $mayChu . ':' . $cong . '/' . $tenCoSoDuLieu), 0, 16));
 if (!session_start()) {
     exit('Không mở được phiên. Kiểm tra session.save_path trong php.ini.');
 }

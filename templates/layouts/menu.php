@@ -21,8 +21,7 @@ $iconAdmin = !empty($laAdmin) ? [
             $nhomMenu = [
                 'Tổ chức kỳ thi' => [
                     'tong-quan' => ['Tổng quan', 'M2 2h8v8H2zM14 2h8v8h-8zM2 14h8v8H2zM14 14h8v8h-8z'],
-                    'quan-ly-ky-thi' => ['Kỳ thi', 'M3 5h18v16H3zM3 10h18M7 3v4m10-4v4M8 15h4'],
-                    'ca-thi' => ['Ca thi', 'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 6v6l4 2']
+                    'quan-ly-ky-thi' => ['Kỳ thi', 'M3 5h18v16H3zM3 10h18M7 3v4m10-4v4M8 15h4']
                 ],
                 'Nội dung thi' => [
                     'cau-hoi' => ['Ngân hàng câu hỏi', 'M3 3h18v14H9l-6 4zM10 8a2 2 0 1 1 3 2l-1 1v1m0 2v.1'],
@@ -37,7 +36,7 @@ $iconAdmin = !empty($laAdmin) ? [
                 <strong class="caption"><?= $nhan ?></strong>
                 <?php foreach ($cacMuc as $muc => [$tenMuc, $icon]) { ?>
                     <a href="dashboard.php?trang=<?= $muc ?>" title="<?= $tenMuc ?>" aria-label="<?= $tenMuc ?>"
-                        <?= $trang === $muc ? 'aria-current="page"' : '' ?>>
+                        <?= ($trang === $muc || ($muc === 'quan-ly-ky-thi' && $trang === 'ca-thi')) ? 'aria-current="page"' : '' ?>>
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="<?= $icon ?>"/></svg>
                         <span class="caption"><?= $tenMuc ?></span>
                     </a>
@@ -56,7 +55,7 @@ $iconAdmin = !empty($laAdmin) ? [
         <?php } else {
             $bieuTuong = [
                 'quan-ly-tai-khoan' => '👥', 'quan-ly-ky-thi' => '📅', 'cau-hoi' => '📚',
-                'tieu-chi' => '📊', 'de-thi' => '📝', 'ky-thi-cua-toi' => '📅'
+                'tieu-chi' => '📊', 'de-thi' => '📝', 'ky-thi-cua-toi' => '📅', 'ket-qua' => '📊'
             ];
             ?>
             <strong class="caption"><?php echo $tenVaiTro[$vaiTro]; ?></strong>

@@ -12,6 +12,9 @@ $tieuDeTrang = $tieuDeTrang ?? $tenTrang[$trang];
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?php echo hienThi($tieuDeTrang); ?> | TOEIC ExamHub</title>
     <link rel="stylesheet" href="templates/assets/css/style.css">
+    <?php if ($trang === 'ket-qua') { ?>
+        <link rel="stylesheet" href="templates/assets/css/ket-qua.css">
+    <?php } ?>
     <?php if ($laGiangVien) { ?>
         <link rel="stylesheet" href="templates/assets/css/giang-vien.css">
     <?php } elseif ($laAdmin) { ?>
@@ -20,7 +23,7 @@ $tieuDeTrang = $tieuDeTrang ?? $tenTrang[$trang];
 </head>
 <body class="workspace">
 <?php require __DIR__ . '/menu.php'; ?>
-<main class="content quan-ly<?php if ($trang === 'ky-thi-cua-toi') { echo ' exam-list'; } if ($trang === 'ket-qua') { echo ' ket-qua-thi'; } ?>">
+<main class="content quan-ly<?php if ($trang === 'ky-thi-cua-toi') { echo ' exam-list'; } if ($trang === 'ket-qua') { echo ' results-page'; } ?>">
 <?php if ($laGiangVien) { ?>
 <div class="gv-heading">
     <h1><?= hienThi($tieuDeTrang) ?></h1>

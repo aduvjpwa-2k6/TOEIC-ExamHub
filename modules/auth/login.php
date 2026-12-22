@@ -14,7 +14,7 @@ if ($guiBieuMau) {
         $taiKhoan = motDong('SELECT * FROM users WHERE username = ?', [$ten]);
     } catch (mysqli_sql_exception $loiTruyVan) {
         http_response_code(503);
-        exit('Chưa đọc được bảng users. Hãy kiểm tra tên cơ sở dữ liệu và nhập database.sql theo README.md.');
+        exit('Chưa đọc được bảng users. Hãy kiểm tra tên cơ sở dữ liệu và hướng dẫn nhập CSDL trong README.md.');
     }
     if ($ten === '' || !isset($_POST['mat_khau']) || !is_string($_POST['mat_khau']) || $_POST['mat_khau'] === '') {
         $loi = 'Hãy nhập đủ tên đăng nhập và mật khẩu.';

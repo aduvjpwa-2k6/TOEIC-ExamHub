@@ -1,5 +1,9 @@
 <?php
 require_once __DIR__ . '/../../includes/luot-thi.php';
+if (!$ma) {
+    require __DIR__ . '/danh-sach-ket-qua.php';
+    return;
+}
 require_once __DIR__ . '/../../includes/cham-diem.php';
 
 $lich = motDong('SELECT session_id, end_join_time, title, name FROM submissions
@@ -15,71 +19,105 @@ if ($bai['status'] === 'in_progress') {
 $dangThi = motDong("SELECT submissions.id FROM submissions JOIN session_candidates ON session_candidate_id = session_candidates.id
                     WHERE session_id = ? AND submissions.status = 'in_progress'", [$lich['session_id']]);
 $moDapAn = gioMayChu() >= $lich['end_join_time'] && !$dangThi;
+$cacKyNang = cacPhanCuaLuot($ma);
+$diemTheoKyNang = array_column(danhSach('SELECT * FROM grades WHERE submission_id = ?', [$ma]), null, 'skill');
+$dinhDangDiem = static fn ($so) => $so === null ? '—' : rtrim(rtrim(number_format((float) $so, 2, ',', '.'), '0'), ',');
+$tieuDeTrang = $lich['title'];
 require $thuMucGiaoDien . '/header.php';
 ?>
-<a href="?trang=ky-thi-cua-toi">← Kỳ thi của tôi</a>
-<h2><?php echo hienThi($lich['title']); ?> · <?php echo hienThi($lich['name']); ?></h2>
-<p><?php if ($bai['status'] === 'expired') { echo 'Hết giờ'; } else { echo 'Đã nộp'; } ?> lúc <?php echo gioVietNam($bai['submitted_at']); ?></p>
-<p>Điểm dưới đây là điểm thô theo từng kỹ năng.</p>
-<?php if (!$moDapAn) { ?>
-    <p>Đáp án Nghe và Đọc sẽ mở khi ca ngừng nhận lượt mới và tất cả bài đã chốt.</p>
-<?php }
-foreach (cacPhanCuaLuot($ma) as $phan) {
-    $diem = motDong('SELECT * FROM grades WHERE submission_id = ? AND skill = ?', [$ma, $phan['ma_ky_nang']]);
-    $daCongBo = $diem && $diem['status'] === 'final' && $diem['published_at'];
-    $tuDong = tracNghiem($phan['skill_code']); ?>
-    <article>
-        <h2><?php echo $phan['skill_name']; ?> ·
-            <?php if ($daCongBo) {
-                echo $diem['raw_score'] . '/' . $diem['max_score'];
-            } elseif ($diem && $diem['status'] === 'final') {
-                echo 'Đã chấm, chờ công bố';
-            } else {
-                echo 'Chờ chấm';
-            } ?>
-        </h2>
-        <?php if ($daCongBo) { ?>
-            <p><?php echo hienThi($diem['comment']); ?></p>
-            <?php if ($diem['raw_score_scaled'] !== null) { ?>
-                <p>Điểm quy đổi mô phỏng <?php echo $diem['raw_score_scaled']; ?>/<?php echo $diem['max_score_scaled']; ?></p>
-            <?php }
-        } ?>
-        <details><summary>Xem bài làm</summary>
-        <?php $nhomTruoc = 0;
-        foreach (cauCuaPhan($ma, $phan['skill_id']) as $cau) {
-            if ($moDapAn && $nhomTruoc !== $cau['group_id']) {
-                hienNguLieu($cau);
-                $nhomTruoc = $cau['group_id'];
-            } ?>
-            <h3>Câu <?php echo $cau['so_cau']; ?><?php if ($moDapAn) { echo '. ' . hienThi($cau['question_text']); } ?></h3>
-            <?php if ($tuDong) { ?>
-                <p>Lựa chọn của bạn
-                    <?php if ($cau['chosen_option']) { echo hienThi($cau['chosen_option']); } else { echo 'Bỏ trống'; } ?>
-                </p>
-                <?php if ($moDapAn) {
-                    $phuongAn = layPhuongAn($cau['question_id']);
-                    foreach ($phuongAn['lua_chon'] as $chu => $noiDung) { ?>
-                        <p><?php echo $chu; ?>. <?php echo hienThi($noiDung); ?></p>
-                    <?php } ?>
-                    <b>Đáp án đúng <?php echo $phuongAn['dap_an']; ?> ·
-                        <?php if ($phuongAn['dap_an'] === $cau['chosen_option']) { echo 'Bạn trả lời đúng'; } else { echo 'Chưa đúng'; } ?>
-                    </b>
-                    <p><?php echo hienThi($cau['explanation']); ?></p>
-                <?php }
-            } else {
-                hienBaiLam($cau);
-                if ($daCongBo) {
-                    $phieu = phieuMoiNhat($cau['id']);
-                    $chiTiet = danhSach('SELECT criteria.name, max_score, grade_details.score, grade_details.comment
-                        FROM grade_details JOIN criteria ON criterion_id = criteria.id WHERE item_grade_id = ? ORDER BY position', [$phieu['id']]); ?>
-                    <p><?php echo hienThi($phieu['full_name']); ?> chấm <?php echo $phieu['raw_score']; ?> điểm · <?php echo hienThi($phieu['comment']); ?></p>
-                    <?php foreach ($chiTiet as $muc) { ?>
-                        <p><?php echo hienThi($muc['name']); ?> · <?php echo $muc['score']; ?>/<?php echo $muc['max_score']; ?> · <?php echo hienThi($muc['comment']); ?></p>
-                    <?php }
-                }
-            }
-        } ?>
-        </details>
-    </article>
-<?php } ?>
+<div class="result-context">
+    <p><?= hienThi($lich['name']) ?> · <?= $bai['status'] === 'expired' ? 'Hết giờ' : 'Đã nộp' ?>
+        <?php if ($bai['submitted_at']) { ?> · <time datetime="<?= gioVietNam($bai['submitted_at'], 'c') ?>"><?= gioVietNam($bai['submitted_at'], 'H:i · d/m/Y') ?></time><?php } ?>
+    </p>
+    <a href="?trang=ket-qua">← Kết quả bài thi của tôi</a>
+</div>
 
+<section class="result-section" aria-labelledby="diem-ky-nang">
+    <h2 id="diem-ky-nang">Điểm theo kỹ năng</h2>
+    <?php if (!$cacKyNang) { ?><p>Chưa có điểm kỹ năng cho bài thi này.</p><?php } ?>
+    <div class="result-score-grid">
+    <?php foreach ($cacKyNang as $phan) {
+        $diem = $diemTheoKyNang[$phan['ma_ky_nang']] ?? null;
+        $daCongBo = $diem && $diem['status'] === 'final' && $diem['published_at'];
+        ?>
+        <div class="result-score">
+            <h3><?= hienThi($phan['skill_name']) ?></h3>
+            <?php if ($daCongBo) { ?>
+                <p class="result-score-value"><?= $dinhDangDiem($diem['raw_score']) ?> <span>/ <?= $dinhDangDiem($diem['max_score']) ?></span></p>
+                <p class="result-meta">Điểm thô</p>
+                <?php if ($diem['raw_score_scaled'] !== null) { ?>
+                    <p class="result-scale">Quy đổi mô phỏng <strong><?= $dinhDangDiem($diem['raw_score_scaled']) ?> / <?= $dinhDangDiem($diem['max_score_scaled']) ?></strong></p>
+                <?php } ?>
+            <?php } else { ?>
+                <p><span class="result-badge"><?= ($diem['status'] ?? null) === 'final' ? 'Chờ công bố điểm' : 'Chờ chấm' ?></span></p>
+            <?php } ?>
+        </div>
+    <?php } ?>
+    </div>
+</section>
+
+<?php if ($cacKyNang) { ?>
+<section class="result-section" aria-labelledby="xem-lai-bai">
+    <h2 id="xem-lai-bai">Xem lại bài làm</h2>
+    <?php if (!$moDapAn && array_filter($cacKyNang, static fn ($phan) => tracNghiem($phan['skill_code']))) { ?>
+        <p class="result-notice">Đáp án Nghe và Đọc sẽ hiển thị sau khi ca ngừng nhận lượt mới và tất cả bài đã chốt.</p>
+    <?php } ?>
+    <?php foreach ($cacKyNang as $phan) {
+        $diem = $diemTheoKyNang[$phan['ma_ky_nang']] ?? null;
+        $daCongBo = $diem && $diem['status'] === 'final' && $diem['published_at'];
+        $tuDong = tracNghiem($phan['skill_code']); ?>
+        <details class="result-review">
+            <summary><?= hienThi($phan['skill_name']) ?></summary>
+            <div class="result-review-content">
+                <?php if ($daCongBo && trim($diem['comment'] ?? '') !== '') { ?>
+                    <div class="result-notice"><strong>Nhận xét chung</strong><p class="van-ban"><?= hienThi($diem['comment']) ?></p></div>
+                <?php } ?>
+                <?php
+                $nhomTruoc = null;
+                foreach (cauCuaPhan($ma, $phan['skill_id']) as $cau) {
+                    if ($moDapAn && $nhomTruoc !== $cau['group_id']) {
+                        echo '<div class="result-material">';
+                        hienNguLieu($cau);
+                        echo '</div>';
+                        $nhomTruoc = $cau['group_id'];
+                    }
+                    ?>
+                    <div class="result-question">
+                        <h3>Câu <?= $cau['so_cau'] ?><?= $moDapAn && $cau['question_text'] ? ' · ' . hienThi($cau['question_text']) : '' ?></h3>
+                        <?php if ($tuDong) { ?>
+                            <p>Lựa chọn của bạn <strong><?= hienThi($cau['chosen_option'] ?: 'Bỏ trống') ?></strong></p>
+                            <?php if ($moDapAn) {
+                                $phuongAn = layPhuongAn($cau['question_id']); ?>
+                                <ul class="result-options">
+                                    <?php foreach ($phuongAn['lua_chon'] as $chu => $noiDung) { ?>
+                                        <li><?= $chu ?>. <?= hienThi($noiDung) ?></li>
+                                    <?php } ?>
+                                </ul>
+                                <p><strong>Đáp án đúng <?= $phuongAn['dap_an'] ?></strong> · <?= $phuongAn['dap_an'] === $cau['chosen_option'] ? 'Trả lời đúng' : 'Trả lời chưa đúng' ?></p>
+                                <?php if ($cau['explanation']) { ?><p class="van-ban"><?= hienThi($cau['explanation']) ?></p><?php } ?>
+                            <?php } ?>
+                        <?php } else {
+                            hienBaiLam($cau);
+                            $phieu = $daCongBo ? phieuMoiNhat($cau['id']) : null;
+                            if ($phieu) {
+                                $chiTiet = danhSach('SELECT criteria.name, max_score, grade_details.score, grade_details.comment
+                                    FROM grade_details JOIN criteria ON criterion_id = criteria.id WHERE item_grade_id = ?
+                                    ORDER BY criteria.position', [$phieu['id']]); ?>
+                                <p><strong><?= $dinhDangDiem($phieu['raw_score']) ?> điểm</strong> · <?= hienThi($phieu['full_name']) ?></p>
+                                <?php if ($phieu['comment']) { ?><p class="van-ban"><?= hienThi($phieu['comment']) ?></p><?php } ?>
+                                <?php if ($chiTiet) { ?>
+                                    <ul class="result-options">
+                                    <?php foreach ($chiTiet as $muc) { ?>
+                                        <li><?= hienThi($muc['name']) ?> · <?= $dinhDangDiem($muc['score']) ?> / <?= $dinhDangDiem($muc['max_score']) ?><?= $muc['comment'] ? ' · ' . hienThi($muc['comment']) : '' ?></li>
+                                    <?php } ?>
+                                    </ul>
+                                <?php }
+                            }
+                        } ?>
+                    </div>
+                <?php } ?>
+            </div>
+        </details>
+    <?php } ?>
+</section>
+<?php } ?>

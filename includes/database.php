@@ -30,3 +30,14 @@ function themMoi($cauLenh, $giaTri)
     $lenh = thucHien($cauLenh, $giaTri);
     return mysqli_stmt_insert_id($lenh);
 }
+
+// CSDL cũ lưu mã tệp, cấu trúc nhom9 lưu bản ghi trực tiếp trong answers.audio.
+function cauTrucNhom9()
+{
+    static $nhom9 = null;
+    if ($nhom9 === null) {
+        $nhom9 = (bool) motDong("SELECT 1 FROM information_schema.COLUMNS
+            WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'answers' AND COLUMN_NAME = 'audio'");
+    }
+    return $nhom9;
+}

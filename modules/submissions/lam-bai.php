@@ -38,19 +38,23 @@ if ($guiBieuMau) {
     $maCauGhiAm = (int) docChu($_POST, 'cau_ghi_am');
     $daGhiAm = false;
     $tepCu = null;
+    $nhom9 = cauTrucNhom9();
+    $cotBanGhi = $nhom9 ? 'audio' : 'audio_asset_id';
     // Chỉ nhận câu thuộc phần đang mở, lấy danh sách từ MySQL.
     foreach ($cacCau as $cau) {
         $maCau = $cau['id'];
         $luaChon = null;
         $baiViet = null;
-        $maTep = null;
+        $banGhiMoi = null;
         if ($kyNang === 'speaking') {
             if ($maCau != $maCauGhiAm) {
                 continue;
             }
             kiemTra(isset($_FILES['ghi_am']), 'Thiếu bản ghi.');
-            $maTep = luuGhiAm($_FILES['ghi_am'], $phan['deadline_at']);
-            $tepCu = $cau['audio_asset_id'];
+            $banGhiMoi = luuGhiAm($_FILES['ghi_am'], $phan['deadline_at']);
+            if (!$nhom9) {
+                $tepCu = $cau['ban_ghi'];
+            }
             $daGhiAm = true;
         } else {
             if (!isset($traLoi[$maCau])) {
@@ -76,12 +80,12 @@ if ($guiBieuMau) {
                 kiemTra(isset($cacLuaChon['lua_chon'][$luaChon]), 'Lựa chọn không thuộc câu hỏi.');
             }
         }
-        if ($cau['chosen_option'] === null && $cau['text_answer'] === null && $cau['audio_asset_id'] === null) {
-            thucHien('INSERT INTO answers (submission_item_id, chosen_option, text_answer, audio_asset_id, updated_at)
-                VALUES (?, ?, ?, ?, UTC_TIMESTAMP(3))', [$maCau, $luaChon, $baiViet, $maTep]);
+        if ($cau['chosen_option'] === null && $cau['text_answer'] === null && $cau['ban_ghi'] === null) {
+            thucHien("INSERT INTO answers (submission_item_id, chosen_option, text_answer, $cotBanGhi, updated_at)
+                VALUES (?, ?, ?, ?, UTC_TIMESTAMP(3))", [$maCau, $luaChon, $baiViet, $banGhiMoi]);
         } else {
-            thucHien('UPDATE answers SET chosen_option = ?, text_answer = ?, audio_asset_id = ?, updated_at = UTC_TIMESTAMP(3)
-                WHERE submission_item_id = ?', [$luaChon, $baiViet, $maTep, $maCau]);
+            thucHien("UPDATE answers SET chosen_option = ?, text_answer = ?, $cotBanGhi = ?, updated_at = UTC_TIMESTAMP(3)
+                WHERE submission_item_id = ?", [$luaChon, $baiViet, $banGhiMoi, $maCau]);
         }
     }
     kiemTra(!$traLoi && (!$maCauGhiAm || $daGhiAm), 'Câu trả lời không thuộc phần đang mở.');

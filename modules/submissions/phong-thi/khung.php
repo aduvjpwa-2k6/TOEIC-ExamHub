@@ -133,18 +133,19 @@ foreach ($cacPhan as $muc) {
         </div>
     </footer>
     <dialog id="bang" aria-label="Questions">
-        <div class="hang"><h2><?php echo $tenKyNang; ?></h2><button type="button" class="dong" aria-label="Close">×</button></div>
+        <div class="hang"><h2><?php echo $tenKyNang; ?></h2><button type="button" class="dong" aria-label="Close question list">×</button></div>
         <p id="thong-ke"></p>
         <div id="luoi"></div>
         <p class="mo">Filled squares show saved or selected answers. A gold dot marks a flagged question.</p>
-        <button type="button" class="dong">Return to test</button>
     </dialog>
     <dialog id="xac-nhan" aria-label="Confirm submission">
-        <h2><?php echo $tenNut; ?>?</h2>
+        <div class="hang">
+            <h2><?php echo $tenNut; ?>?</h2>
+            <button type="button" class="dong" aria-label="Close confirmation">×</button>
+        </div>
         <p id="canh-bao"></p>
         <p>You cannot return to this section once you finish.</p>
         <div class="hang">
-            <button type="button" class="dong">Cancel</button>
             <button class="chinh" name="thao_tac" value="tiep"><?php echo $tenNut; ?></button>
         </div>
         <?php if ($tenNut !== 'Submit test') { ?>

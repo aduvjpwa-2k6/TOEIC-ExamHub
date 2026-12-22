@@ -1,12 +1,15 @@
 (() => {
     const byId = id => document.getElementById(id);
-    const [chosen, sets] = JSON.parse(byId('test-data').textContent);
+    const [chosen, sets, skills, parts] = JSON.parse(byId('test-data').textContent);
     const dialog = byId('picker');
+    const rubrics = byId('rubrics');
     const search = byId('search');
     const size = 10;
     let current = 1;
     let request = 0;
     let filters;
+    let rubricQuestions = [];
+    const rubricDraft = new Map();
 
     function element(tag, text = '') {
         const node = document.createElement(tag);
@@ -62,12 +65,19 @@
         return ['writing', 'speaking'].includes(q.skill_code);
     }
 
+    function rubricFor(id) {
+        return sets.find(set => String(set.id) === String(id));
+    }
+
     function render(page) {
         current = Math.max(1, Math.min(page, Math.ceil(chosen.length / size)));
         const start = (current - 1) * size;
         const list = byId('chosen');
         list.replaceChildren();
         byId('chosen-count').textContent = 'Đã chọn ' + chosen.length + ' câu';
+        const pending = chosen.filter(q => manual(q) && !q.criteria_set_id).length;
+        byId('open-rubrics').hidden = !chosen.some(manual);
+        byId('open-rubrics').textContent = pending ? 'Gán bộ tiêu chí (' + pending + ' câu chưa gán)' : 'Gán bộ tiêu chí';
         chosen.slice(start, start + size).forEach((q, i) => {
             const index = start + i;
             const row = element('div');
@@ -89,13 +99,14 @@
             };
             row.append(order, description(q));
             if (manual(q)) {
-                const select = element('select');
-                select.setAttribute('aria-label', 'Bộ chấm câu ' + q.question_id);
-                select.add(new Option('Chọn bộ chấm', ''));
-                for (const set of sets) select.add(new Option(set.name + ' (' + set.max_raw + ')', set.id));
-                select.value = q.criteria_set_id || '';
-                select.onchange = () => q.criteria_set_id = select.value;
-                row.append(select);
+                const set = rubricFor(q.criteria_set_id);
+                const controls = element('div');
+                controls.append(element('small', set ? set.name + ' · ' + set.max_raw + ' điểm' : 'Chưa gán bộ tiêu chí'));
+                const action = set ? 'Thay đổi bộ tiêu chí' : 'Gán bộ tiêu chí';
+                const change = button(action, () => openRubrics(q));
+                change.setAttribute('aria-label', action + ' cho câu #' + q.question_id);
+                controls.append(change);
+                row.append(controls);
             }
             row.append(button('Bỏ', () => {
                 chosen.splice(index, 1);
@@ -142,7 +153,7 @@
     }
 
     function updateCount() {
-        byId('close-picker').textContent = 'Xong (' + chosen.length + ')';
+        byId('picker-count').textContent = 'Đã chọn ' + chosen.length + ' câu';
     }
 
     search.onsubmit = event => {
@@ -150,23 +161,114 @@
         filters = new URLSearchParams(new FormData(search));
         load(1);
     };
-    byId('open-picker').onclick = () => {
-        updateCount();
-        dialog.showModal();
-        search.requestSubmit();
-    };
+    for (const trigger of document.querySelectorAll('[data-pick-skill]')) {
+        trigger.onclick = () => {
+            const skill = trigger.dataset.pickSkill;
+            search.reset();
+            search.elements.skill.value = skill;
+            search.elements.part.replaceChildren(new Option('Tất cả', ''));
+            for (const part of parts.filter(item => String(item.skill_id) === skill)) {
+                search.elements.part.add(new Option('Part ' + part.part_number, part.part_number));
+            }
+            byId('picker-heading').textContent = 'Chọn câu ' + skills[skill];
+            updateCount();
+            dialog.showModal();
+            search.requestSubmit();
+        };
+    }
     byId('close-picker').onclick = () => dialog.close();
     dialog.onclose = () => {
+        request++;
         byId('results').replaceChildren();
         render(current);
     };
+
+    function updateRubricSummary() {
+        const missing = rubricQuestions.filter(q => !rubricDraft.get(q)).length;
+        byId('rubrics-summary').textContent = sets.length
+            ? missing + ' / ' + rubricQuestions.length + ' câu chưa chọn bộ tiêu chí'
+            : 'Chưa có bộ tiêu chí nào.';
+        byId('apply-rubrics').disabled = !rubricQuestions.some(q => rubricDraft.get(q) !== String(q.criteria_set_id || ''));
+    }
+
+    function renderRubrics() {
+        const list = byId('rubrics-list');
+        list.replaceChildren();
+        for (const q of rubricQuestions) {
+            const row = element('div');
+            row.className = 'question-row';
+            const label = element('label', 'Bộ tiêu chí cho câu #' + q.question_id);
+            const select = element('select');
+            select.id = 'rubric-' + q.question_id;
+            label.htmlFor = select.id;
+            select.add(new Option('Chọn bộ tiêu chí', ''));
+            for (const set of sets) select.add(new Option(set.name + ' · ' + set.max_raw + ' điểm', set.id));
+            select.value = rubricDraft.get(q);
+            select.disabled = !sets.length;
+            select.onchange = () => {
+                rubricDraft.set(q, select.value);
+                updateRubricSummary();
+            };
+            label.append(select);
+            row.append(description(q), label);
+            list.append(row);
+        }
+        updateRubricSummary();
+    }
+
+    function openRubrics(question) {
+        rubricQuestions = question ? [question] : chosen.filter(manual);
+        rubricDraft.clear();
+        for (const q of rubricQuestions) rubricDraft.set(q, String(q.criteria_set_id || ''));
+        const title = question && rubricFor(question.criteria_set_id) ? 'Thay đổi bộ tiêu chí' : 'Gán bộ tiêu chí';
+        byId('rubrics-heading').textContent = question ? title + ' cho câu #' + question.question_id : title + ' cho câu Viết và Nói';
+        byId('rubrics-status').hidden = true;
+        renderRubrics();
+        rubrics.showModal();
+        if (question && sets.length) byId('rubric-' + question.question_id).focus();
+    }
+
+    byId('open-rubrics').onclick = () => openRubrics();
+    byId('close-rubrics').onclick = () => rubrics.close();
+    byId('apply-rubrics').onclick = () => {
+        for (const q of rubricQuestions) q.criteria_set_id = rubricDraft.get(q);
+        rubrics.close();
+    };
+    rubrics.onclose = () => render(current);
+    byId('reload-rubrics').onclick = async event => {
+        const trigger = event.currentTarget;
+        const status = byId('rubrics-status');
+        trigger.disabled = true;
+        status.hidden = false;
+        status.textContent = 'Đang tải bộ tiêu chí…';
+        try {
+            const response = await fetch('?trang=de-thi&bo_tieu_chi=1');
+            if (!response.ok) throw new Error();
+            const updated = await response.json();
+            sets.splice(0, sets.length, ...updated);
+            for (const q of chosen.filter(manual)) {
+                if (!rubricFor(q.criteria_set_id)) q.criteria_set_id = '';
+            }
+            for (const q of rubricQuestions) {
+                if (!rubricFor(rubricDraft.get(q))) rubricDraft.set(q, '');
+            }
+            renderRubrics();
+            render(current);
+            status.textContent = 'Đã tải lại bộ tiêu chí.';
+        } catch {
+            status.textContent = 'Không tải được bộ tiêu chí. Hãy thử lại.';
+        } finally {
+            trigger.disabled = false;
+        }
+    };
+
     byId('test-editor').onsubmit = event => {
         if (event.submitter?.value === 'xoa') return;
         const missing = chosen.findIndex(q => manual(q) && !q.criteria_set_id);
         if (!chosen.length || missing !== -1) {
             event.preventDefault();
-            render(Math.floor(missing / size) + 1);
-            alert(!chosen.length ? 'Hãy chọn câu hỏi.' : 'Chọn bộ chấm cho câu #' + chosen[missing].question_id);
+            if (!chosen.length) alert('Hãy chọn câu hỏi.');
+            else openRubrics(chosen[missing]);
             return;
         }
         const fields = byId('fields');

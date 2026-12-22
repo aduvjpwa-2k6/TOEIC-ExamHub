@@ -9,12 +9,12 @@ function phieuMoiNhat($maCau)
 
 function daTraLoi($cau)
 {
-    return $cau['audio_asset_id'] || trim((string) $cau['text_answer']) !== '';
+    return $cau['ban_ghi'] || trim((string) $cau['text_answer']) !== '';
 }
 
 function hienBaiLam($cau)
 {
-    if ($cau['audio_asset_id']) {
+    if ($cau['ban_ghi']) {
         echo '<audio controls preload="none" src="ghi-am.php?id=' . $cau['id'] . '"></audio>';
     } elseif (daTraLoi($cau)) {
         echo '<p class="van-ban">' . hienThi($cau['text_answer']) . '</p>';

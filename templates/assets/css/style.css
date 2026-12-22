@@ -458,7 +458,7 @@ tbody tr:last-child td { border: 0; }
     .quan-ly article { padding: 16px; }
 }
 
-/* Kỳ thi của tôi */
+/* Danh sách kỳ thi và kết quả của thí sinh */
 .exam-list {
     max-width: 1580px;
     padding: 34px clamp(18px, 5vw, 100px) 60px;
@@ -523,7 +523,6 @@ tbody tr:last-child td { border: 0; }
     .exam-list .exam-card { padding: 20px 16px; }
 }
 
-.quan-ly.ket-qua-thi { font-family: Arial, sans-serif; }
 
 .quan-ly article.profile-card {
     width: min(100%, 775px);

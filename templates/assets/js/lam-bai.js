@@ -162,8 +162,11 @@ async function luu() {
     trangThai.textContent = 'Saving…';
     khoaNut();
     const duLieu = new FormData(form);
+    const banGhiDangGui = banGhi ? oGhi : null;
     duLieu.set('thao_tac', 'tu-luu');
-    if (banGhi) {
+    if (banGhiDangGui) {
+        banGhiDangGui.querySelector('.bo-ghi').hidden = true;
+        banGhiDangGui.querySelector('.pha').textContent = 'Saving recording…';
         duLieu.set('cau_ghi_am', oGhi.dataset.id);
         duLieu.set('ghi_am', banGhi, 'response.webm');
     }
@@ -175,16 +178,28 @@ async function luu() {
             return;
         }
         const chu = await ketQua.text();
-        if (!ketQua.ok || chu !== 'Đã lưu') throw new Error('Save failed');
-        if (banGhi) {
-            oGhi.dataset.luu = '1';
-            oGhi.querySelector('.pha').textContent = 'Recording saved';
+        if (!ketQua.ok || chu !== 'Đã lưu') {
+            const lyDo = ketQua.status === 422 ? chu : ketQua.status === 413
+                ? 'The recording exceeds the server upload limit.' : '';
+            throw new Error(lyDo);
+        }
+        if (banGhiDangGui) {
+            banGhiDangGui.dataset.luu = '1';
+            banGhiDangGui.querySelector('.pha').textContent = 'Recording saved';
+            banGhiDangGui.querySelector('.ghi').textContent = 'Record again';
+            banGhiDangGui.querySelector('.tro-giup').textContent = 'You can move to the next question.';
             banGhi = null;
+            oGhi = null;
             demCau();
         }
         trangThai.textContent = 'All changes saved';
-    } catch {
-        trangThai.textContent = 'Not saved · Check connection';
+    } catch (loi) {
+        trangThai.textContent = banGhiDangGui ? 'Recording not saved' : 'Not saved · Check connection';
+        if (banGhiDangGui) {
+            banGhiDangGui.querySelector('.pha').textContent = 'Recording not saved';
+            banGhiDangGui.querySelector('.tro-giup').textContent = loi.message || 'Check your connection and select Retry.';
+            banGhiDangGui.querySelector('.bo-ghi').hidden = false;
+        }
         thuLai.hidden = false;
     }
     dangGui = false;
@@ -192,6 +207,21 @@ async function luu() {
     if (canLuu) luu();
 }
 thuLai.onclick = luu;
+for (const nut of document.querySelectorAll('.bo-ghi')) {
+    nut.onclick = () => {
+        const cauGhi = nut.closest('.noi');
+        if (dangGui || !banGhi || oGhi !== cauGhi) return;
+        if (!window.confirm('Discard the unsaved recording?')) return;
+        banGhi = null;
+        oGhi = null;
+        nut.hidden = true;
+        thuLai.hidden = true;
+        cauGhi.querySelector('.pha').textContent = cauGhi.dataset.luu ? 'Previous recording kept' : 'Ready to speak';
+        cauGhi.querySelector('.tro-giup').textContent = 'You can record again or move to the next question.';
+        trangThai.textContent = 'Unsaved recording discarded';
+        khoaNut();
+    };
+}
 form.oninput = function (e) {
     clearTimeout(henLuu);
     demCau();

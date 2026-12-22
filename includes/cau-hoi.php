@@ -1,18 +1,18 @@
 <?php
-// Lưu ký hiệu ngay đầu option_text, ví dụ "B. At the station".
-// Không phụ thuộc vào thứ tự MySQL trả về các dòng.
 function layPhuongAn($maCau)
 {
-    $cacDong = danhSach('SELECT option_text, is_correct FROM question_options
-                         WHERE question_id = ? ORDER BY option_text', [$maCau]);
+    $nhom9 = cauTrucNhom9();
+    $cacDong = $nhom9
+        ? danhSach('SELECT option_code, option_text, is_correct FROM question_options WHERE question_id = ? ORDER BY option_code', [$maCau])
+        : danhSach('SELECT option_text, is_correct FROM question_options WHERE question_id = ? ORDER BY option_text', [$maCau]);
     $luaChon = [];
     $dapAn = '';
     foreach ($cacDong as $dong) {
-        $chu = $dong['option_text'];
-        $kyHieu = substr($chu, 0, 1);
+        $chu = (string) $dong['option_text'];
+        $kyHieu = $nhom9 ? $dong['option_code'] : substr($chu, 0, 1);
         kiemTra(in_array($kyHieu, ['A', 'B', 'C', 'D'], true) && !isset($luaChon[$kyHieu])
-            && substr($chu, 1, 2) === '. ', 'Sai ký hiệu phương án của câu ' . $maCau);
-        $luaChon[$kyHieu] = substr($chu, 3);
+            && ($nhom9 || substr($chu, 1, 2) === '. '), 'Sai ký hiệu phương án của câu ' . $maCau);
+        $luaChon[$kyHieu] = $nhom9 ? $chu : substr($chu, 3);
         if ($dong['is_correct']) {
             kiemTra($dapAn === '', 'Mỗi câu chỉ có một đáp án đúng.');
             $dapAn = $kyHieu;

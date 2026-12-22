@@ -4,7 +4,7 @@ $mayChu = '127.0.0.1';
 $cong = 3306;
 $tenDangNhap = 'root';
 $matKhauCuaMySQL = '';
-$tenCoSoDuLieu = 'toeic_examhub';
+$tenCoSoDuLieu = 'nhom9';
 
 // Đặt bản ghi ngoài thư mục www để không ai tải trực tiếp qua đường dẫn.
 $thuMucGhiAm = dirname(__DIR__, 2) . '/toeic-ghi-am';

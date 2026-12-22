@@ -3,15 +3,14 @@
 ## Chạy trên Laragon
 
 1. Giải nén để có `C:\laragon\www\TOEIC-ExamHub\login.php`. Bật Apache và MySQL. Dùng PHP 8.1 trở lên, bật mysqli, mysqlnd, mbstring và fileinfo.
-2. Để thử từ đầu, tạo CSDL trống `toeic_examhub` với bộ ký tự utf8mb4. Nếu tên này đã dùng, chọn tên mới và sửa cấu hình cục bộ.
-3. Chọn CSDL trong phpMyAdmin. Nhập lần lượt **database.sql**, **du-lieu-mau.sql**, **de-219-cau.sql**. Mỗi tệp chỉ nhập một lần. Tệp thứ ba cần tài khoản mẫu giangvien và thisinh, các mã Part gốc 1–15 và chưa có mã ca EH21901.
-4. Nếu MySQL của bạn khác thiết lập mặc định, tạo `config.local.php` theo mẫu trong README.md. Bản giao không chứa mật khẩu MySQL cá nhân.
-5. Truy cập [đăng nhập](http://localhost/TOEIC-ExamHub/login.php). Dùng **thisinh** với mật khẩu **Toeic123!**, chọn **TOEIC · Practice Test 01** rồi **Vào phòng thi**. Đồng hồ chạy từ khi bắt đầu. Ca mẫu nhận lượt mới trong 30 ngày kể từ khi nhập SQL. Muốn thi lại, tạo ca khác.
-6. Thử micro trên Chrome hoặc Edge ở localhost hoặc HTTPS. Bản ghi nằm ngoài thư mục web. Khi chấm, dùng tài khoản **giangvien** cùng mật khẩu mẫu. Các tài khoản mẫu chỉ dành cho máy học tập.
+2. Nhập [database/nhom9.sql](database/nhom9.sql) một lần trong phpMyAdmin hoặc HeidiSQL. Tệp tạo CSDL `nhom9` và nạp dữ liệu thử.
+3. Đặt `$tenCoSoDuLieu` trong `config.local.php` thành `nhom9` theo mẫu trong README.md. Bản giao không chứa mật khẩu MySQL cá nhân.
+4. Truy cập [đăng nhập](http://localhost/TOEIC-ExamHub/login.php). Dùng **thisinh** với mật khẩu **123456**, chọn **TOEIC · Practice Test 01 → Ca thực hành 219 câu → Vào phòng thi**. Đồng hồ bắt đầu chạy khi vào phòng. Ca mẫu nhận lượt mới trong 30 ngày kể từ khi nhập SQL.
+5. Thử micro trên Chrome hoặc Edge ở localhost hoặc HTTPS. CSDL `nhom9` lưu WebM trong `answers.audio`. Để thử phát lại ngay, mở ca kiểm tra bản ghi đã nộp trong **Kết quả bài thi của tôi**.
 
 ### Nếu đang làm trên nhánh Git hiện tại
 
-Giữ thư mục .git, config.local.php, các tệp tải lên và CSDL của bạn. Bản này dùng lại 25 bảng gốc. Không nhập lại hai tệp SQL đầu trên CSDL đã có dữ liệu. Nếu CSDL đã có đúng dữ liệu khởi tạo mẫu thì chỉ cần nhập de-219-cau.sql một lần để thêm đề. Đề này dùng ảnh và âm thanh trong templates/uploads/mau. Nếu tài khoản, mã Part hoặc mã ca khác, nên dùng CSDL thử riêng.
+Giữ thư mục `.git`, cấu hình MySQL cục bộ, các tệp tải lên và CSDL cũ. Mã PHP hỗ trợ cả hai cấu trúc CSDL. Đề mẫu trong `nhom9` dùng ảnh và âm thanh từ `templates/uploads/mau/`.
 
 | Tệp cần lấy từ bản mới | Mục đích |
 |---|---|
@@ -20,7 +19,7 @@ Giữ thư mục .git, config.local.php, các tệp tải lên và CSDL của b�
 | modules/submissions/cham-bai.php, modules/submissions/ket-qua.php | Đồng bộ số câu khi chấm và xem lại |
 | templates/layouts/header.php, templates/assets/css/style.css | Phông chữ riêng cho trang kết quả |
 | templates/assets/css/lam-bai.css, templates/assets/js/lam-bai.js, templates/assets/js/noi.js | Trình bày, tự lưu, đồng hồ, ghi âm |
-| .gitignore, templates/uploads/mau/, de-219-cau.sql, ANH-MAU.md | Dữ liệu thực hành và nguồn ảnh |
+| templates/uploads/mau/, database/nhom9.sql, ANH-MAU.md | Dữ liệu thực hành và nguồn ảnh |
 
 ## Cấu trúc đề thực hành
 
