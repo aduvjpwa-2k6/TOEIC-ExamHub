@@ -1,61 +1,62 @@
 <?php
-session_start();
-require __DIR__ . '/tai_khoan.php';
-$trang = $_GET['trang'] ?? '';
-if (!isset($_SESSION['vai_tro'])) {
-    $_SESSION['trang_yeu_cau'] = $trang;
-    header('Location: login.php');
-    exit;
-}
-$vaiTro = $_SESSION['vai_tro'];
-if (!isset($trangTheoVaiTro[$vaiTro])) {
-    http_response_code(403);
-    exit('Vai trò không có quyền truy cập.');
-}
-if ($trang !== $trangTheoVaiTro[$vaiTro]) {
-    header('Location: dashboard.php?trang=' . $trangTheoVaiTro[$vaiTro]);
-    exit;
-}
-$trangChu = false;
-?>
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Trang của tôi | TOEIC ExamHub</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body class="workspace">
-<!-- Thanh điều hướng dùng chung -->
-<?php require __DIR__ . '/menu.php'; ?>
+require __DIR__ . '/includes/session.php';
 
-<main class="content">
-    <h1><?= $tenTrang[$vaiTro] ?></h1>
-    <?php if ($vaiTro === 'admin'): ?>
-        <p><?= count($taiKhoan) ?> tài khoản trong hệ thống</p>
-        <div class="sheet"><table>
-            <thead><tr><th>Tên đăng nhập</th><th>Vai trò</th><th>Trạng thái</th></tr></thead>
-            <tbody><?php foreach ($taiKhoan as $ten => $thongTin): ?>
-                <tr><td><?= htmlspecialchars($ten) ?></td><td><?= $tenVaiTro[$thongTin['vai_tro']] ?? 'Chưa xác định' ?></td>
-                    <td><span class="status"><?= $thongTin['bi_khoa'] ? 'Đã khóa' : 'Hoạt động' ?></span></td></tr>
-            <?php endforeach; ?></tbody>
-        </table></div>
-    <?php elseif ($vaiTro === 'giangvien'): ?>
-        <div class="columns metrics">
-            <article><strong>0</strong>Kỳ thi được giao</article>
-            <article><strong>0</strong>Kỳ thi đang diễn ra</article>
-        </div>
-        <section><h2>Lịch phụ trách</h2>
-            <div class="sheet"><table><thead><tr><th>Kỳ thi</th><th>Thời gian</th><th>Trạng thái</th></tr></thead>
-            <tbody><tr><td colspan="3">Bạn chưa được phân công quản lý kỳ thi nào.</td></tr></tbody></table></div>
-        </section>
-    <?php else: ?>
-        <article class="exam"><h2>Danh sách dự thi</h2>
-            <p>Bạn chưa có kỳ thi nào trong danh sách dự thi.</p>
-        </article>
-    <?php endif; ?>
-</main>
-<script src="scripts/menu.js" defer></script>
-</body>
-</html>
+$trang = docChu($_GET, 'trang');
+$ma = (int) docChu($_GET, 'id');
+if (!$nguoiDung) {
+    $_SESSION['trang_yeu_cau'] = $trang;
+    $_SESSION['ma_yeu_cau'] = $ma;
+    $_SESSION['ky_yeu_cau'] = (int) docChu($_GET, 'ky');
+    chuyenTrang('login.php');
+}
+
+$trangChoPhep = $trangTheoVaiTro[$vaiTro];
+$trangChoPhep[] = 'ho-so';
+if (!in_array($trang, $trangChoPhep, true)) {
+    chuyenTrang('dashboard.php?trang=' . $trangChoPhep[0]);
+}
+
+$tepTrang = [
+    'quan-ly-tai-khoan' => 'auth/tai-khoan.php',
+    'ho-so' => 'auth/ho-so.php',
+    'cau-hoi' => 'question/cau-hoi.php',
+    'tieu-chi' => 'criteria/tieu-chi.php',
+    'de-thi' => 'test/de-thi.php',
+    'quan-ly-ky-thi' => 'exam/ky-thi.php',
+    'ca-thi' => 'exam/ca-thi.php',
+    'theo-doi' => 'exam/theo-doi.php',
+    'ky-thi-cua-toi' => 'submissions/lich-thi.php',
+    'lam-bai' => 'submissions/lam-bai.php',
+    'cham-bai' => 'submissions/cham-bai.php',
+    'ket-qua' => 'submissions/ket-qua.php'
+];
+
+$thaoTac = docChu($_POST, 'thao_tac');
+$thuMucGiaoDien = __DIR__ . '/templates/layouts';
+$daMoTrang = false;
+try {
+    // Các biểu mẫu ghi dữ liệu cùng dùng một giao dịch. Hàm daLuu kết thúc giao dịch.
+    if ($guiBieuMau) {
+        mysqli_begin_transaction($ketNoi);
+    }
+    require __DIR__ . '/modules/' . $tepTrang[$trang];
+} catch (Exception $loi) {
+    mysqli_rollback($ketNoi);
+    $thongBaoLoi = $loi->getMessage();
+    if ($loi instanceof mysqli_sql_exception) {
+        error_log($thongBaoLoi);
+        $thongBaoLoi = 'Không lưu được dữ liệu. Kiểm tra dữ liệu trùng, độ dài hoặc liên kết với bản ghi khác.';
+    }
+    if ($thaoTac === 'tu-luu') {
+        http_response_code(422);
+        exit($thongBaoLoi);
+    }
+    if (!$daMoTrang) {
+        http_response_code(422);
+        require $thuMucGiaoDien . '/header.php';
+    }
+    echo '<p class="error" role="alert">' . hienThi($thongBaoLoi) . '</p>';
+    echo '<button type="button" onclick="history.back()">Quay lại</button>';
+    echo '<a href="dashboard.php">Về trang của tôi</a>';
+}
+require $thuMucGiaoDien . '/footer.php';

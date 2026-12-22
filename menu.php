@@ -1,8 +1,3 @@
-<?php
-$tenVaiTro = ['admin' => 'Quản trị viên', 'giangvien' => 'Giảng viên', 'thisinh' => 'Thí sinh'];
-$tenTrang = ['admin' => 'Quản lý tài khoản', 'giangvien' => 'Quản lý kỳ thi', 'thisinh' => 'Kỳ thi của tôi'];
-$vaiTroMenu = $_SESSION['vai_tro'] ?? '';
-?>
 <div class="rail">
     <div class="rail-header">
         <a class="brand" href="index.php" aria-label="TOEIC ExamHub">
@@ -18,7 +13,7 @@ $vaiTroMenu = $_SESSION['vai_tro'] ?? '';
     </div>
     <nav id="navigation" aria-label="Điều hướng chính">
         <strong class="caption">Khám phá</strong>
-        <a href="index.php" title="Trang chủ" <?= $trangChu ? 'aria-current="page"' : '' ?>>
+        <a href="index.php" title="Trang chủ" <?php if ($trangChu) { echo 'aria-current="page"'; } ?>>
             <span aria-hidden="true" class="nav-icon">🏠</span>
             <span class="caption">Trang chủ</span>
         </a>
@@ -26,19 +21,31 @@ $vaiTroMenu = $_SESSION['vai_tro'] ?? '';
             <span aria-hidden="true" class="nav-icon">📋</span>
             <span class="caption">Cấu trúc bài thi</span>
         </a>
-        <?php if (isset($tenTrang[$vaiTroMenu])): ?>
-            <strong class="caption"><?= $tenVaiTro[$vaiTroMenu] ?></strong>
-            <a href="dashboard.php" title="<?= $tenTrang[$vaiTroMenu] ?>" <?= !$trangChu ? 'aria-current="page"' : '' ?>>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg>
-                <span class="caption"><?= $tenTrang[$vaiTroMenu] ?></span>
-            </a>
-        <?php endif; ?>
+        <?php if ($nguoiDung) {
+            $bieuTuong = [
+                'quan-ly-tai-khoan' => '👥', 'quan-ly-ky-thi' => '📅', 'cau-hoi' => '📚',
+                'tieu-chi' => '📊', 'de-thi' => '📝', 'ky-thi-cua-toi' => '📅', 'ho-so' => '👤'
+            ];
+            $danhMuc = $trangTheoVaiTro[$vaiTro];
+            $danhMuc[] = 'ho-so';
+            ?>
+            <strong class="caption"><?php echo $tenVaiTro[$vaiTro]; ?></strong>
+            <?php foreach ($danhMuc as $muc) {
+                if (isset($bieuTuong[$muc])) { ?>
+                    <a href="dashboard.php?trang=<?php echo $muc; ?>" title="<?php echo $tenTrang[$muc]; ?>"
+                       <?php if ($trang === $muc) { echo 'aria-current="page"'; } ?>>
+                        <span aria-hidden="true"><?php echo $bieuTuong[$muc]; ?></span>
+                        <span class="caption"><?php echo $tenTrang[$muc]; ?></span>
+                    </a>
+                <?php }
+            }
+        } ?>
     </nav>
     <div class="account" id="account">
-    <?php if (isset($tenTrang[$vaiTroMenu])): ?>
-        <div class="caption"><strong><?= htmlspecialchars($_SESSION['ten']) ?></strong><small><?= $tenVaiTro[$vaiTroMenu] ?></small></div>
+    <?php if ($nguoiDung): ?>
+        <div class="caption"><strong><?php echo hienThi($nguoiDung['full_name']); ?></strong><small><?php echo $tenVaiTro[$vaiTro]; ?></small></div>
         <form method="post" action="logout.php">
-            <input type="hidden" name="token" value="<?= htmlspecialchars($_SESSION['token']) ?>">
+            <input type="hidden" name="token" value="<?php echo htmlspecialchars($_SESSION['token']); ?>">
             <button title="Đăng xuất">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v18h6m-1-9h13m-5-5 5 5-5 5"/></svg>
                 <span class="caption">Đăng xuất</span>
